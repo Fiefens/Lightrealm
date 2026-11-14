@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace Lightrealm
 {
     [Serializable]
-    public class Event : Entity
+    public class Event
     {
         public string EventData { get; set; }
         public Region Region { get; set; }
@@ -28,6 +28,18 @@ namespace Lightrealm
                 {
                     e.Significance++;
                 }
+                e.AssociatedEvents.Add(this);
+            }
+
+            if(Game1.MostRecentPartyTurnArchitect != null)
+            {
+                foreach (Entity e in Entities)
+                {
+                    if (e is Architect a && Game1.LoadedArchitects.Contains(a))
+                    {
+                        a.ImportantThisLoad = true;
+                    }
+                }
             }
 
             // Determine significance based on override or entity significance
@@ -44,10 +56,26 @@ namespace Lightrealm
                 Significant = false;
             }
 
-            // Add to significant events list if the event is significant
-            if (Significant && Region != null && Region.Realm != null)
+            // People and things recorded in a significant event are kept: never cleaned up as temporary townsfolk,
+            // guardians/animals counted back into a number, or transient summons.
+            if (Significant)
             {
-                Region.Realm.SignificantEvents.Add(this);
+                foreach (Entity e in entities)
+                {
+                    if (e is Architect a)
+                    {
+                        a.Significant = true;
+                        a.ImportantThisLoad = true;
+                        a.AddToNumberOnReload = false;
+                        a.Transient = false;
+                    }
+                }
+            }
+
+            // Add to significant events list if the event is significant
+            if (Significant && Region != null && Region.Hyperregion != null)
+            {
+                Region.Hyperregion.SignificantEvents.Add(this);
                 Game1.GameWorld.SignificantEvents.Add(this);
             }
         }

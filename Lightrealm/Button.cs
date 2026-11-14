@@ -1,139 +1,231 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using Microsoft.Xna.Framework.Media;
-using OpenTK.Audio.OpenAL.Extensions.Creative.EFX;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lightrealm
 {
     public class Button
     {
         public string Text = "";
-        public Rectangle Hitbox;
-        public List<string> GameStates = new List<string>(); // List of valid game states for visibility
-
+        public Rectangle Hitbox;            // in "virtual" coordinates (2560×1440 space)
+        public List<string> GameStates = new List<string>();
         public bool InvisibleLock = false;
+        /// <summary>Shown darkened and can't be pressed (e.g. Ascendant in multiplayer).</summary>
+        public bool Disabled = false;
+        /// <summary>Drawn highlighted, for toggle pairs (Singleplayer / Multiplayer).</summary>
+        public bool Selected = false;
+        /// <summary>
+        /// Multiplayer: set each frame by the game to say "it isn't your turn". Buttons whose states are turn
+        /// screens are then darkened and ignore clicks (menus like settings stay usable).
+        /// </summary>
+        public static Func<Button, bool> TurnLocked;
 
-        // Property to check if the button is visible based on the current game state
+        public bool Inactive => Disabled || (TurnLocked != null && TurnLocked(this));
+
         public bool Visible
         {
             get
-            {   
-                if(InvisibleLock)
-                {
+            {
+                if (InvisibleLock)
                     return false;
-                }
-                return GameStates.Contains(Game1.GameState);
+                return GameStates.Contains(Game1.GameState) || GameStates.Contains("buttonwildcard");
             }
         }
 
+        // Constructor
         public Button(string text, int X, int Y, int Width, List<string> gameStates)
         {
-            Hitbox = new Rectangle(X, Y, Width, 64); // Fixed height of 64
+            Hitbox = new Rectangle(X, Y, Width, 64); // 64 high in virtual space
             Text = text;
-            GameStates = gameStates; // Assign valid game states for visibility
+            GameStates = gameStates;
 
+            // Add to global list
             Game1.Buttons.Add(this);
         }
 
-        // Method to draw the button with centered text
+        // ---------------------------------------
+        // 1. Adjust Mouse to the Virtual Space
+        // ---------------------------------------
+        private Point GetAdjustedMousePosition()
+        {
+            // 1. Real window dimensions
+            float windowWidth = Game1.PreferredBackBufferWidth;
+            float windowHeight = Game1.PreferredBackBufferHeight;
+
+            // 2. The same scale factors you used in spriteBatch.Begin(...)
+            float scaleX = windowWidth / 2560f;
+            float scaleY = windowHeight / 1440f;
+
+            // 3. Same offset (letterboxing/pillarboxing)
+            int offsetX = (int)((windowWidth - 2560f * scaleX) / 2);
+            int offsetY = (int)((windowHeight - 1440f * scaleY) / 2);
+
+            // 4. Invert the transform:
+            //    ScreenSpace -> VirtualSpace
+            //      mouseX_in_virtual = (mouseX - offsetX) / scaleX
+            //      mouseY_in_virtual = (mouseY - offsetY) / scaleY
+            int realMouseX = Game1.currentMouseState.X;
+            int realMouseY = Game1.currentMouseState.Y;
+
+            float virtX = (realMouseX - offsetX) / scaleX;
+            float virtY = (realMouseY - offsetY) / scaleY;
+
+            return new Point((int)virtX, (int)virtY);
+        }
+
+        // ---------------------------------------
+        // 2. Draw: No Manual Scaling!
+        // ---------------------------------------
+        //    We just draw using our 'Hitbox' in
+        //    the *virtual* coordinate system.
+        //    The spriteBatch's scale matrix
+        //    will handle the visual scaling.
+        // ---------------------------------------
         public void Draw(SpriteBatch spriteBatch)
         {
             if (!Visible)
                 return;
 
-            // Divide the button texture into thirds
-            int segmentWidth = Game1.ButtonT.Width / 3;
-            int buttonHeight = Game1.ButtonT.Height; // Assuming height is 64
+            // Check hover by using adjusted mouse
+            Point adjustedMousePos = GetAdjustedMousePosition();
+            bool hovered = Hitbox.Contains(adjustedMousePos);
+            Color buttonColor = hovered ? Color.White : new Color(200, 200, 200);
 
-            // Left, center, and right source rectangles
-            Rectangle leftSource = new Rectangle(0, 0, segmentWidth, buttonHeight);
-            Rectangle centerSource = new Rectangle(segmentWidth, 0, segmentWidth, buttonHeight);
-            Rectangle rightSource = new Rectangle(Game1.ButtonT.Width - segmentWidth, 0, segmentWidth, buttonHeight);
 
-            // Draw the left section
 
-            Color c = Hitbox.Contains(Game1.currentMouseState.Position.ToVector2()) ? new Color(255, 255, 255) : new Color(200, 200, 200);
 
-            spriteBatch.Draw(Game1.ButtonT, new Rectangle(Hitbox.X, Hitbox.Y, segmentWidth, Hitbox.Height), leftSource, c);
-
-            // Draw the center section repeatedly to fill the middle width
-            int centerX = Hitbox.X + segmentWidth;
-            int centerWidth = Hitbox.Width - 2 * segmentWidth;
-
-            for (int x = centerX; x < centerX + centerWidth; x += segmentWidth)
+            if (hovered && Text.StartsWith("Maximum Autosave Age"))
             {
-                // If the center width isn't a perfect multiple, handle the remaining width
-                int remainingWidth = Math.Min(segmentWidth, centerX + centerWidth - x);
-                spriteBatch.Draw(Game1.ButtonT, new Rectangle(x, Hitbox.Y, remainingWidth, Hitbox.Height),
-                    new Rectangle(centerSource.X, centerSource.Y, remainingWidth, buttonHeight), c);
+                string ageText = Game1.MaxAutosaveAge switch
+                {
+                    0 => "never autosave",
+                    99999 => "always autosave",
+                    _ => $"only autosave if the world's starting age is {Game1.MaxAutosaveAge} years old or less"
+                };
+
+                spriteBatch.DrawString(Game1.Shibafont, $"Your game will {ageText}.", new Vector2(50, 1320), Color.White);
+                
+                if (Game1.MaxAutosaveAge != 0)
+                {
+                    spriteBatch.DrawString(Game1.Shibafont, "If saving games takes too long on your device, consider setting this higher, or set it to \"Never Autosave\".", new Vector2(50, 1350), Color.White);
+                }
+            }
+            else if (hovered && Text.StartsWith("Edit Appearance"))
+            {
+                if (!((Game1.MostRecentPartyTurnArchitect.Room != null ? Game1.MostRecentPartyTurnArchitect.Room.Objects : Game1.MostRecentPartyTurnArchitect.Block.Objects).Any(o => o.Type == "chromaweaver")))
+                {
+                    spriteBatch.DrawString(Game1.Shibafont, "You need to be near a chromaweaver.", new Vector2(50, 1400), Color.White);
+                }
+            }
+            else if (hovered && Text.StartsWith("Path To Exit"))
+            {
+                Game1.DrawCenteredTextAtPosition(spriteBatch, "Order your party to locate the exit and", 2235, 70, Game1.BabyShibafont, Color.White);
+                Game1.DrawCenteredTextAtPosition(spriteBatch, "use all turns to leave the structure", 2235, 100, Game1.BabyShibafont, Color.White);
+            }
+            else if (hovered && Text == ("Ascendant"))
+            {
+                Game1.DrawCenteredTextAtPosition(spriteBatch, "This mode provides no guidance.", 2060, 700, Game1.BabyShibafont, Color.White);
+                Game1.DrawCenteredTextAtPosition(spriteBatch, "Please familiarize yourself with Chronicle before attempting.", 2060, 720, Game1.BabyShibafont, Color.White);
+            }
+            else if (hovered && Text.StartsWith("Sweep Structure Loot"))
+            {
+                if(Game1.MostRecentPartyTurnArchitect != null && Game1.MostRecentPartyTurnArchitect.Room != null && Game1.MostRecentPartyTurnArchitect.Structure.Type == "market")
+                {
+                    Game1.DrawCenteredTextAtPosition(spriteBatch, "With certain guards outside, this", 2235, 70, Game1.BabyShibafont, Color.Pink);
+                    Game1.DrawCenteredTextAtPosition(spriteBatch, "action might be unwise.", 2235, 100, Game1.BabyShibafont, Color.Pink);
+                }
+                else if (Game1.MostRecentPartyTurnArchitect != null && Game1.MostRecentPartyTurnArchitect.Room != null && Game1.MostRecentPartyTurnArchitect.Structure.Type == "prism")
+                {
+                    Game1.DrawCenteredTextAtPosition(spriteBatch, "With certain mines around, this", 2235, 70, Game1.BabyShibafont, Color.Pink);
+                    Game1.DrawCenteredTextAtPosition(spriteBatch, "action might be unwise.", 2235, 100, Game1.BabyShibafont, Color.Pink);
+                }
+                else
+                {
+                    Game1.DrawCenteredTextAtPosition(spriteBatch, "Order your party to carry ALL useful items", 2235, 70, Game1.BabyShibafont, Color.White);
+                    Game1.DrawCenteredTextAtPosition(spriteBatch, "inside this building outside of the building", 2235, 100, Game1.BabyShibafont, Color.White);
+                    Game1.DrawCenteredTextAtPosition(spriteBatch, "This might take a while if the structure is large", 2235, 130, Game1.BabyShibafont, Color.Pink);
+                }
+            }
+            else if (hovered && Text.StartsWith("Resume the Cycle") && GameStates[0] == "dead")
+            {
+                Game1.DrawCenteredText(spriteBatch, "You will re-enter your world as a new vessel.", 1000, Game1.BabyShibafont, Color.White);
+                Game1.DrawCenteredText(spriteBatch, "Your dead character's impact will remain in the world.", 1030, Game1.BabyShibafont, Color.White);
+            }
+            else if (hovered && Text.StartsWith("Assemble Raft"))
+            {
+                Game1.DrawCenteredTextAtPosition(spriteBatch, "Craft a heavy raft that allows slow water travel.", 2150, 900, Game1.BabyShibafont, Color.Cyan);
             }
 
-            // Draw the right section
-            spriteBatch.Draw(Game1.ButtonT, new Rectangle(Hitbox.X + Hitbox.Width - segmentWidth, Hitbox.Y, segmentWidth, Hitbox.Height), rightSource, c);
+            else if (hovered && Text.StartsWith("Return To Title") && GameStates[0] == "dead")
+            {
+                if(Game1.CombatSimActive)
+                {
+                }
+                else
+                {
+                    Game1.DrawCenteredText(spriteBatch, "Save the world and return to title. You may re-enter the world from the Load Game screen.", 1000, Game1.BabyShibafont, Color.White);
+                    Game1.DrawCenteredText(spriteBatch, "Your dead character's impact will remain in the world.", 1030, Game1.BabyShibafont, Color.White);
+                }
+            }
 
-            // Measure the size of the text using the font
+
+            // Shared button style (see UITheme.ButtonFrame)
+            if (Inactive)
+            {
+                UITheme.ButtonFrame(spriteBatch, Hitbox, false, false);
+                Vector2 ts = Game1.Shibafont.MeasureString(Text);
+                spriteBatch.DrawString(Game1.Shibafont, Text, new Vector2(Hitbox.X + (Hitbox.Width - ts.X) / 2f, Hitbox.Y + (Hitbox.Height - ts.Y) / 2f), UITheme.Text * 0.35f);
+                spriteBatch.Draw(UITheme.Pixel, Hitbox, Color.Black * 0.45f);
+                return;
+            }
+            bool pressedNow = hovered && Game1.currentMouseState.LeftButton == ButtonState.Pressed;
+            UITheme.ButtonFrame(spriteBatch, Hitbox, hovered || Selected, pressedNow || Selected);
+
+            // Centered text in the button
             Vector2 textSize = Game1.Shibafont.MeasureString(Text);
-
-            // Calculate the position to draw the text centered in the button
-            float textX = Hitbox.X + (Hitbox.Width / 2) - (textSize.X / 2);
-            float textY = Hitbox.Y + (Hitbox.Height / 2) - (textSize.Y / 2);
-
-            // Draw the centered text
-            spriteBatch.DrawString(Game1.Shibafont, Text, new Vector2(textX, textY), Color.White);
-        }
-
-        public bool Clicked()
-        {
-            // Calculate the scale factors dynamically based on the back buffer dimensions
-            float scaleX = (float)Game1.PreferredBackBufferWidth / 2560f;
-            float scaleY = (float)Game1.PreferredBackBufferHeight / 1440f;
-
-            // Adjust the mouse position based on the calculated scale factors
-            Point adjustedMousePosition = new Point(
-                (int)(Game1.currentMouseState.X / scaleX),
-                (int)(Game1.currentMouseState.Y / scaleY)
+            Vector2 textPos = new Vector2(
+                Hitbox.X + (Hitbox.Width - textSize.X) / 2f,
+                Hitbox.Y + (Hitbox.Height - textSize.Y) / 2f
             );
 
-            if (Game1.previousMouseState.LeftButton == ButtonState.Released &&
-                Game1.currentMouseState.LeftButton == ButtonState.Pressed &&
-                Hitbox.Contains(adjustedMousePosition) &&
-                Visible)
+            spriteBatch.DrawString(Game1.Shibafont, Text, textPos, hovered ? UITheme.Text : UITheme.Text * 0.85f);
+        }
+
+        // ---------------------------------------
+        // 3. Clicked & Pressed: Same principle
+        // ---------------------------------------
+        public bool Clicked()
+        {
+            if (!Visible || Inactive)
+                return false;
+
+            Point adjustedMousePos = GetAdjustedMousePosition();
+
+            bool mouseJustPressed =
+                Game1.previousMouseState.LeftButton == ButtonState.Released &&
+                Game1.currentMouseState.LeftButton == ButtonState.Pressed;
+
+            if (mouseJustPressed && Hitbox.Contains(adjustedMousePos))
             {
-                Game1.MenuSelect.Play(volume: 0.2f, pitch: 0.0f, pan: 0.0f);
+                Game1.MenuSelect.Play(volume: Game1.SoundVolume / 100f, pitch: 0.0f, pan: 0.0f);
                 return true;
             }
-            else
-            {
-                return false;
-            }
+            return false;
         }
 
         public bool Pressed()
         {
-            // Calculate the scale factors dynamically based on the back buffer dimensions
-            float scaleX = (float)Game1.PreferredBackBufferWidth / 2560f;
-            float scaleY = (float)Game1.PreferredBackBufferHeight / 1440f;
-
-            // Adjust the mouse position based on the calculated scale factors
-            Point adjustedMousePosition = new Point(
-                (int)(Game1.currentMouseState.X / scaleX),
-                (int)(Game1.currentMouseState.Y / scaleY)
-            );
-
-            if (Game1.currentMouseState.LeftButton == ButtonState.Pressed &&
-                Hitbox.Contains(adjustedMousePosition) &&
-                Visible)
-            {
-                return true;
-            }
-            else
-            {
+            if (!Visible || Inactive)
                 return false;
-            }
+
+            Point adjustedMousePos = GetAdjustedMousePosition();
+
+            bool mouseIsDown = (Game1.currentMouseState.LeftButton == ButtonState.Pressed);
+
+            return mouseIsDown && Hitbox.Contains(adjustedMousePos);
         }
     }
 }

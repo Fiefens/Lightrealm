@@ -15,17 +15,52 @@ namespace Lightrealm
         public string Type { get; set; }
         public string GUID { get; set; }
 
-        private int _ownerId;
-        
-        public Entity Owner
-        {
-            get => EntityGet<Entity>(_ownerId);
-            set => _ownerId = value?.ID ?? 0;
-        }
+        public int HouseIndex = 0;
 
         public string FakeIsofractalColor { get; set; }
 
         public EntityList<Room> Rooms { get; set; } = new EntityList<Room>();
+
+        public int DrawIndex = -1;
+
+        public int Variant;
+
+        public bool Regenerate = true;
+
+        /// <summary>
+        /// Razed: the building stands as a burned-out shell. Whenever its rooms exist (now, or each time the
+        /// district loads) everything in them but the doors and named heirlooms is gone, and the floor is littered
+        /// with the blocks and timber it was built from.
+        /// </summary>
+        [System.Runtime.Serialization.OptionalField] public bool Burned;
+
+        /// <summary>Strips the rooms down to rubble. Safe to call repeatedly.</summary>
+        public void BurnInterior()
+        {
+            if (!Burned || Rooms == null) return;
+            var w = Game1.GameWorld;
+            Location loc = Block?.District?.Location;
+            Material wood = loc?.HomeCivilization?.CulturalWood ?? (w.Woods.Count > 0 ? w.Woods[0] : null);
+            var stones = Materials.Where(m => m != null && w.Stones.Contains(m)).ToList();
+            Material stone = stones.FirstOrDefault() ?? loc?.HomeCivilization?.CulturalStone ?? (w.Stones.Count > 0 ? w.Stones[0] : null);
+
+            foreach (Room room in Rooms)
+            {
+                if (room?.Objects == null) continue;
+                // Rubble already there (burned on an earlier load)? Leave it.
+                if (room.Objects.Any(o => o.Type == "block" || o.Type == "log") && room.Objects.All(o => o.Type == "block" || o.Type == "log" || o.Type.Contains("door") || o.Type == "staircase" || o.Name != null)) continue;
+                foreach (Object o in room.Objects.Where(o => !o.Type.Contains("door") && o.Type != "staircase" && o.Name == null).ToList())
+                    room.Objects.Remove(o);
+                int n = w.rnd.Next(2, 6);
+                for (int i = 0; i < n; i++)
+                {
+                    bool timber = wood != null && (stone == null || w.rnd.Next(2) == 0);
+                    Material m = timber ? wood : stone;
+                    if (m == null) continue;
+                    room.Objects.Add(new Object(null, timber ? "log" : "block", new EntityList<Material> { m }, null));
+                }
+            }
+        }
 
         public EntityList<Object> HistoricalObjects { get; set; } = new EntityList<Object>();
 
@@ -38,6 +73,9 @@ namespace Lightrealm
         public int ConstructionYear { get; set; } = 0;
 
         public int DoorIntegrity { get; set; } = 100;
+        public Entity Owner;
+        public Deity PrayingDeity;
+        public Block Block;
 
         public int Age
         {
@@ -48,23 +86,7 @@ namespace Lightrealm
             }
         }
 
-        public int MarketDebt { get; set; } = 0;
-
-        private int _prayingDeityId;
-        
-        public Deity PrayingDeity
-        {
-            get => EntityGet<Deity>(_prayingDeityId);
-            set => _prayingDeityId = value?.ID ?? 0;
-        }
-
-        private int _blockId;
-        
-        public Block Block
-        {
-            get => EntityGet<Block>(_blockId);
-            set => _blockId = value?.ID ?? 0;
-        }
+        public int MarketDebtToUs { get; set; } = 0;
 
         public int XInDistrict { get; set; }
         public int ZInDistrict { get; set; }
@@ -82,15 +104,28 @@ namespace Lightrealm
                 FakeIsofractalColor = "white";
             }
 
-            GUID = Guid.NewGuid().ToString();
+            GUID = "structure-" + ID;      // unique and the same on every copy of the world (a random Guid broke determinism)
             Rooms = rooms;
             Block = block;
 
             ConstructionYear = constructionYear;
 
+            var takenIndices = Block.Structures.Select(s => s.DrawIndex).ToHashSet();
+
+
+
+            List<int> available = Enumerable.Range(1, 6).Where(i => !takenIndices.Contains(i)).ToList();
+
+            if (available.Any())
+            {
+                this.DrawIndex = available[Game1.GameWorld.rnd.Next(available.Count)];
+            }
+
             Block.District.Location.AllStructures.Add(this);
 
-            if(type == "sanctum" || type == "outpost" || type == "spire")
+
+
+            if (type == "sanctum" || type == "outpost" || type == "spire")
             {
                 Name = Block.District.Location.Name;
             }
@@ -99,7 +134,9 @@ namespace Lightrealm
                 Name = Game1.GameWorld.GenerateUniqueName("1S" + (Game1.GameWorld.rnd.Next(2, 4)) + "s 1S" + (Game1.GameWorld.rnd.Next(2, 4)) + "s", this, Game1.GameWorld.rnd);
             }
 
-            if(type == "shrine")
+            Variant = Game1.GameWorld.rnd.Next(1,4);
+
+            if (type == "shrine")
             {
                 if (block.District.Location.PrimaryRace == Game1.GameWorld.GetRace("nightfell"))
                 {
@@ -134,13 +171,17 @@ namespace Lightrealm
 
             ReferredToNames = new List<string>() { Name, Name + ", " + type, ID.ToString() };
 
-            if (Type == "house" || Type == "bighouse")
+            if (Type == "house" || Type == "big house")
             {
-                int count = Block.Structures.Count(s => s.Type == "house" || s.Type == "bighouse");
+                int count = Block.Structures.Count(s => s.Type == "house" || s.Type == "big house");
                 Block.District.MaxPopulation += Game1.GameWorld.HousingValue;
 
                 AddReferredToName("house " + (count + 1).ToString());
+
+                HouseIndex = count + 1;
             }
+
+            Game1.GameWorld.SubjectsToWriteAbout.Add(this);
         }
 
         public string GetRoomStructure()
@@ -243,10 +284,10 @@ namespace Lightrealm
             // Random introductory sentences
             List<string> introductions = new List<string>
     {
-        $"You see a {Type} called {Name}.",
-        $"The {Type} named {Name} stands before you.",
-        $"In front of you is a {Type} known as {Name}.",
-        $"You come across a {Type} known as {Name}."
+        $"You see a {Materials[0].Name} {Type} called {Name}.",
+        $"The {Materials[0].Name} {Type} named {Name} stands before you.",
+        $"In front of you is a {Materials[0].Name} {Type} known as {Name}.",
+        $"You come across a {Type} made of {Materials[0].Name} known as {Name}."
     };
 
             // Select a random introduction
