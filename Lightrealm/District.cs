@@ -2,7 +2,9 @@
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -10,6 +12,7 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using System.Xml.Serialization;
 
 namespace Lightrealm
 {
@@ -17,13 +20,7 @@ namespace Lightrealm
     public class District : Entity
     {
         public bool IsPrimary { get; set; } = false;
-
-        private int _locationId;
-        public Location Location
-        {
-            get => EntityGet<Location>(_locationId);
-            set => _locationId = value?.ID ?? 0;
-        }
+        public Location Location;
 
         public EntityList<Architect> AllArchitectsInDistrict()
         {
@@ -35,11 +32,17 @@ namespace Lightrealm
             return architects;
         }
 
+
+        public Room PylonRoom = null;
+        public Block PylonBlock1 = null;
+        public Block PylonBlock2 = null;
+        public bool PylonsPlaced = false;
+
         public int UnplacedPopulation { get; set; }
 
         public int MaxPopulation { get; set; }
 
-        public EntityHashSet<Architect> Architects { get; set; } = new EntityHashSet<Architect>();
+        public EntityHashSet<Architect> DistrictArchitects { get; set; } = new EntityHashSet<Architect>();
 
         public EntityHashSet<Architect> ArchitectsToRemove { get; set; } = new EntityHashSet<Architect>();
 
@@ -81,8 +84,6 @@ namespace Lightrealm
             {
                 for (int DistrictZ = 0; DistrictZ < 7; DistrictZ++)
                 {
-                    DistrictMap[DistrictX + DistrictZ * 7] = new Block(DistrictX, DistrictZ, this);
-
                     if (Location.Type == "preserve")
                     {
                         DistrictMap[DistrictX + DistrictZ * 7].Biome = new List<string>() { "water", "taiga", "forest", "plains" }[Game1.GameWorld.rnd.Next(4)];
@@ -171,7 +172,7 @@ namespace Lightrealm
 
         public int Population()
         {
-            return Architects.Count() + UnplacedPopulation;
+            return DistrictArchitects.Count() + UnplacedPopulation;
         }
 
         public void SupplyLocation(int Intensity)
@@ -312,7 +313,7 @@ namespace Lightrealm
                                     AddOrUpdateItem("flair", materials, 1);
                                     break;
                                 case > 19:
-                                    AddOrUpdateItem("bolt", materials, 1);
+                                    AddOrUpdateItem("roll", materials, 1);
                                     break;
                             }
                         }
@@ -323,7 +324,7 @@ namespace Lightrealm
 
                         void AddSpicePouch(string spiceType, string spiceMaterial)
                         {
-                            List<string> containedItems = new List<string> { $"{spiceType},{Game1.GameWorld.rnd.Next(10, 20)},{spiceMaterial}" };
+                            List<string> containedItems = new List<string> { $"{spiceType},{10},{spiceMaterial}" };
                             string contained = GenerateContainedItems(containedItems);
                             AddOrUpdateItem($"{spiceMaterial} pouch", spiceMaterials, 1, contained);
                         }
@@ -351,7 +352,7 @@ namespace Lightrealm
 
                         void AddCoffeeCrate(string spiceType, string spiceMaterial)
                         {
-                            List<string> containedItems = new List<string> { $"{spiceType},{Game1.GameWorld.rnd.Next(10, 15)},{spiceMaterial}" };
+                            List<string> containedItems = new List<string> { $"{spiceType},{10},{spiceMaterial}" };
                             string contained = GenerateContainedItems(containedItems);
                             AddOrUpdateItem("coffee crate", coffeeMaterials, 1, contained);
                         }
@@ -367,7 +368,7 @@ namespace Lightrealm
 
                         void AddTeaCrate(string spiceType, string spiceMaterial)
                         {
-                            List<string> containedItems = new List<string> { $"{spiceType},{Game1.GameWorld.rnd.Next(10, 15)},{spiceMaterial}" };
+                            List<string> containedItems = new List<string> { $"{spiceType},{10},{spiceMaterial}" };
                             string contained = GenerateContainedItems(containedItems);
                             AddOrUpdateItem("tea crate", teaMaterials, 1, contained);
                         }
@@ -395,13 +396,13 @@ namespace Lightrealm
                         if (Game1.GameWorld.rnd.Next(0, 5) == 0)
                             AddOrUpdateItem("scythe", new List<string> { Location.HomeCivilization.CulturalMetal.Name }, 1);
                         if (Game1.GameWorld.rnd.Next(0, 5) == 0)
-                            AddOrUpdateItem("axe", new List<string> { Location.HomeCivilization.CulturalMetal.Name }, 1);
+                            AddOrUpdateItem("work axe", new List<string> { Location.HomeCivilization.CulturalMetal.Name }, 1);
                         if (Game1.GameWorld.rnd.Next(0, 5) == 0)
                             AddOrUpdateItem("shovel", new List<string> { Location.HomeCivilization.CulturalMetal.Name }, 1);
                         break;
 
                     case "military":
-                        string[] weaponTypes = { "shortsword", "greatsword", "battle axe", "greataxe", "rapier", "spear", "pike", "mace", "hammer", "shield", "whip", "scourge" };
+                        string[] weaponTypes = { "shortsword", "longsword", "battle axe", "greataxe", "rapier", "spear", "pike", "mace", "war hammer", "shield", "whip", "scourge" };
                         foreach (string weapon in weaponTypes)
                             if (Game1.GameWorld.rnd.Next(0, 12) == 0)
                                 AddOrUpdateItem(weapon, new List<string> { Location.HomeCivilization.CulturalMetal.Name }, 1);
@@ -487,7 +488,7 @@ namespace Lightrealm
                             AddOrUpdateItem("jar", materials, 1, contained);
                         }
                         if (Game1.GameWorld.rnd.Next(0, 10) == 0)
-                            AddOrUpdateItem("waxtablet", new List<string> { Game1.GameWorld.Waspwax.Name }, 1);
+                            AddOrUpdateItem("wax tablet", new List<string> { Game1.GameWorld.Waspwax.Name }, 1);
                         if (Game1.GameWorld.rnd.Next(0, 5) == 0)
                             AddOrUpdateItem("candle", new List<string> { Game1.GameWorld.Waspwax.Name }, 1);
                         if (Game1.GameWorld.rnd.Next(0, 2) == 0)
@@ -584,7 +585,7 @@ namespace Lightrealm
                 {
                     architect.Task = "druidcrafting";
 
-                    architect.Target = (architect.Location.Region, architect.Location, architect.District, architect.Block, architect.Room);
+                    architect.Target = (architect.Location, architect.District, architect.Block, architect.Room);
                     architect.CyclesLeftInTask = 500;
 
                     return;
@@ -613,7 +614,7 @@ namespace Lightrealm
                     case "house":
                     case "ship":
                     case "cove":
-                    case "mound":
+                    case "hoard":
                     case "monastery":
                     case "bastion":
                     case "fort":
@@ -643,6 +644,9 @@ namespace Lightrealm
                     case "commune":
                         possibleTasks.AddRange(new List<string> { "study", "discussion", "waitforgame" });
                         break;
+                    case "library":
+                        possibleTasks.AddRange(new List<string> { "study" });
+                        break;
                     case "tavern":
                         possibleTasks.AddRange(new List<string> { "waitforgame", "waitforgame", "waitforgame", "sleeping", "eating", "drinking", "socializing", "performmusic", "performpoetry" });
                         break;
@@ -658,14 +662,14 @@ namespace Lightrealm
                 architect.Task = possibleTasks[Game1.GameWorld.rnd.Next(possibleTasks.Count())];
                 architect.CyclesLeftInTask = architect.Task switch
                 {
-                    "vacanttfortrade" => 600, // spend a minute before deciding if you want to do something again
+                    "vacantfortrade" => 600, 
                     "druidcrafting" => 300, // druidcraft for 30 seconds
                     "drinking" => 300, // drinking a glass or bucketish cup water takes roughly around 30 seconds
                     "drinkingcaffeine" => 500, // savor caffeine a bit, though. also it's hot
                     "eating" => 500, // this takes longer for a similar reason, also it's food
                     "sleeping" => 350000,
                     "discussion" => 500, // chat chat chat chat
-                    "study" => 3000, // takes five minutes at minimum
+                    "study" => 10000, // takes five minutes at minimum
                     "socializing" => 300, // conversations don't last too long, but I want them going in and out often if it's the well
                     "performmusic" => 500,
                     "waitforgame" =>  2000,
@@ -690,7 +694,7 @@ namespace Lightrealm
                 // Randomly adjust CyclesLeftInTask with a variation of -50 to +50, ensuring a minimum of 50
                 architect.CyclesLeftInTask = Math.Max(architect.CyclesLeftInTask + Game1.GameWorld.rnd.Next(-50, 51), 50);
             }
-            architect.Target = (architect.Location.Region, architect.Location, architect.District, architect.Block, architect.Room);
+            architect.Target = (architect.Location, architect.District, architect.Block, architect.Room);
         }
 
 
@@ -698,10 +702,19 @@ namespace Lightrealm
         EntityList<Structure> GetPossibleStructures(Architect a)
         {
             EntityList<Structure> possibleStructures = new EntityList<Structure>();
+
+            if (a.IsAlive == false && Location.Type == "tomb")
+            {
+                possibleStructures.Add(Location.AllStructures[0]);
+                return possibleStructures;
+            }
+
             for (int DistrictX = 0; DistrictX < 7; DistrictX++)
             {
                 for (int DistrictZ = 0; DistrictZ < 7; DistrictZ++)
                 {
+
+
                     if (Game1.ConvertProfessionToBuilding.ContainsKey(a.Profession))
                     {
                         var structures = DistrictMap[DistrictX + DistrictZ * 7].Structures
@@ -735,18 +748,315 @@ namespace Lightrealm
         }
 
 
+        /// <summary>
+        /// Safety pass: drops references to deleted entities from this location's structures, rooms, blocks and
+        /// district lists, so leftovers from Delete() (or old saves) can't crash loading.
+        /// </summary>
+        /// <summary>A deep room (past the first five when there are enough) in a building of this district, or null.</summary>
+        Room PickPylonRoom()
+        {
+            Structure st = Location.AllStructures.FirstOrDefault(x => x.Block?.District == this && x.Rooms.Count > 0);
+            if (st == null) return null;
+            int roomCount = st.Rooms.Count;
+            return roomCount > 5 ? st.Rooms[Game1.GameWorld.rnd.Next(5, roomCount)] : st.Rooms[0];
+        }
+
+        void PruneDeletedReferences()
+        {
+            Location.AllStructures.RemoveMissing();
+            foreach (Structure st in Location.AllStructures)
+            {
+                st.HistoricalObjects.RemoveMissing();
+                st.HistoricalObjects.RemoveDuplicates();
+                foreach (Room r in st.Rooms)
+                {
+                    r.Objects.RemoveMissing();
+                    r.Objects.RemoveDuplicates();
+                    r.Architects.RemoveMissing();
+                    r.Architects.RemoveDuplicates();
+                }
+            }
+            if (Location.Prism != null)
+                Location.Prism.HistoricalObjects.RemoveMissing();
+            foreach (District d in Location.Districts)
+            {
+                d.DistrictArchitects._entityIds.RemoveWhere(id => !Game1.GameWorld.EntityLedger.ContainsKey(id) && !Game1.TemporaryEntityLedger.ContainsKey(id));
+                foreach (Block b in d.DistrictMap)
+                {
+                    b.Objects.RemoveMissing();
+                    b.Objects.RemoveDuplicates();
+                    b.Architects.RemoveMissing();
+                    b.Architects.RemoveDuplicates();
+                }
+            }
+        }
+
+        /// <summary>Someone who is already dead when the place loads (a prisoner who died in their bonds, say) lies with their
+        /// belongings on the ground beside them, rather than keeping them in an inventory you can't reach.</summary>
+        static void DropBelongingsIfDead(Architect a)
+        {
+            if (a == null || a.IsAlive) return;
+            if (a.Inventory.Count() > 0 || a.MainHeldObject != null || a.OffHeldObject != null
+                || a.Clothing.Any(o => o.Type != "brassiere" && o.Type != "undergarment"))
+                a.DropInventory(false);
+        }
+
+        /// <summary>The world's next entity ID when this district last loaded: anything with a higher ID was created during the visit.</summary>
+        int LoadIdWatermark;
+
+        /// <summary>A named object a regenerating building produced this visit that nobody touched. Such loot used to be kept in
+        /// the building's history on unload, and since the rooms regenerate every visit, each visit added another batch that
+        /// was saved forever (saves grew slower and slower). It's regenerated like any other loot instead.</summary>
+        bool IsUntouchedFreshLoot(Object o, Room r, Structure s) =>
+            s.Regenerate && o.ID >= LoadIdWatermark && o.SpawnRoomID == r.ID && o.Significance == 0
+            && o.HookedObjective == null && o.IAmAFinalPointerThatFollowsAfterThisObjective == null
+            && !Game1.GameWorld.AllArtifacts.Contains(o);
+
+        /// <summary>The next calamity stronghold up the chain from this one (whoever its ruler serves), if there is one.</summary>
+        Location NextCalamityStronghold()
+        {
+            var w = Game1.GameWorld;
+            if (!w.CalamityStructures.Contains(Location.Type)) return null;
+            if (Location.Government is not Architect ruler || ruler.Master == null) return null;
+            var master = ruler.Master;
+            var held = w.AllLocations.FirstOrDefault(l => l != Location && l.Government == master && w.CalamityStructures.Contains(l.Type));
+            if (held != null) return held;
+            if (master.Location != null && master.Location != Location && w.CalamityStructures.Contains(master.Location.Type)) return master.Location;
+            if (master.HomeLocation != null && master.HomeLocation != Location && w.AllLocations.Contains(master.HomeLocation)) return master.HomeLocation;
+            return null;
+        }
+
+        /// <summary>Calamity strongholds hide a "map to X" somewhere in their rooms: another way to find the next stronghold
+        /// besides asking around. One per visit (it's regenerated with the rooms unless someone takes it).</summary>
+        void PlaceCalamityMap(EntityList<Structure> structures)
+        {
+            var target = NextCalamityStronghold();
+            if (target == null) return;
+            var rooms = structures.SelectMany(s => s.Rooms).ToList();
+            if (rooms.Count == 0) return;
+            if (rooms.Any(r => r.Objects.Any(o => o.Type == "map" && o.MapToLocationID == target.ID))) return;
+
+            var w = Game1.GameWorld;
+            var paper = w.Cloths.Count() > 0 ? w.Cloths[w.rnd.Next(w.Cloths.Count())] : null;
+            if (paper == null) return;
+            var map = new Object(null, "map", new EntityList<Material>() { paper }, null);
+            map.Name = "map to " + target.Name;
+            map.MapToLocationID = target.ID;
+            var room = rooms.Count > 1 ? rooms[1 + w.rnd.Next(rooms.Count - 1)] : rooms[0];   // somewhere past the entrance
+            map.Room = room;
+            map.Block = room.Structure.Block;
+            room.Objects.Add(map);
+            map.UpdateNames(true, null, true);
+        }
+
         public void Load()
         {
+            LoadIdWatermark = Game1.GameWorld.NextUniqueID;
             IsLoaded = true;
+            Game1.LastNameUpdateCycle = 0.0;
+            //this is requried for allsubjects
+            Game1.LastLoadedDistrict = this;
+
+            Game1.ArchitectIndex = 0;
+
+            PruneDeletedReferences();
 
             Game1.AllSubjects = Game1.CollectAllSubjects(Game1.MostRecentPartyTurnArchitect, "none");
 
-            EntityList<Architect> allArchitects = new EntityList<Architect>();
-            allArchitects.AddRange(Architects);
+            EntityList<Architect> allArchitectsThatIThinkNeedSpecialProcessing = new EntityList<Architect>();
+
+
+            foreach(Architect a in DistrictArchitects)
+            {
+                a.PopulateSelf(Game1.GameWorld.HumanoidRaces.Contains(a.Race));
+                a.Task = "";
+                a.Target = (null, null, null, null);
+            }
+
+
+            allArchitectsThatIThinkNeedSpecialProcessing.AddRange(DistrictArchitects);
 
             EntityList<Structure> allDistrictStructures = new EntityList<Structure>();
 
-            if(this.Location.AllStructures.Count > 0)
+            if (Game1.GameWorld.GamePlayerAssociation.ActiveParty != null)
+                Game1.GameWorld.GamePlayerAssociation.ActiveParty.ReceivedPlanMessageThisLoad = false;
+
+            List<int> outskirtsBlockIndexes = new List<int>()
+{
+    // Top row
+    0, 1, 2, 3, 4, 5, 6,
+    
+    // Right column (without corners already added)
+    13, 20, 27, 34, 41,
+
+    // Bottom row
+    42, 43, 44, 45, 46, 47, 48,
+
+    // Left column (without corners already added)
+    7, 14, 21, 28, 35
+};
+
+            List<int> allBlockIndexes = new List<int>()
+{
+    0, 1, 2, 3, 4, 5, 6,
+    7, 8, 9, 10, 11, 12, 13,
+    14, 15, 16, 17, 18, 19, 20,
+    21, 22, 23, 24, 25, 26, 27,
+    28, 29, 30, 31, 32, 33, 34,
+    35, 36, 37, 38, 39, 40, 41,
+    42, 43, 44, 45, 46, 47, 48
+};
+
+            //scaffold blocks
+
+
+            if (Game1.GameWorld.AllFactions.Any(f => f.CurrentPlan != null && f.CurrentPlan.PlanLocation == this.Location))
+            {
+                foreach(int i in outskirtsBlockIndexes)
+                {
+                    if(Game1.r.Next(2) == 1)
+                    {
+                        int Scaffolds = Game1.r.Next(2, 5);
+
+                        for (int Z = 0; Z < Scaffolds; Z++)
+                            DistrictMap[i].Objects.Add(new Object(null, "scaffold", new EntityList<Material>() { Location.Region.HarvestableMetal }, false, false, null, null, 1000, false, DistrictMap[i], null, null, false));
+                    }
+                }
+            }
+
+
+
+
+
+
+            // Populate AllImportantEntities_Domains
+            Game1.AllImportantEntities_Domains = new EntityList<Entity>();
+            foreach (Entity domain in Game1.GameWorld.Domains)
+            {
+                Game1.AllImportantEntities_Domains.Add(domain);
+            }
+
+            // Populate AllImportantEntities_Locations
+            Game1.AllImportantEntities_Locations = new EntityList<Entity>(
+                Game1.GameWorld.AllLocations
+                    .SelectMany(location => location.AllStructures.Concat(new EntityList<Entity> { location }))
+                    .Concat(Game1.GameWorld.AllHistoricalArchitects)
+            );
+
+
+
+            //because traders can be in a unit somewhere in Nebraska, we want to make sure if we load them here we are certain ablout their whereabouts.
+
+            foreach (Group g in this.Location.TradersAtThisLocation)
+            {
+                foreach(Architect a in g.Architects)
+                {
+                    a.Location = this.Location;
+                    a.District = this;
+
+                    if(!a.SelfPopulated)
+                    {
+                        a.PopulateSelf(true);
+                    }
+                }
+            }
+
+
+
+            static void TakeFrom(Architect holder, Object O)
+            {
+                if (holder == null) return;
+                if (holder.MainHeldObject == O) holder.MainHeldObject = null;
+                if (holder.OffHeldObject == O) holder.OffHeldObject = null;
+                holder.Inventory.Remove(O);
+                holder.Clothing.Remove(O);
+            }
+
+            //max of 4 objectives, prioritize those that are active.
+
+            var sortedObjectives = Location.Objectives.Where(o => o.IsActiveObjective)
+    .OrderByDescending(o => o.ParentQuest.Objectives.IndexOf(o) == 1) // true (1) comes before false (0)
+    .ThenBy(o => o.ParentQuest.Objectives.IndexOf(o)) // sort within groups by index (0 or 1)
+    .Take(4)
+    .ToList();
+
+            if (Location.Districts[0] == this)
+            {
+                foreach (Objective o in sortedObjectives)
+                {
+                    // A hook deleted since the objective was made can't be placed.
+                    if (o.Hook == null || !Game1.GameWorld.EntityLedger.ContainsKey(o.Hook.ID))
+                        continue;
+                    // A dead hook can't be met (its quest is undone elsewhere); don't mark the map for it.
+                    if (o.Hook is Architect deadHook && !deadHook.IsAlive)
+                        continue;
+
+                    Game1.LoadedHooks.Add(o.Hook);
+
+                    o.Hook.AnnouncedSelfThisLoad = false;
+
+                    int randomIndex = Game1.GameWorld.rnd.Next(allBlockIndexes.Count);
+                    int selectedBlockIndex = allBlockIndexes[randomIndex];
+                    Block b = DistrictMap[selectedBlockIndex];
+
+                    // Something the player's party already carries stays with them.
+                    var partyNow = Game1.GameWorld.GamePlayerAssociation?.ActiveParty?.Architects;
+                    if (o.Hook is Object carried && partyNow != null && partyNow.Any(pa => pa.MainHeldObject == carried || pa.OffHeldObject == carried || pa.Inventory.Contains(carried) || pa.Clothing.Contains(carried)))
+                        continue;
+                    if (o.Hook is Architect inParty && partyNow != null && partyNow.Contains(inParty))
+                        continue;
+
+                    if (o.Hook is Object O)
+                    {
+                        // It may still be sitting in a stash from a past visit; it lives on this block now.
+                        foreach (Structure st in Location.AllStructures)
+                            st.HistoricalObjects.Remove(O);
+                        // Take it out of wherever else in this district it was (another block, a room, someone's pack),
+                        // so the marked block is the one place it actually is.
+                        foreach (Block ob in DistrictMap)
+                        {
+                            if (ob != b) ob.Objects.Remove(O);
+                            foreach (Structure st in ob.Structures)
+                                foreach (Room rm in st.Rooms)
+                                {
+                                    rm.Objects.Remove(O);
+                                    foreach (Architect holder in rm.Architects) TakeFrom(holder, O);
+                                }
+                            foreach (Architect holder in ob.Architects) TakeFrom(holder, O);
+                        }
+                        if (!b.Objects.Contains(O))
+                            b.Objects.Add(O);
+                        O.Block = b;
+                    }
+                    else if (o.Hook is Architect A)
+                    {
+                        // Same for a person: if they already live here (say, inside a building), they move out to the
+                        // marked block instead of being in two places, drawn only in the room.
+                        foreach (Block ob in DistrictMap)
+                        {
+                            ob.Architects.Remove(A);
+                            foreach (Structure st in ob.Structures)
+                                foreach (Room rm in st.Rooms)
+                                    rm.Architects.Remove(A);
+                        }
+                        A.Room = null;
+                        if (Game1.LoadedArchitects.Contains(A)) Game1.LoadedArchitects.Remove(A);
+                        b.Architects.Add(A);
+                        Game1.LoadedArchitects.Add(A);
+                        A.PopulateSelf(Game1.GameWorld.HumanoidRaces.Contains(A.Race));
+                        A.District = this;
+                        A.Location = this.Location;
+                        A.Block = b;
+                    }
+
+                    allBlockIndexes.RemoveAt(randomIndex);
+                }
+            }
+
+
+
+
+            if (this.Location.AllStructures.Count > 0)
             {
                 for (int x = 0; x < 7; x++)
                 {
@@ -758,8 +1068,8 @@ namespace Lightrealm
 
                         if (Decider == 1)
                             DistrictMap[x + z * 7].SocializationTopic = this.Location.AllStructures[Game1.GameWorld.rnd.Next(this.Location.AllStructures.Count)];
-                        else if (Decider == 2 && this.Architects.Count > 0)
-                            DistrictMap[x + z * 7].SocializationTopic = this.Architects.GetRandomItem();
+                        else if (Decider == 2 && this.DistrictArchitects.Count > 0)
+                            DistrictMap[x + z * 7].SocializationTopic = this.DistrictArchitects.GetRandomItem();
                         else
                             DistrictMap[x + z * 7].SocializationTopic = this.Location.GroupsAtThisLocation.Count > 0 ? (this.Location.GroupsAtThisLocation[Game1.GameWorld.rnd.Next(this.Location.GroupsAtThisLocation.Count)]) : (this.Location.Government != null ? this.Location.Government : this.Location);
 
@@ -791,10 +1101,7 @@ namespace Lightrealm
                 }
             }
 
-            if (Location.Prism != null)
-            {
-                allDistrictStructures.Add(Location.Prism);
-            }
+          
 
             if (!HasBeenLoadedEver)
             {
@@ -807,9 +1114,16 @@ namespace Lightrealm
                         DistrictMap[Game1.GameWorld.rnd.Next(49)].Objects.Add(o);
                     }
                 }
+            }
 
 
-                foreach (Structure s in allDistrictStructures)
+
+
+            foreach (Structure s in allDistrictStructures)
+            {
+                // Regenerate only when the old rooms were cleared on unload; if they are still here, keep them
+                // (adding and repopulating again would list every door and piece of furniture twice).
+                if(s.Regenerate && s.Rooms.Count == 0)
                 {
                     Room coreRoom = new Room(s, new EntityList<Object>(), new EntityList<Architect>(), new EntityList<Architect>());
                     s.Rooms.Add(coreRoom);
@@ -820,11 +1134,11 @@ namespace Lightrealm
                     {
                         Layout = Location.Layout;
                     }
-
-                      int extraRoomCount = Layout switch
+                    int extraRoomCount = Layout switch
                     {
-                        "house" or "ship" or "cove" or "mound" or "monastery" => Game1.GameWorld.rnd.Next(0, 4),
-                        "spire" or "archway" or "hallway" or "fortress" or "monument" or "toroid" or "towers" or "outpost" or "fort" or "bastion" or "pyramid" or "sanctum" => Game1.GameWorld.rnd.Next(10, 18),
+                        "house" or "ship" or "cove" or "hoard" or "monastery" => Game1.GameWorld.rnd.Next(0, 4),
+                        "spire" or "archway" or "hallway" or "towers" or "toroid" or "outpost" or "bastion" or "fort" or "pyramid" => Game1.GameWorld.rnd.Next(8, 13),
+                        "fortress" or "monument" or "sanctum" => Game1.GameWorld.rnd.Next(12, 19),
                         "keep" => Game1.GameWorld.rnd.Next(1, 4),
                         "core" or "heart" or "stronghold" => 18,
                         "tower" or "commune" => Game1.GameWorld.rnd.Next(10, 13),
@@ -841,15 +1155,80 @@ namespace Lightrealm
                         r.PopulateRoom();
                     }
 
-                    foreach (Object o in s.HistoricalObjects)
+                    if (s.Burned)
                     {
-                        s.Rooms[Game1.GameWorld.rnd.Next(s.Rooms.Count())].Objects.Add(o);
+                        s.BurnInterior();   // a razed building: only rubble inside
                     }
-                    s.HistoricalObjects.Clear();
+
+                    if(s.Type == "sanctum")
+                    {
+                        s.Regenerate = false; //dont regenerate sanctums bc their artifact or whatever
+                    }
                 }
             }
 
-            if (Location.Market != null)
+
+
+            //pylons
+
+            if (Location.Type == "stronghold")
+            {
+                if(!PylonsPlaced)
+                {
+                    List<int> innerBlockIndexes = new List<int>()
+                    {
+                        8, 9, 10, 11, 12,
+                        15, 16, 17, 18, 19,
+                        22, 23, 24, 25, 26,
+                        29, 30, 31, 32, 33,
+                        36, 37, 38, 39, 40
+                    };
+
+                    int index1 = Game1.GameWorld.rnd.Next(innerBlockIndexes.Count);
+                    Block pylonBlock1 = DistrictMap[innerBlockIndexes[index1]];
+
+                    int index2;
+                    do
+                    {
+                        index2 = Game1.GameWorld.rnd.Next(innerBlockIndexes.Count);
+                    } while (index2 == index1);
+
+                    Block pylonBlock2 = DistrictMap[innerBlockIndexes[index2]];
+
+                    PylonBlock1 = pylonBlock1;
+                    PylonBlock2 = pylonBlock2;
+
+
+                    PylonRoom = PickPylonRoom();
+
+                    Object p1 = new Object(null, "pylon", new EntityList<Material>() { Game1.GameWorld.Shadesteel }, null);
+                    Object p2 = new Object(null, "pylon", new EntityList<Material>() { Game1.GameWorld.Shadesteel }, null);
+                    Object p3 = new Object(null, "pylon", new EntityList<Material>() { Game1.GameWorld.Shadesteel }, null);
+
+                    PylonBlock1.Objects.Add(p1);
+                    PylonBlock2.Objects.Add(p2);
+                    if (PylonRoom != null)
+                        PylonRoom.Objects.Add(p3);
+
+                    PylonsPlaced = true;
+                }
+                else if (PylonRoom != null && !Game1.GameWorld.EntityLedger.ContainsKey(PylonRoom.ID))
+                {
+                    // The building regenerated since the pylons went in, so the old pylon room (and its pylon) are gone.
+                    PylonRoom = PickPylonRoom();
+                    if (PylonRoom != null)
+                        PylonRoom.Objects.Add(new Object(null, "pylon", new EntityList<Material>() { Game1.GameWorld.Shadesteel }, null));
+                }
+            }
+
+            //place pylons
+
+
+
+
+
+
+            if (Location.Market != null && Location.Market.Block.District == this)
             {
                 if (Location.DebtShibas.Count() == 0)
                 {
@@ -857,6 +1236,10 @@ namespace Lightrealm
                     for (int i = 0; i < shibas; i++)
                     {
                         Architect a = new Architect("", Game1.Sexes[Game1.GameWorld.rnd.Next(2)], Game1.GameWorld.GetRace("debtshiba"), Game1.GameWorld.rnd.Next(9999999), "debtshiba", new EntityList<Object>(), Location, this, Location.Market.Block, "", 4, false);
+
+                        a.PopulateSelf(false);
+
+                        a.AssignSpells();
                         a.Name = Game1.GameWorld.GenerateUniqueArchitectName(a);
                         a.HomeStructure = Location.Market;
                         a.Block = Location.Market.Block;
@@ -865,8 +1248,14 @@ namespace Lightrealm
                     }
                 }
 
-                allArchitects.AddRange(Location.DebtShibas);
                 Location.Market.Block.Architects.AddRange(Location.DebtShibas);
+                Location.DebtShibas.Clear();
+
+                foreach(Architect a in Location.DebtShibas)
+                {
+                    a.BodyParts.Clear();
+                    a.PopulateSelf(false);
+                }
             }
 
             // Define the outcast civilization types and their professions
@@ -885,6 +1274,8 @@ namespace Lightrealm
                 string role = Game1.WeightedRandomNormalProfessions[Game1.GameWorld.rnd.Next(Game1.WeightedRandomNormalProfessions.Count())];
                 Race race;
 
+                bool WillFightYou = false;
+
                 if (Location.PrimaryRace.Name == "luminarch" || Location.PrimaryRace.Name == "nightfell" || Location.PrimaryRace.Name == "archaix")
                 {
                     if (Game1.GameWorld.rnd.Next(1, 101) <= 95) // 95% chance
@@ -901,6 +1292,7 @@ namespace Lightrealm
                 else if (Location.PrimaryRace.Name == "shade" || Location.PrimaryRace.Name == "isofractal" || Location.PrimaryRace.Name == "photonexus")
                 {
                     race = Location.PrimaryRace;
+                    WillFightYou = true;
                 }
                 else
                 {
@@ -950,9 +1342,11 @@ namespace Lightrealm
                     }
                 }
 
-                Architect a = new Architect("", sex, race, Game1.GameWorld.rnd.Next(14, 90), role, new EntityList<Object>(), Location, this, null, destiny, 1, false);
+                Architect a = new Architect("", sex, race, Game1.GameWorld.rnd.Next(14, 90), role, new EntityList<Object>(), Location, this, null, destiny, WillFightYou ? 2 : 1, false);
+                a.PopulateSelf(Game1.GameWorld.HumanoidRaces.Contains(a.Race));
                 a.Name = Game1.GameWorld.GenerateUniqueArchitectName(a);
-                allArchitects.Add(a);
+                allArchitectsThatIThinkNeedSpecialProcessing.Add(a);
+                a.ImportantThisLoad = false;
             }
 
 
@@ -962,6 +1356,32 @@ namespace Lightrealm
             {
                 foreach (Group g in Location.TradersAtThisLocation)
                 {
+                    // Do specificlaly market items
+
+
+                    EntityList<Object> CaravanItems = new EntityList<Object>();
+
+                    foreach (string itemString in g.CaravanItems)
+                    {
+                        EntityList<Object> items = Game1.ConvertStringToObjects(itemString);
+                        CaravanItems.AddRange(items);
+                    }
+
+                    g.CaravanItems.Clear();
+
+                    // Determine the target room for each item
+                    foreach (Object item in CaravanItems)
+                    {
+                        Room targetRoom = Location.Market.Rooms[Game1.r.Next(Location.Market.Rooms.Count)];
+                        targetRoom.Objects.Add(item);
+                        item.Owner = g;
+                        item.UpdateNames(false, null, true);
+                    }
+
+
+
+
+
                     foreach (Architect a in g.Architects)
                     {
                         if (!Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects.Contains(a))
@@ -969,73 +1389,72 @@ namespace Lightrealm
                             Location.Market.Rooms[0].Architects.Add(a);
                             a.Room = Location.Market.Rooms[0];
                             a.Block = a.Room.Structure.Block;
+                            a.Location = this.Location;
+                            a.IsLoadedTrader = true;
                             Game1.LoadedArchitects.Add(a);
+                            a.PopulateSelf(true);
                         }
                     }
                 }
             }
 
-            foreach (Architect a in allArchitects)
+
+            if (Game1.MostRecentPartyTurnArchitect.District == null)
             {
-                bool isCoolProfession = a.Profession == "artist" ||
-                                 a.Profession == "curator" ||
-                                 a.Profession == "perfectionist" ||
-                                 a.Profession == "manager" ||
-                                 a.Profession == "brute" ||
-                                 a.Profession == "cluster";
+                Game1.MostRecentPartyTurnArchitect.District = this; 
+                Game1.MostRecentPartyTurnArchitect.DistrictMarked = true;
+            }
 
-                if (!isCoolProfession)
+            // The prism stores the settlement's heirlooms. Only unpack them when entering the prism's own district;
+            // elsewhere the prism has no rooms, so they wait in its list until that district is visited.
+            if (Location.Prism != null && Game1.GameWorld.SettlementTypes.Contains(Location.Type) && Location.Prism.Block?.District == this)
+            {
+                if (!allDistrictStructures.Contains(Location.Prism))
+                    allDistrictStructures.Add(Location.Prism);
+
+                foreach (Room r in Location.Prism.Rooms)
                 {
-                    if (a.Race.Name == "photonexus")
-                    {
-                        a.Profession = Game1.GameWorld.rnd.Next(100) < 20 ? "curator" : "artist";
-                    }
-                    else if (a.Race.Name == "isofractal")
-                    {
-                        a.Profession = Game1.GameWorld.rnd.Next(100) < 20 ? "manager" : "perfectionist";
-                    }
-                    else if (a.Race.Name == "shade")
-                    {
-                        a.Profession = Game1.GameWorld.rnd.Next(100) < 20 ? "cluster" : "brute";
-                    }
+                    r.Objects.Add(new Object(null, "shock mine", new EntityList<Material>() { Location.HomeCivilization.CulturalMetal }, null));
                 }
+            }
 
-                if (!Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects.Contains(a) && !Location.DebtShibas.Contains(a) && a.NextMigrationLocation == null)
+
+            PlaceCalamityMap(allDistrictStructures);
+
+            foreach (Architect a in Game1.LoadedArchitects)
+                a?.StripLegacyUndergarments();
+
+            // remember which room generated each new object (see IsUntouchedFreshLoot)
+            foreach (Structure s in allDistrictStructures)
+                foreach (Room r in s.Rooms)
+                    foreach (Object o in r.Objects)
+                        if (o.ID >= LoadIdWatermark && o.SpawnRoomID == 0)
+                            o.SpawnRoomID = r.ID;
+
+            //pls still do this
+
+            foreach (Structure s in allDistrictStructures)
+            {
+                // Nowhere to put them yet; keep them for when this structure has rooms.
+                if (s.Rooms.Count == 0)
+                    continue;
+
+                foreach (Object o in s.HistoricalObjects)
                 {
-                    a.Loaded = true;
-                    a.UpdateNames();
+                    s.Rooms[Game1.GameWorld.rnd.Next(s.Rooms.Count())].Objects.Add(o);
+                }
+                s.HistoricalObjects.Clear();
+            }
 
-                    EntityList<Structure> possibleStructures = GetPossibleStructures(a);
 
-                    if (possibleStructures.Count() > 0 && Game1.GameWorld.rnd.Next(3) != 0)
-                    {
-                        Structure chosenStructure = possibleStructures[Game1.GameWorld.rnd.Next(possibleStructures.Count())];
-                        Room chosenRoom = chosenStructure.Rooms[0];
-                        chosenRoom.Architects.Add(a);
-                        a.Room = chosenRoom;
-                        a.Block = chosenRoom.Structure.Block;
-                    }
-                    else if (a.IsCalamity == false || Game1.GameWorld.rnd.Next(6) == 0)
-                    {
-                        Block b = DistrictMap[Game1.GameWorld.rnd.Next(0, 49)];
-                        b.Architects.Add(a);
-                        a.Block = b;
-                    }
-                    else
-                    {
-                        Structure chosenStructure = Location.AllStructures[0];
-                        Room chosenRoom = chosenStructure.Rooms[Game1.GameWorld.rnd.Next(chosenStructure.Rooms.Count())];
-                        chosenRoom.Architects.Add(a);
-                        a.Room = chosenRoom;
-                        a.Block = chosenRoom.Structure.Block;
-                    }
+            //i hate this issue
 
-                    a.District = this;
-                    a.UpdateNames();
-                    Game1.LoadedArchitects.Add(a);
-
-                    // Assign a task if possible
-                    AssignInitialTask(a);
+            foreach (Structure s in Location.AllStructures)
+            {
+                if (s.Block.District == this && s.Rooms.Count == 0)
+                {
+                    s.Rooms.Add(new Room(s, new EntityList<Object>(), new EntityList<Architect>(), new EntityList<Architect>()));
+                    s.Rooms[0].PopulateRoom();
                 }
             }
 
@@ -1052,16 +1471,245 @@ namespace Lightrealm
                             : Location.GuardianType;
 
                         Architect a = new Architect("", Game1.Sexes[Game1.GameWorld.rnd.Next(2)], race, 10, "construct", new EntityList<Object>(), Location, this, b, "", 5, false);
+                        a.PopulateSelf(false);
                         a.Inventory.Add(Game1.GameWorld.MagicalSuperLoot(Game1.GameWorld.rnd.Next(3, 7)));
                         a.Name = Game1.GameWorld.GenerateUniqueArchitectName(a);
-                        a.Room = structureInSameDistrict.Rooms[Game1.GameWorld.rnd.Next(structureInSameDistrict.Rooms.Count())];
+                        a.HomeLocation = Location;
+
+                        // Get rooms that aren't full yet (sanctums pack up to 4 constructs a room, elsewhere 2)
+                        int perRoom = Location.Type == "sanctum" ? 4 : 2;
+                        var validRooms = structureInSameDistrict.Rooms
+                            .Where(r => r.Architects.Count() < perRoom)
+                            .ToList();
+
+                        // If there are valid rooms, pick one randomly
+                        if (validRooms.Count > 0)
+                        {
+                            a.Room = validRooms[Game1.GameWorld.rnd.Next(validRooms.Count)];
+                        }
+                        else
+                        {
+                            // Fallback: place in a random room anyway
+                            a.Room = structureInSameDistrict.Rooms[Game1.GameWorld.rnd.Next(structureInSameDistrict.Rooms.Count)];
+                            // Optional: log or flag that this is overflow
+                        }
+
+                        a.Block = a.Room.Structure.Block;
+                        a.Room.Architects.Add(a);
+                        Game1.LoadedArchitects.Add(a);
+
+                        a.AddToNumberOnReload = true;
+                    }
+
+                    Location.GuardiansInNetwork = 0;
+
+                    List<Room> untakenRooms = structureInSameDistrict.Rooms.Skip(1).ToList(); // All rooms except the first
+                    List<Room> usedRooms = new List<Room> { structureInSameDistrict.Rooms[0] }; // Start with room[0] used
+
+
+                    for (int i = Location.AnimalsInNetwork; i > 0; i--)
+                    {
+                        Block b = structureInSameDistrict.Block;
+                        Race race = Location.AnimalRace;
+
+                        Architect a = new Architect("", Game1.Sexes[Game1.GameWorld.rnd.Next(2)], race, 10, "beast", new EntityList<Object>(), Location, this, b, "", 2, false);
+                        a.Name = Game1.GameWorld.GenerateUniqueArchitectName(a);
+                        a.PopulateSelf(false);
+
+                        if (i == Location.AnimalsInNetwork) // First animal → first room
+                        {
+                            a.Room = structureInSameDistrict.Rooms[0];
+                        }
+                        else if (untakenRooms.Count > 0) // Randomly choose from remaining untaken rooms
+                        {
+                            int index = Game1.GameWorld.rnd.Next(untakenRooms.Count);
+                            a.Room = untakenRooms[index];
+                            usedRooms.Add(a.Room);
+                            untakenRooms.RemoveAt(index);
+                        }
+                        else // If all rooms are used, allow stacking
+                        {
+                            a.Room = structureInSameDistrict.Rooms[Game1.GameWorld.rnd.Next(structureInSameDistrict.Rooms.Count)];
+                        }
+
                         a.Block = a.Room.Structure.Block;
                         a.HomeLocation = Location;
                         a.Room.Architects.Add(a);
                         Game1.LoadedArchitects.Add(a);
+
+                        a.AddToNumberOnReload = true;
                     }
+
+
+                    Location.AnimalsInNetwork = 0;
                 }
             }
+
+
+
+
+            foreach (Architect a in allArchitectsThatIThinkNeedSpecialProcessing)
+            {
+                if(a.Location != this.Location)
+                {
+                    //somethieng weird is happening and you shouldn't be here
+
+                    continue;
+                }
+
+                a.District = this;
+                a.DistrictMarked = true;
+
+
+                bool isCoolProfession = a.Profession == "artist" ||
+                                 a.Profession == "curator" ||
+                                 a.Profession == "perfectionist" ||
+                                 a.Profession == "manager" ||
+                                 a.Profession == "brute" ||
+                                 a.Profession == "cluster";
+
+                if (!isCoolProfession)
+                {
+                    if (a.Race.Name == "photonexus")
+                    {
+                        a.Profession = Game1.GameWorld.rnd.Next(100) < 20 ? "manager" : "perfectionist";
+                    }
+                    else if (a.Race.Name == "isofractal")
+                    {
+                        a.Profession = Game1.GameWorld.rnd.Next(100) < 20 ? "curator" : "artist";
+                    }
+                    else if (a.Race.Name == "shade")
+                    {
+                        a.Profession = Game1.GameWorld.rnd.Next(100) < 20 ? "cluster" : "brute";
+                    }
+                }
+
+
+
+                List<Plan> PlansIShouldBeWorriedAbout = Game1.GameWorld.AllFactions
+    .Where(f => f.CurrentPlan != null && f.CurrentPlan.PlanLocation == this.Location)
+    .Select(f => f.CurrentPlan)
+    .ToList();
+
+
+                if (!Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects.Contains(a) && a.Race.Name != "debtshiba" && a.NextMigrationLocation == null && !a.IsLoadedTrader)
+                {
+                    a.Loaded = true;
+                    a.UpdateNames();
+
+                    EntityList<Structure> possibleStructures = GetPossibleStructures(a);
+
+
+                    if (PlansIShouldBeWorriedAbout.Any(p => p.PlanInitiators.Contains(a)))
+                    {
+                        Block b = DistrictMap[outskirtsBlockIndexes[Game1.r.Next(outskirtsBlockIndexes.Count)]];
+                        b.Architects.Add(a);
+                        a.Block = b;
+
+                        a.Task = "idle";
+                        a.CyclesLeftInTask = 9999999;
+
+                        Game1.PlanLoadedArchitects.Add(a);
+                    }
+                    else if (PylonBlock1 != null && PylonBlock1.Objects.Where(o => o.Type == "pylon").Count > 0 &&
+         PylonBlock1.Architects.Count(a => a.IsCalamity) < 3 &&
+         a.IsCalamity &&
+         a != Game1.GameWorld.Calamity[0] &&
+         (!a.SpellsKnown.Any() || PylonBlock1.Architects.Count(x => x.SpellsKnown.Count > 0) == 0))
+                    {
+                        PylonBlock1.Architects.Add(a);
+                        a.Block = PylonBlock1;
+                        a.Task = "idle";
+                        a.CyclesLeftInTask = 9999999;
+                    }
+                    else if (PylonBlock2 != null && PylonBlock2.Objects.Where(o => o.Type == "pylon").Count > 0 &&
+                             PylonBlock2.Architects.Count(a => a.IsCalamity) < 3 &&
+                             a.IsCalamity &&
+                             a != Game1.GameWorld.Calamity[0] &&
+                             (!a.SpellsKnown.Any() || PylonBlock2.Architects.Count(x => x.SpellsKnown.Count > 0) == 0))
+                    {
+                        PylonBlock2.Architects.Add(a);
+                        a.Block = PylonBlock2;
+                        a.Task = "idle";
+                        a.CyclesLeftInTask = 9999999;
+                    }
+                    else if (PylonRoom != null && PylonRoom.Objects.Where(o => o.Type == "pylon").Count > 0 &&
+                             PylonRoom.Architects.Count(a => a.IsCalamity && Game1.GameWorld.ConstructRaces.Contains(a.Race)) < 3 &&
+                             a.IsCalamity &&
+                             a != Game1.GameWorld.Calamity[0] &&
+                             (!a.SpellsKnown.Any() || PylonRoom.Architects.Count(x => x.SpellsKnown.Count > 0) == 0))
+                    {
+                        PylonRoom.Architects.Add(a);
+                        a.Block = PylonRoom.Structure.Block;
+                        a.Room = PylonRoom;
+                        a.Task = "idle";
+                        a.CyclesLeftInTask = 9999999;
+                    }
+
+                    else if (possibleStructures.Count() > 0 && (Game1.GameWorld.rnd.Next(3) != 0 || possibleStructures[0].Type == "tomb" || possibleStructures[0].Type == "core"))
+                    {
+                        Structure chosenStructure = possibleStructures[Game1.GameWorld.rnd.Next(possibleStructures.Count())];
+                        Room chosenRoom;
+
+                        if (Game1.GameWorld.Calamity[0] == a)
+                        {
+                            // Ensure we choose a room that is NOT the first one
+                            int roomCount = chosenStructure.Rooms.Count;
+                            if (roomCount > 5)
+                            {
+                                chosenRoom = chosenStructure.Rooms[Game1.GameWorld.rnd.Next(5, roomCount)];
+                            }
+                            else
+                            {
+                                chosenRoom = chosenStructure.Rooms[0]; // fallback in case there's only one room
+                            }
+                        }
+                        else
+                        {
+                            chosenRoom = chosenStructure.Type == "tomb"
+                                ? chosenStructure.Rooms[Game1.GameWorld.rnd.Next(chosenStructure.Rooms.Count)]
+                                : chosenStructure.Rooms[0];
+                        }
+
+                        chosenRoom.Architects.Add(a);
+                        a.Room = chosenRoom;
+                        a.Block = chosenRoom.Structure.Block;
+                    }
+                    else if (a.IsCalamity == false || Game1.GameWorld.rnd.Next(6) == 0)
+                    {
+                        Block b = DistrictMap[Game1.GameWorld.rnd.Next(0, 49)];
+                        b.Architects.Add(a);
+                        a.Block = b;
+                    }
+                    else
+                    {
+                        // First structure at this location that is in this district and has rooms.
+                        Structure chosenStructure = Location.AllStructures.FirstOrDefault(st => st.Block?.District == this && st.Rooms.Count > 0);
+                        if (chosenStructure != null)
+                        {
+                            Room chosenRoom = chosenStructure.Rooms[Game1.GameWorld.rnd.Next(chosenStructure.Rooms.Count())];
+                            chosenRoom.Architects.Add(a);
+                            a.Room = chosenRoom;
+                            a.Block = chosenRoom.Structure.Block;
+                        }
+                        else
+                        {
+                            Block b = DistrictMap[Game1.GameWorld.rnd.Next(0, 49)];
+                            b.Architects.Add(a);
+                            a.Block = b;
+                        }
+                    }
+
+                    a.District = this;
+                    a.UpdateNames();
+                    Game1.LoadedArchitects.Add(a);
+
+                    // Assign a task if possible
+                    AssignInitialTask(a);
+                }
+            }
+
+
 
             // Load General Items
             EntityList<Object> itemsToAdd = new EntityList<Object>();
@@ -1071,6 +1719,8 @@ namespace Lightrealm
                 itemsToAdd.AddRange(items);
             }
 
+            GeneralItemsWeHave.Clear();
+
             // Determine the target room for each item
             foreach (Object item in itemsToAdd)
             {
@@ -1079,8 +1729,15 @@ namespace Lightrealm
                     : GetRandomRoom(allDistrictStructures);
 
                 targetRoom.Objects.Add(item);
-                item.UpdateNames(false, null);
+                item.UpdateNames(false, null, true);
             }
+
+
+
+
+
+
+
 
 
             Game1.LoadedArchitects.AddRange(Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects);
@@ -1100,6 +1757,7 @@ namespace Lightrealm
                     {
                         a.Block = DistrictMap[x + z * 7];
                         Game1.LoadedArchitects.Add(a);
+                        DropBelongingsIfDead(a);
                     }
                     foreach (Object o in DistrictMap[x + z * 7].Objects)
                     {
@@ -1119,28 +1777,52 @@ namespace Lightrealm
                                 a.Block = DistrictMap[x + z * 7];
                                 Game1.LoadedArchitects.Add(a);
                                 a.Room = r;
+                                DropBelongingsIfDead(a);
                             }
                             foreach (Object o in r.Objects)
                             {
                                 o.Block = DistrictMap[x + z * 7];
                                 o.Room = r;
+                                
                                 if (EverythingBelongsToTheQueen)
                                 {
                                     o.Owner = Location.Government;
                                 }
+
+                                if(o is Door d)
+                                {
+                                    d.IsQuickestExit = false;
+                                }
                             }
+
+                            r.FixRotation();
+
+
+                            //find quickest exit door
+
+                            Door DD = r.FindQuickestExitDoor();
+
+                            if(DD != null)
+                                DD.IsQuickestExit = true;
                         }
                     }
                 }
             }
 
+            //protect the idiots, this should save the debtshibas, beasts, and more from being addd to the list twice
+
+            Game1.LoadedArchitects = Game1.LoadedArchitects.Distinct().ToList();
+
+
             foreach (Architect a in Game1.LoadedArchitects)
             {
-                if ((a.Profession == "sovereign" || a.Profession == "heart") && !Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects.Contains(a))
+                // Guard the prism only when it is in this district (elsewhere it has no rooms to stand in).
+                if ((a.Profession == "sovereign" || a.Profession == "heart") && !Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects.Contains(a)
+                    && Location.Prism != null && Location.Prism.Block?.District == this && Location.Prism.Rooms.Count > 0)
                 {
                     a.Task = "sentinel";
                     a.CyclesLeftInTask = 99999;
-                    a.Target = (a.Location.Region, a.Location, a.District, a.Block, a.Room);
+                    a.Target = (a.Location, a.District, a.Block, a.Room);
 
                     if (a.Room != null)
                     {
@@ -1154,41 +1836,116 @@ namespace Lightrealm
                 }
             }
 
-            Architects.Clear();
+            DistrictArchitects.Clear();
             HasBeenLoadedEver = true;
             Game1.TicksSinceLoad = 0;
 
 
-            //i hate this issue
 
-            foreach(Structure s in Location.AllStructures)
+            Game1.LoadedArchitects = Game1.LoadedArchitects.Distinct().ToList();
+
+            foreach(Architect a in Game1.LoadedArchitects)
             {
-                if(s.Block.District == this && s.Rooms.Count == 0)
+                a.SpellsKnown = a.SpellsKnown.Distinct();
+                a.SkillsKnown = a.SkillsKnown.Distinct();
+
+                foreach(Object o in a.BodyParts)
                 {
-                    s.Rooms.Add(new Room(s, new EntityList<Object>(), new EntityList<Architect>(), new EntityList<Architect>()));
-                    s.Rooms[0].PopulateRoom();
+                    o.Owner = a;
+                }
+
+                if(a.Race.Accursed && a.Race.Name != "shade")
+                {
+                    a.BodyParts.Clear();
+                    a.Race = Game1.GameWorld.GetRace("shade");
+
+                    a.PopulateSelf(false);
+                }
+
+                if(a.Block != null)
+                {
+                    var target = a.Block.FindNearestThing("tavern");
+
+                    if (target.Item2 == a.District)
+                        a.NearestTavernThisLoad = target;
                 }
             }
 
-            Game1.LoadedArchitects = Game1.LoadedArchitects.Distinct().ToList();
+
+
+            foreach (Architect a in Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects)
+            {
+                if(a.Inventory.Any(o => o.Type == "raft"))
+                {
+                    a.AnnounceToParty("You are still carrying a raft. You might consider dropping it to save weight.", Color.Orange, new EntityList<Entity>());
+                }
+
+                if(a.Invisible)
+                {
+                    a.AnnounceToParty("You are still invisible. Watch your energy.", Color.Magenta, new EntityList<Entity>());
+                }
+            }
+
+
+            foreach (Architect a in Game1.LoadedArchitects)
+            {
+                // Clean up deleted entities from ArchitectsForOpinions and their corresponding Opinions
+                for (int i = a.ArchitectsForOpinions._entityIds.Count - 1; i >= 0; i--)
+                {
+                    int entityId = a.ArchitectsForOpinions._entityIds[i];
+                    if (!Game1.GameWorld.EntityLedger.ContainsKey(entityId))
+                    {
+                        a.ArchitectsForOpinions._entityIds.RemoveAt(i);
+                        a.Opinions.RemoveAt(i);
+                    }
+                }
+
+                // Clean up deleted entities from KnownArchitects
+                for (int i = a.KnownArchitects._entityIds.Count - 1; i >= 0; i--)
+                {
+                    int entityId = a.KnownArchitects._entityIds[i];
+                    if (!Game1.GameWorld.EntityLedger.ContainsKey(entityId))
+                    {
+                        a.KnownArchitects._entityIds.RemoveAt(i);
+                    }
+                }
+
+                // Deabstract their fragments
+
+                for(int i = 0; i < a.AbstractFragments; i++)
+                {
+                    a.Inventory.Add(new Object(null, "fragment", new EntityList<Material>() { Game1.GameWorld.Vitalium }, null));
+                }
+                a.AbstractFragments = 0;
+            }
+
+
+            Game1.UpdateNonPlayerWorld();
         }
 
         void AddOrUpdateItemString(List<string> itemList, string itemString)
         {
+            // Split into type, count, and rest (materials + maybe &cont(...)&)
             string[] itemParts = itemString.Split(new[] { ',' }, 3);
             string itemType = itemParts[0];
             int itemCount = int.Parse(itemParts[1]);
-            string itemMaterialsAndContained = itemParts[2];
+            string itemRest = itemParts[2]; // materials + possibly &cont(...)&
 
-            string existingItem = itemList.FirstOrDefault(item => item.StartsWith($"{itemType},{itemMaterialsAndContained}"));
+            // Find match by checking equality ignoring count
+            string existingItem = itemList.FirstOrDefault(item =>
+            {
+                string[] parts = item.Split(new[] { ',' }, 3);
+                return parts.Length == 3 && parts[0] == itemType && parts[2] == itemRest;
+            });
+
             if (existingItem != null)
             {
                 string[] existingItemParts = existingItem.Split(new[] { ',' }, 3);
-                int existingItemCount = int.Parse(existingItemParts[1]);
-                int newCount = existingItemCount + itemCount;
+                int existingCount = int.Parse(existingItemParts[1]);
+                int newCount = existingCount + itemCount;
 
                 itemList.Remove(existingItem);
-                itemList.Add($"{itemType},{newCount},{itemMaterialsAndContained}");
+                itemList.Add($"{itemType},{newCount},{itemRest}");
             }
             else
             {
@@ -1201,16 +1958,114 @@ namespace Lightrealm
 
         public void Unload()
         {
+            PruneDeletedReferences();
             IsLoaded = false;
             int TotalArchitects = 0;
+            Game1.LoadedFinalPointers.Clear();
+
+            //ditch shock mines
+
+            List<Architect> DeletedArchitects = new List<Architect>();
+
+
+            if (Location.Prism != null && Location.Prism.Block.District == this)
+            {
+                foreach (Room r in Location.Prism.Rooms)
+                {
+                    foreach (var obj in r.Objects.Where(o => o.Type == "shock mine").ToList())
+                    {
+                        obj.Delete();
+                        r.Objects.Remove(obj);
+                    }
+                }
+            }
+
+
+            //get rid of hooks and dont count them
+
+            foreach (Block b in DistrictMap)
+            {
+                foreach(Architect a in b.Architects)
+                {
+                    if(Game1.LoadedHooks.Contains(a))
+                    {
+                        b.ArchitectsToRemove.Add(a);
+                    }
+                }
+                foreach(Architect a in b.ArchitectsToRemove)
+                {
+                    b.Architects.Remove(a);
+                }
+                b.ArchitectsToRemove.Clear();
+
+                // Hook objects (quest scrolls, reports) are re-placed by their objective on every load, so take
+                // them off the map here instead of letting the passes below stash or delete them.
+                foreach (var obj in b.Objects.Where(o => Game1.LoadedHooks.Contains(o) || o.HookedObjective != null).ToList())
+                    b.Objects.Remove(obj);
+
+                //dont save scaffold objects
+                foreach (var obj in b.Objects.Where(o => o.Type == "scaffold").ToList())
+                {
+                    obj.Delete();
+                    b.Objects.Remove(obj);
+                }
+            }
+
+            if (Location.Market != null)
+                Location.Market.MarketDebtToUs = 0;
+
+
+            Game1.LoadedHooks.Clear();
+            Game1.GaveInactiveWarningMessage = false;
+
 
             // Remove tasks
             foreach (Architect a in Game1.LoadedArchitects)
             {
+                // Board games only run while the district is loaded; end and delete them so no one keeps a game
+                // whose other players are about to be cleaned up.
+                if (a.CurrentlyParticipatingGame != null)
+                {
+                    Boardgame game = a.CurrentlyParticipatingGame;
+                    a.CurrentlyParticipatingGame = null;
+                    if (Game1.GameWorld.EntityLedger.ContainsKey(game.ID))
+                        game.Delete();
+                }
                 a.Task = "";
                 a.CooldownCycles = 0;
                 a.CyclesLeftInTask = 0;
+
+                a.MovementMode = "walking";
+
+                if (a.MainInteractionAppendage != null)
+                    a.MainInteractionAppendage.OopsIDroppedIt = false;
+                if (a.OffInteractionAppendage != null)
+                    a.OffInteractionAppendage.OopsIDroppedIt = false;
+
+                //clear distancing/rotoation data
+                a._distances.Clear();
+                a._rotations.Clear();
+                a._architects.Clear();
+
+                //purge fragments
+
+                List<Object> ObjectsToRemove = new List<Object>();
+                foreach(Object o in a.Inventory)
+                {
+                    if(o.Type == "fragment" && o.Materials[0].Name == "vitalium" && !o.Relevant)
+                    {
+                        ObjectsToRemove.Add(o);
+                        a.AbstractFragments++;
+                    }
+                }
+                foreach(Object o in ObjectsToRemove)
+                {
+                    a.Inventory.Remove(o);
+                    o.Delete();
+                }
             }
+
+            int TraderItemsProcessed = 0;
 
             // Remove architects and round up the population
             for (int DistrictX = 0; DistrictX < 7; DistrictX++)
@@ -1221,17 +2076,41 @@ namespace Lightrealm
                     {
                         if (!Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects.Contains(a))
                         {
-                            if (!a.IsLoadedTrader && !Game1.GameWorld.ConstructRaces.Contains(a.Race))
+                            if(a.AddToNumberOnReload && !a.Significant)
+                            {
+                                if(Game1.GameWorld.ConstructRaces.Contains(a.Race))
+                                {
+                                    Location.GuardiansInNetwork++;
+                                    DeletedArchitects.Add(a);
+                                }
+                                else if (a.IsAlive)
+                                {
+                                    Location.AnimalsInNetwork++;
+                                    DeletedArchitects.Add(a);
+                                }
+                            }
+                            else if (a.Transient && !a.Significant)
+                            {
+                                DeletedArchitects.Add(a);
+                            }
+                            else if (!Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects.Contains(a) && !a.IsLoadedTrader)
                             {
                                 if (a.Race == Game1.GameWorld.GetRace("debtshiba"))
                                 {
                                     Location.DebtShibas.Add(a);
                                     a.Task = "";
                                     a.Loaded = false;
+
+                                    List<Object> ToDlt = new List<Object>(a.BodyParts);
+                                    foreach(Object o in ToDlt)
+                                    {
+                                        o.Delete();
+                                    }
+                                    a.BodyParts.Clear();
                                 }
                                 else
                                 {
-                                    Architects.Add(a);
+                                    DistrictArchitects.Add(a);
                                     a.Task = "";
                                     a.Loaded = false;
                                     TotalArchitects++;
@@ -1243,48 +2122,75 @@ namespace Lightrealm
                             }
                         }
                     }
+
                     DistrictMap[DistrictX + DistrictZ * 7].Architects.Clear();
 
-                    // Create a list to hold the objects to remove
-                    EntityList<Object> objectsToRemove = new EntityList<Object>();
+                    // Create lists to hold the objects to remove and to add
+                    List<Object> objectsToRemove = new();
+                    List<Object> objectsToAddToDistrict24 = new();
+                    List<Object> objectsToDelete = new();
 
-                    foreach (Object o in DistrictMap[DistrictX + DistrictZ * 7].Objects)
+                    // First pass: decide what to remove and what to add elsewhere
+                    DistrictMap[DistrictX + DistrictZ * 7].Objects.RemoveMissing();
+                    foreach (Object o in DistrictMap[DistrictX + DistrictZ * 7].Objects.ToList())
                     {
-                        if (o.Type == "shadow fountain" || o.Type == "well")
-                        {
+                        if (o.Type == "shadow fountain" || o.Type == "well" || o.Type == "chromaweaver" || o.Type == "console" || o.Type == "pylon")
                             continue;
-                        }
 
-                        objectsToRemove.Add(o);
+                        bool shouldRemove = true;
 
-                        if (o.IsGeneralGood)
+                        if (o.IsGeneralGood && o.Significance == 0 && Game1.GameWorld.GlobalResidenceTypes.Contains(Location.Type) && o.HookedObjective == null && o.IAmAFinalPointerThatFollowsAfterThisObjective == null)
                         {
-                            string itemString = Game1.ConvertObjectToString(o);
-                            AddOrUpdateItemString(GeneralItemsWeHave, itemString);
+                            if(Location.TradersAtThisLocation.Contains(o.Owner))
+                            {
+                                string itemString = Game1.ConvertObjectToString(o);
+                                AddOrUpdateItemString((o.Owner as Group).CaravanItems, itemString);
+                                objectsToDelete.Add(o); // queue for deletion
+                                TraderItemsProcessed++;
+                            }
+                            else
+                            {
+                                string itemString = Game1.ConvertObjectToString(o);
+                                AddOrUpdateItemString(GeneralItemsWeHave, itemString);
+                                objectsToDelete.Add(o); // queue for deletion
+                            }
                         }
                         else
                         {
                             if (Location.Prism != null)
-                            {
                                 Location.Prism.HistoricalObjects.Add(o);
-                            }
                             else if (Location.AllStructures.Count() > 0)
-                            {
                                 Location.AllStructures[0].HistoricalObjects.Add(o);
+                            else
+                            {
+                                objectsToAddToDistrict24.Add(o);
+                                shouldRemove = false;
                             }
                         }
+
+                        if (shouldRemove)
+                            objectsToRemove.Add(o);
                     }
 
-                    // Remove the collected objects from the DistrictMap
+                    // Second pass: remove from district
                     foreach (Object o in objectsToRemove)
                     {
                         DistrictMap[DistrictX + DistrictZ * 7].Objects.Remove(o);
-
-                        if(Location.AllStructures.Count() > 0)
-                        {
-                            Location.AllStructures[Game1.GameWorld.rnd.Next(Location.AllStructures.Count())].HistoricalObjects.Add(o);
-                        }
                     }
+
+                    // Final pass: delete
+                    foreach (Object o in objectsToDelete)
+                    {
+                        o.Delete();
+                    }
+
+
+                    // Third pass: add to District 24
+                    foreach (Object o in objectsToAddToDistrict24)
+                    {
+                        DistrictMap[24].Objects.Add(o);
+                    }
+
 
                     // Handle structures and rooms
                     foreach (Structure s in DistrictMap[DistrictX + DistrictZ * 7].Structures)
@@ -1294,7 +2200,22 @@ namespace Lightrealm
                             EntityList<Architect> ArchitectsToRemove = new EntityList<Architect>();
                             foreach (Architect a in r.Architects)
                             {
-                                if (!Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects.Contains(a) && !a.IsLoadedTrader)
+                                if (a.AddToNumberOnReload && !a.Significant)
+                                {
+                                    if (Game1.GameWorld.ConstructRaces.Contains(a.Race))
+                                    {
+                                        Location.GuardiansInNetwork++;
+                                    }
+                                    else if (a.IsAlive)
+                                    {
+                                        Location.AnimalsInNetwork++;
+                                    }
+                                }
+                                else if (a.Transient && !a.Significant)
+                                {
+                                    DeletedArchitects.Add(a);
+                                }
+                                else if (!Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects.Contains(a) && !a.IsLoadedTrader)
                                 {
                                     if (a.Race == Game1.GameWorld.GetRace("debtshiba"))
                                     {
@@ -1305,7 +2226,7 @@ namespace Lightrealm
                                     }
                                     else if (!a.Race.Name.EndsWith("guardian"))
                                     {
-                                        Architects.Add(a);
+                                        DistrictArchitects.Add(a);
                                         a.Task = "";
                                         a.Loaded = false;
                                         TotalArchitects++;
@@ -1314,24 +2235,57 @@ namespace Lightrealm
                             }
                             r.Architects.Clear();
 
-                            // Create a list to hold objects that are general goods
-                            EntityList<Object> RoomObjectsToRemove = new EntityList<Object>();
+                            // Create a list to hold objects to remove (some will be deleted, some saved to history)
+                            // Plain lists of the objects themselves: a room can list the same object twice, and an
+                            // ID list would fail on the second copy after the first one was deleted.
+                            List<Object> RoomObjectsToRemove = new();
+                            List<Object> RoomObjectsToDelete = new();
 
-                            // Handle objects in the room
+                            // Handle objects in the room (earlier passes of this unload may have deleted some)
+                            r.Objects.RemoveMissing();
+                            r.Objects.RemoveDuplicates();
                             foreach (Object o in r.Objects)
                             {
-                                if (o.IsGeneralGood)
+                                if (o.IsGeneralGood && o.Significance == 0 && Game1.GameWorld.GlobalResidenceTypes.Contains(Location.Type) && o.HookedObjective == null && o.IAmAFinalPointerThatFollowsAfterThisObjective == null)
                                 {
-                                    string itemString = Game1.ConvertObjectToString(o);
-                                    AddOrUpdateItemString(GeneralItemsWeHave, itemString);
-                                    RoomObjectsToRemove.Add(o);
+                                    if (Location.TradersAtThisLocation.Contains(o.Owner))
+                                    {
+                                        string itemString = Game1.ConvertObjectToString(o);
+                                        AddOrUpdateItemString((o.Owner as Group).CaravanItems, itemString);
+                                        RoomObjectsToDelete.Add(o); // queue for deletion from room
+                                        TraderItemsProcessed++;
+                                    }
+                                    else
+                                    {
+                                        string itemString = Game1.ConvertObjectToString(o);
+                                        AddOrUpdateItemString(GeneralItemsWeHave, itemString);
+                                        RoomObjectsToDelete.Add(o); // queue for deletion from room
+                                    }
                                 }
+                                else if (o.Name != null && IsUntouchedFreshLoot(o, r, s))
+                                {
+                                    RoomObjectsToDelete.Add(o);   // regenerated next visit, like unnamed loot
+                                }
+                                else if (o.Name != null)
+                                {
+                                    s.HistoricalObjects.Add(o);
+                                    RoomObjectsToRemove.Add(o); // Just remove it
+                                }
+                                // else: leave it in the room (like unnamed objects for shibas)
                             }
 
+                            // Remove from room
                             foreach (Object o in RoomObjectsToRemove)
                             {
                                 r.Objects.Remove(o);
                             }
+
+                            foreach (Object o in RoomObjectsToDelete)
+                            {
+                                r.Objects.Remove(o);
+                                o.Delete(); // Actual deletion
+                            }
+
                         }
                     }
                 }
@@ -1354,6 +2308,142 @@ namespace Lightrealm
                 a.Room = null;
                 a.Block = null;
             }
+
+
+            //if nobody knows who you are get tf out of my house
+
+
+            foreach (Architect a in Game1.LoadedArchitects)
+            {
+                if (!a.ImportantThisLoad && !a.Significant)
+                {
+                    Game1.GameWorld.AllHistoricalArchitects.Remove(a);
+                    a.District.DistrictArchitects.Remove(a);
+                    UnplacedPopulation++;
+
+                    DeletedArchitects.Add(a); // Mark for deletion, but don't delete yet
+
+                    a.ResponseDatabase.Clear();
+                    a.MessagesNotRespondedTo.Clear();
+                }
+                else
+                {
+                    a.ResponseDatabase.Clear();
+                    a.MessagesNotRespondedTo.Clear();
+                }
+            }
+
+            foreach(Message m in Game1.MessagesThisLoad)
+            {
+                m.Delete();
+            }
+            Game1.MessagesThisLoad.Clear();
+
+            List<int> DeletedIDs = DeletedArchitects.Select(a => a.ID).ToList();
+
+
+            foreach (Architect a in Game1.LoadedArchitects.Union(Game1.GameWorld.GamePlayerAssociation.ActiveParty.Architects))
+            {
+                //iterate through all existing architects to detlete opinions from them
+                if (DeletedArchitects.Contains(a)) continue; // but skip architects that will be deleted
+
+                // Ensure opinions are cleared before proceeding
+                for (int i = a.ArchitectsForOpinions.Count - 1; i >= 0; i--)
+                {
+                    // Check if the _entityId of the architect is valid (i.e., it exists in the EntityLedger)
+                    if (DeletedIDs.Contains(a.ArchitectsForOpinions._entityIds[i]))
+                    {
+                        // Remove the entity and its associated opinion if the ID is invalid
+                        a.ArchitectsForOpinions.RemoveAt(i);
+                        a.Opinions.RemoveAt(i);
+                    }
+                }
+
+                for (int i = a.KnownArchitects._entityIds.Count - 1; i >= 0; i--)
+                {
+                    int entityId = a.KnownArchitects._entityIds[i];
+                    if (DeletedIDs.Contains(entityId))
+                    {
+                        a.KnownArchitects._entityIds.RemoveAt(i);
+                    }
+                }
+            }
+
+            //lastly purge insignificant structures
+            //in revferse order
+
+            EntityList<Structure> Structs = Location.AllStructures.Where(s => s.Block.District == this && s.Regenerate == true);
+            EntityList<Room> RoomsToDelete = new EntityList<Room>();
+
+            foreach (Structure s in Structs)
+            {
+                EntityList<Room> RoomsToRemove = new EntityList<Room>();
+                foreach(Room r in s.Rooms)
+                {
+                    foreach (Object o in r.Objects)
+                    {
+                        if (o.HookedObjective != null)
+                        {
+                            // Quest hooks live on: their objective places them again next load.
+                        }
+                        else if (IsUntouchedFreshLoot(o, r, s))
+                        {
+                            Game1.ObjectsToDeleteOnUnload.Add(o);
+                        }
+                        else if(o.Name != null || o.IAmAFinalPointerThatFollowsAfterThisObjective != null)
+                        {
+                            s.HistoricalObjects.Add(o);
+                        }
+                        else
+                        {
+                            Game1.ObjectsToDeleteOnUnload.Add(o);
+                        }
+                    }
+                    RoomsToDelete.Add(r);
+                    RoomsToRemove.Add(r);
+                }
+                foreach(Room r in RoomsToRemove)
+                {
+                    s.Rooms.Remove(r);
+                }
+            }
+
+            foreach(Room r in RoomsToDelete)
+            {
+                r.Delete();
+            }
+
+
+
+
+            foreach (Architect a in DeletedArchitects)
+            {
+                a.DepopulateSelf();
+                a.Delete();
+            }
+
+            foreach(Object o in Game1.ObjectsToDeleteOnUnload)
+            {
+                o.Delete();
+            }
+            Game1.ObjectsToDeleteOnUnload.Clear();
+
+
+            foreach (Architect a in Game1.LoadedAttackers)
+            {
+                if(a.IsAlive)
+                {
+                    a.NextMigrationLocation = a.HomeLocation;
+                }
+            }
+            Game1.LoadedAttackers.Clear();
+
+
+            foreach (TextStorage t in Game1.Announcements)
+            {
+                t.Entities._entityIds.RemoveAll(id => Game1.AnnouncementEntitiesToDeleteThisCycle.Contains(id));
+            }
+            Game1.AnnouncementEntitiesToDeleteThisCycle.Clear();
 
             Game1.LoadedArchitects.Clear();
         }

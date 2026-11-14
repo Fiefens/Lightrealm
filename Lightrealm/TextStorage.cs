@@ -9,13 +9,22 @@ using System.Threading.Tasks;
 namespace Lightrealm
 {
     [Serializable]
-    public class TextStorage : Entity
+    public class TextStorage
     {
         public string Data { get; set; }
 
         private byte red;
         private byte green;
         private byte blue;
+
+
+        public bool Visible = false;
+
+        /// <summary>Written by this player's screen rather than by the game (e.g. "X left the block" noticed while drawing).
+        /// Each player's log has its own; they're not part of the shared world (see DeterminismTest).</summary>
+        public bool Local;
+
+        public Quest AttachedQuest = null;
 
         public EntityList<Entity> Entities { get; set; } = new EntityList<Entity>();
 
@@ -36,7 +45,9 @@ namespace Lightrealm
         
         public Color Color
         {
-            get => new Color(red, green, blue);
+            // Every message colour is snapped onto the shared semantic palette (UITheme.MapTextColor),
+            // so text reads consistently without touching the thousands of call sites. The stored RGB is unchanged.
+            get => UITheme.MapTextColor(new Color(red, green, blue));
             set
             {
                 red = value.R;

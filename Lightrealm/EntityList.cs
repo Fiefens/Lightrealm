@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
 
 namespace Lightrealm
 {
@@ -10,9 +11,38 @@ namespace Lightrealm
     {
         public List<int> _entityIds = new List<int>();
 
+        // Bumped on every mutation made through this class, so UI caches can tell when contents changed.
+        // Not serialized; restarts at 0 on load, which is fine since caches compare against the same instance.
+        [NonSerialized]
+        private int _version;
+        public int Version => _version;
+
         [NonSerialized]
         private Type _entityType = typeof(T);
+
         private string _entityTypeString;
+
+        public EntityList()
+        {
+            _entityType = typeof(T);
+            _entityTypeString = _entityType.AssemblyQualifiedName;
+        }
+
+        public EntityList(IEnumerable<T> items) : this()
+        {
+            _entityIds = items.Select(item => item.ID).ToList();
+        }
+
+        [OnDeserialized]
+        private void OnDeserialized(StreamingContext context)
+        {
+            if (!string.IsNullOrEmpty(_entityTypeString))
+            {
+                var resolved = Type.GetType(_entityTypeString);
+                if (resolved != null)
+                    _entityType = resolved;
+            }
+        }
 
         public Type EntityType
         {
@@ -20,7 +50,7 @@ namespace Lightrealm
             set
             {
                 _entityType = value;
-                _entityTypeString = value?.AssemblyQualifiedName; // Update the string representation
+                _entityTypeString = value?.AssemblyQualifiedName;
             }
         }
 
@@ -30,9 +60,29 @@ namespace Lightrealm
             set
             {
                 _entityTypeString = value;
-                _entityType = Type.GetType(value); // Rehydrate the Type from the string
+                _entityType = Type.GetType(value);
             }
         }
+
+        /// <summary>Drops IDs whose entity is no longer in either ledger. Returns how many were removed.</summary>
+        public int RemoveMissing()
+        {
+            int removed = _entityIds.RemoveAll(id => !Game1.GameWorld.EntityLedger.ContainsKey(id) && !Game1.TemporaryEntityLedger.ContainsKey(id));
+            if (removed > 0) _version++;
+            return removed;
+        }
+
+        /// <summary>Keeps the first copy of each ID. Returns how many duplicates were removed.</summary>
+        public int RemoveDuplicates()
+        {
+            var seen = new HashSet<int>();
+            int removed = _entityIds.RemoveAll(id => !seen.Add(id));
+            if (removed > 0) _version++;
+            return removed;
+        }
+
+        public int Count => _entityIds.Count;
+        public bool IsReadOnly => false;
 
 
         public T this[int index]
@@ -41,7 +91,7 @@ namespace Lightrealm
             {
                 if (index < 0 || index >= _entityIds.Count)
                 {
-                     throw new IndexOutOfRangeException($"Index {index} is out of range for entity IDs list.");
+                    throw new IndexOutOfRangeException($"Index {index} is out of range for entity IDs list.");
                 }
 
                 int entityId = _entityIds[index];
@@ -54,40 +104,45 @@ namespace Lightrealm
                     throw new IndexOutOfRangeException($"Index {index} is out of range for entity IDs list.");
                 }
 
-                _entityIds[index] = value.ID;
+                _entityIds[index] = value.ID; _version++;
             }
         }
 
-        public EntityList() { }
-
-        public EntityList(IEnumerable<T> items)
-        {
-            _entityIds = items.Select(item => item.ID).ToList();
-        }
-
-        public int Count => _entityIds.Count;
-
-        public bool IsReadOnly => false;
-
         public void Add(T item)
         {
-            _entityIds.Add(item.ID);
+            _entityIds.Add(item.ID); _version++;
         }
 
         public EntityList<T> Distinct()
         {
             var distinctEntityList = new EntityList<T>();
-            var distinctIds = _entityIds.Distinct();
-            distinctEntityList.AddRange(distinctIds.Select(id => EntityGet<T>(id)));
+            var seen = new HashSet<int>();
+
+            foreach (int id in _entityIds)
+            {
+                if (seen.Add(id))
+                {
+                    distinctEntityList.Add(EntityGet<T>(id));
+                }
+            }
+
             return distinctEntityList;
         }
 
         public EntityList<T> Take(int count)
         {
             var takenEntityList = new EntityList<T>();
-            takenEntityList.AddRange(_entityIds.Take(count).Select(id => EntityGet<T>(id)));
+
+            int limit = Math.Min(count, _entityIds.Count); // Avoid out-of-range
+            for (int i = 0; i < limit; i++)
+            {
+                takenEntityList.Add(EntityGet<T>(_entityIds[i]));
+            }
+
             return takenEntityList;
         }
+
+
 
         public bool SequenceEqual(EntityList<T> other)
         {
@@ -96,7 +151,7 @@ namespace Lightrealm
 
         public void Clear()
         {
-            _entityIds.Clear();
+            _entityIds.Clear(); _version++;
         }
 
         public void Shuffle()
@@ -108,20 +163,30 @@ namespace Lightrealm
                 int k = Game1.GameWorld.rnd.Next(n + 1);
                 int value = _entityIds[k];
                 _entityIds[k] = _entityIds[n];
-                _entityIds[n] = value;
+                _entityIds[n] = value; _version++;
             }
         }
 
         public EntityList<T> ShuffleNew()
         {
-            var shuffledEntityList = new EntityList<T>(this);
-            shuffledEntityList.Shuffle();
-            return shuffledEntityList;
+            var shuffledIds = new List<int>(_entityIds);
+
+            int n = shuffledIds.Count;
+            while (n > 1)
+            {
+                n--;
+                int k = Game1.GameWorld.rnd.Next(n + 1);
+                (shuffledIds[k], shuffledIds[n]) = (shuffledIds[n], shuffledIds[k]);
+            }
+
+            var list = new EntityList<T> { _entityIds = shuffledIds }; // Reuse IDs directly
+            return list;
         }
+
 
         public bool Contains(T item)
         {
-            if(item == null)
+            if (item == null)
             {
                 return false;
             }
@@ -131,16 +196,41 @@ namespace Lightrealm
         public EntityList<TResult> Select<TResult>(Func<T, TResult> selector) where TResult : Entity
         {
             var selectedEntityList = new EntityList<TResult>();
-            selectedEntityList.AddRange(_entityIds.Select(id => selector(EntityGet<T>(id))));
+
+            foreach (int id in _entityIds)
+            {
+                T entity = EntityGet<T>(id);
+                TResult result = selector(entity);
+                if (result != null)
+                    selectedEntityList.Add(result);
+            }
+
             return selectedEntityList;
         }
+
+
 
         public EntityList<TResult> SelectMany<TResult>(Func<T, IEnumerable<TResult>> selector) where TResult : Entity
         {
             var selectedEntityList = new EntityList<TResult>();
-            selectedEntityList.AddRange(_entityIds.SelectMany(id => selector(EntityGet<T>(id)).Select(e => e.ID)).Select(EntityGet<TResult>));
+
+            foreach (int id in _entityIds)
+            {
+                T entity = EntityGet<T>(id);
+                IEnumerable<TResult> results = selector(entity);
+                if (results == null) continue;
+
+                foreach (TResult result in results)
+                {
+                    if (result != null)
+                        selectedEntityList.Add(result);
+                }
+            }
+
             return selectedEntityList;
         }
+
+
 
         public void CopyTo(T[] array, int arrayIndex)
         {
@@ -153,17 +243,33 @@ namespace Lightrealm
         public EntityList<TResult> Cast<TResult>() where TResult : Entity
         {
             var castedEntityList = new EntityList<TResult>();
-            castedEntityList.AddRange(_entityIds.Select(id => (TResult)(EntityGet<Entity>(id))));
+
+            foreach (int id in _entityIds)
+            {
+                Entity entity = EntityGet<Entity>(id);
+                if (entity is TResult result)
+                {
+                    castedEntityList.Add(result);
+                }
+            }
+
             return castedEntityList;
         }
+
 
         public EntityList<T> GetRange(int index, int count)
         {
             var rangeEntityList = new EntityList<T>();
-            var rangeIds = _entityIds.GetRange(index, count);
-            rangeEntityList.AddRange(rangeIds.Select(id => EntityGet<T>(id)));
+
+            int limit = Math.Min(index + count, _entityIds.Count);
+            for (int i = index; i < limit; i++)
+            {
+                rangeEntityList.Add(EntityGet<T>(_entityIds[i]));
+            }
+
             return rangeEntityList;
         }
+
 
         public EntityList<U> ConvertAll<U>(Func<T, U> converter) where U : Entity
         {
@@ -179,34 +285,34 @@ namespace Lightrealm
 
         public EntityList<T> OrderBy<TKey>(Func<T, TKey> keySelector) where TKey : IComparable<TKey>
         {
-            var orderedEntities = _entityIds
-                .Select(id => EntityGet<T>(id))
-                .OrderBy(keySelector);
+            var entities = new List<T>(_entityIds.Count);
+            foreach (int id in _entityIds)
+            {
+                entities.Add(EntityGet<T>(id));
+            }
+
+            entities.Sort((a, b) => keySelector(a).CompareTo(keySelector(b)));
 
             var orderedEntityList = new EntityList<T>();
-            orderedEntityList.AddRange(orderedEntities);
-
+            orderedEntityList.AddRange(entities);
             return orderedEntityList;
         }
-
         public EntityList<T> OrderByDescending<TKey>(Func<T, TKey> keySelector) where TKey : IComparable<TKey>
         {
-            var orderedEntities = _entityIds
-                .Select(id => EntityGet<T>(id))
-                .OrderByDescending(keySelector);
+            var entities = new List<T>(_entityIds.Count);
+            foreach (int id in _entityIds)
+            {
+                entities.Add(EntityGet<T>(id));
+            }
+
+            entities.Sort((a, b) => keySelector(b).CompareTo(keySelector(a)));
 
             var orderedEntityList = new EntityList<T>();
-            orderedEntityList.AddRange(orderedEntities);
-
+            orderedEntityList.AddRange(entities);
             return orderedEntityList;
         }
 
-        public EntityList<T> Union(IEnumerable<T> other)
-        {
-            var unionEntityList = new EntityList<T>(this);
-            unionEntityList.AddRange(other);
-            return unionEntityList;
-        }
+
 
         public IEnumerator<T> GetEnumerator()
         {
@@ -228,17 +334,17 @@ namespace Lightrealm
 
         public void Insert(int index, T item)
         {
-            _entityIds.Insert(index, item.ID);
+            _entityIds.Insert(index, item.ID); _version++;
         }
 
         public bool Remove(T item)
         {
-            return _entityIds.Remove(item.ID);
+            bool removed = _entityIds.Remove(item.ID); if (removed) _version++; return removed;
         }
 
         public void RemoveAt(int index)
         {
-            _entityIds.RemoveAt(index);
+            _entityIds.RemoveAt(index); _version++;
         }
 
         public void AddRange(IEnumerable<T> items)
@@ -254,21 +360,41 @@ namespace Lightrealm
                 {
                     throw new ArgumentException("Cannot add null item to the entity list.");
                 }
-                _entityIds.Add(item.ID);
+                _entityIds.Add(item.ID); _version++;
             }
         }
 
         public void RemoveAll(Predicate<T> match)
         {
-            var idsToRemove = _entityIds.Where(id => match(EntityGet<T>(id)));
-            _entityIds.RemoveAll(id => idsToRemove.Contains(id));
+            for (int i = _entityIds.Count - 1; i >= 0; i--)
+            {
+                int id = _entityIds[i];
+                T entity = EntityGet<T>(id);
+                if (match(entity))
+                {
+                    _entityIds.RemoveAt(i); _version++;
+                }
+            }
         }
 
         public void Sort(Comparison<T> comparison)
         {
-            var sorted = this.OrderBy(item => item, Comparer<T>.Create(comparison));
-            _entityIds = sorted.Select(item => item.ID).ToList();
+            var entities = new List<T>(_entityIds.Count);
+            foreach (int id in _entityIds)
+            {
+                entities.Add(EntityGet<T>(id));
+            }
+
+            entities.Sort(comparison);
+
+            _entityIds.Clear(); _version++;
+            foreach (T entity in entities)
+            {
+                _entityIds.Add(entity.ID);
+            }
         }
+
+
 
         public void ForEach(Action<T> action)
         {
@@ -296,8 +422,15 @@ namespace Lightrealm
 
         public List<T> ToList()
         {
-            return _entityIds.Select(id => EntityGet<T>(id)).ToList();
+            var list = new List<T>(_entityIds.Count);
+            foreach (int id in _entityIds)
+            {
+                list.Add(EntityGet<T>(id));
+            }
+            return list;
         }
+
+
 
         public void RemoveRange(int index, int count)
         {
@@ -306,21 +439,20 @@ namespace Lightrealm
                 throw new ArgumentOutOfRangeException();
             }
 
-            _entityIds.RemoveRange(index, count);
+            _entityIds.RemoveRange(index, count); _version++;
         }
 
         private TE EntityGet<TE>(int entityId) where TE : Entity
         {
-            if (Game1.GameWorld != null && Game1.GameWorld.EntityLedger != null && Game1.GameWorld.EntityLedger.ContainsKey(entityId))
-            {
-                return (TE)Game1.GameWorld.EntityLedger[entityId];
-            }
-            if (Game1.TemporaryEntityLedger.ContainsKey(entityId))
-            {
-                return (TE)Game1.TemporaryEntityLedger[entityId];
-            }
-            throw new KeyNotFoundException("Entity ID not found in either AllEntities or TemporaryEntities.");
+            if (Game1.GameWorld != null && Game1.GameWorld.EntityLedger.TryGetValue(entityId, out var entity))
+                return (TE)entity;
+
+            if (Game1.TemporaryEntityLedger.TryGetValue(entityId, out entity))
+                return (TE)entity;
+
+            throw new KeyNotFoundException("Entity ID not found in either EntityLedger or TemporaryEntityLedger.");
         }
+
 
         public void UnionWith(EntityList<T> other)
         {
@@ -333,14 +465,48 @@ namespace Lightrealm
             {
                 if (!_entityIds.Contains(id))
                 {
-                    _entityIds.Add(id);
+                    _entityIds.Add(id); _version++;
                 }
             }
         }
 
+
+        public EntityList<T> ThenBy<TKey>(Func<T, TKey> keySelector) where TKey : IComparable<TKey>
+        {
+            var entities = new List<T>(_entityIds.Count);
+            foreach (int id in _entityIds)
+            {
+                entities.Add(EntityGet<T>(id));
+            }
+
+            entities.Sort((a, b) => keySelector(a).CompareTo(keySelector(b)));
+
+            var orderedEntityList = new EntityList<T>();
+            orderedEntityList.AddRange(entities);
+            return orderedEntityList;
+        }
+
+
+        public EntityList<T> Union(IEnumerable<T> other)
+        {
+            var unionEntityList = new EntityList<T>(this);
+
+            var existingIds = new HashSet<int>(_entityIds);
+
+            foreach (var item in other)
+            {
+                if (item != null && existingIds.Add(item.ID))
+                {
+                    unionEntityList._entityIds.Add(item.ID);
+                }
+            }
+
+            return unionEntityList;
+        }
+
         public EntityList<T> Except(EntityList<T> other)
         {
-            var resultEntityList = new EntityList<T>();
+            var resultEntityList = new EntityList<T>(); // Preallocate capacity
 
             var otherIds = new HashSet<int>(other._entityIds);
 
@@ -355,6 +521,7 @@ namespace Lightrealm
             return resultEntityList;
         }
 
+
         public EntityList<T> Reverse()
         {
             var reversedEntityList = new EntityList<T>();
@@ -365,6 +532,7 @@ namespace Lightrealm
             return reversedEntityList;
         }
 
+
         public void RemoveWhere(Predicate<T> match)
         {
             if (match == null)
@@ -372,21 +540,9 @@ namespace Lightrealm
                 throw new ArgumentNullException(nameof(match), "Predicate cannot be null.");
             }
 
-            var idsToRemove = new List<int>();
-
-            foreach (var id in _entityIds)
-            {
-                T entity = EntityGet<T>(id);
-                if (match(entity))
-                {
-                    idsToRemove.Add(id);
-                }
-            }
-
-            foreach (var id in idsToRemove)
-            {
-                _entityIds.Remove(id);
-            }
+            // Single linear pass. Same result as collecting matches and removing them one by one
+            // (every occurrence of a matching ID is removed), without the O(n^2) List.Remove calls.
+            _entityIds.RemoveAll(id => match(EntityGet<T>(id))); _version++;
         }
 
         public EntityList<T> Where(Func<T, bool> predicate)
@@ -402,5 +558,23 @@ namespace Lightrealm
             }
             return filteredEntityList;
         }
+
+        public bool Exists(Predicate<T> match)
+        {
+            if (match == null)
+            {
+                throw new ArgumentNullException(nameof(match), "Predicate cannot be null.");
+            }
+
+            foreach (var id in _entityIds)
+            {
+                if (match(EntityGet<T>(id)))
+                    return true;
+            }
+
+            return false;
+        }
+
+
     }
 }
