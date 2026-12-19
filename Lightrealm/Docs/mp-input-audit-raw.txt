@@ -1,0 +1,82 @@
+466 input sites in 11 files
+
+== 6 sites that change world state directly with no multiplayer routing in their handler (heuristic) ==
+  [findarchitect] button PlayAsTopmostArchitect @ Game1.cs:12999  -> Architects.Remove
+  [travelmenu] button AssembleRaft @ Game1.cs:16809  -> Inventory.Add
+  [triggerrupture] key Enter @ Game1.cs:16080  -> Architects.Remove, IncrementAndCycleWorld, TriggerRupture
+  [trytake] key D1 @ Game1.cs:16612  -> TakeItems
+  [trytake] key D2 @ Game1.cs:16619  -> TakeItems
+  [trytake] key D3 @ Game1.cs:16627  -> TakeItems
+
+== partyturn: 114 sites (held 50, key 26, button 20, leftclick 16, wheel 2)
+   button:AskDirectionsButton, button:CraftButton, button:EditCharacter, button:GoBackCMDBuild, button:Inventory, button:ManageImbuements, button:NextCMDBuild, button:OfferItemButton, button:PartyManagement, button:PickupConfirm, button:PrevCMDBuild, button:QuickEscape, button:QuickLoot, button:ShowBurdens, button:SummonArchitectButton, button:ToggleAutoTurnOn, button:ToggleShowImbuements, button:TradeButton, button:TutorialContinue, held:F2, held:LeftAlt, held:LeftControl, held:LeftShift, held:OemQuestion, held:OemTilde, held:RightControl, held:RightShift, held:Tab, key:A, key:B, key:D, key:Enter, key:Escape, key:F3, key:F8, key:G, key:H, key:L, key:Left, key:LeftAlt, key:OemComma, key:OemMinus, key:OemPeriod, key:OemPlus, key:OemTilde, key:PageDown, key:PageUp, key:R, key:Right, key:RightControl, key:Space, key:X
+== travelmenu: 59 sites (held 37, button 14, key 7, leftclick 1)
+   button:ApproachDisturbance, button:AssembleRaft, button:DistrictSwitchD, button:DistrictSwitchU, button:HuntUnknownLocations, button:SaveAndExitTravel, button:StopAndGather, button:TravelMessageOK, button:VisitThisLocation, button:WaitForPlanActive, button:WaitOneMonth, button:WaitOneWeek, button:ZoomOut, held:C, held:D, held:G, held:LeftControl, held:NumPad1, held:NumPad3, held:NumPad4, held:NumPad6, held:NumPad7, held:NumPad9, held:R, held:T, held:V, key:A, key:Enter, key:OemComma, key:OemPeriod, key:S, key:Tab
+== (any): 46 sites (wheel 17, held 16, leftclick 8, key 2, rightclick 2, button 1)
+   button:OKCompanion, held:Escape, held:F10, held:F9, held:LeftControl, held:LeftShift, held:OemTilde, held:R, held:RightControl, held:RightShift, held:Space, held:Tab, key:Escape
+== triggerrupture: 37 sites (key 37)
+   key:C, key:D, key:Enter, key:G, key:NumPad1, key:NumPad3, key:NumPad4, key:NumPad6, key:NumPad7, key:NumPad9, key:R, key:T, key:V
+== worldgenscreen: 31 sites (button 16, key 15)
+   button:CalamitySelectionDown, button:CalamitySelectionUp, button:CombatSimButton, button:DecreaseContinentAge, button:IncreaseContinentAge, button:MultiplayerToggle, button:NumberOfCivsDown, button:NumberOfCivsUp, button:ProsperityDown, button:ProsperityUp, button:ReturnToTitleScreen, button:SingleplayerToggle, button:SizeDown, button:SizeUp, button:StartGeneration, button:TutorialFromWorldGenScreen, key:A, key:D, key:E, key:Enter, key:F, key:G, key:LeftShift, key:Q, key:R, key:RightShift, key:S, key:T, key:W
+== tradegui: 19 sites (key 7, held 6, button 5, leftclick 1)
+   button:InvLeft, button:InvRight, button:ReturnTradeButton, button:TradeLeft, button:TradeRight, held:LeftAlt, held:LeftControl, held:LeftShift, held:RightAlt, held:RightControl, held:RightShift, key:Add, key:OemMinus, key:OemPlus, key:Subtract
+== crafting: 14 sites (key 14)
+   key:Down, key:Enter, key:Escape, key:NumPad2, key:NumPad6, key:NumPad8, key:Right, key:Up
+== mainscreen: 13 sites (button 8, key 5)
+   button:Credits, button:Discord, button:ExitGameButton, button:JoinGameButton, button:LoadGameButton, button:NewGameButton, button:Realmwalker, button:SettingsButton, key:C, key:Escape, key:J, key:L
+== choosepreferences: 12 sites (button 7, key 5)
+   button:FindPerson, button:PassQuarterCentury, button:ReturnToTitleScreenFromWorldGen, button:Search, button:ToggleHandedness, button:ToggleRace, button:ToggleSex, key:C, key:D1, key:D2, key:D3, key:F
+== optionsmenu: 10 sites (button 8, leftclick 1, key 1)
+   button:ApplyResolutionChanges, button:ConfirmSettings, button:FlashEffects, button:MaxAutosaveAgeButton, button:ResolutionButton, button:SaveAndExitInMenu, button:WindowModeButton, key:Escape
+== viewhistory: 10 sites (wheel 4, held 3, leftclick 1, button 1, key 1)
+   button:ReturnToTitleFromHistory, held:LeftControl, key:Escape
+== choosegamemode: 8 sites (button 4, key 4)
+   button:AscendantButton, button:ChronicleButton, button:ProprietorButton, key:A, key:C, key:P
+== loadinggamemenu: 7 sites (button 4, key 3)
+   button:DeleteButton, button:PlayButton, button:ReturnToTitleFromLoad, button:ViewHistoryButton, key:Delete, key:Enter, key:Escape
+== exposition: 7 sites (key 4, button 3)
+   button:ApproachCautiously, button:AvoidTheEncounter, button:ContinueButton, key:N, key:Space, key:Y
+== dead: 6 sites (button 3, wheel 2, leftclick 1)
+   button:DeadReturn, button:DeadTryAgain
+== deletinggame: 6 sites (held 4, key 2)
+   held:LeftControl, held:RightControl, key:N, key:Y
+== choosefounderoptions: 6 sites (button 3, key 3)
+   button:FounderBeginButton, button:FounderInfluenceButton, button:FounderRaceButton, key:D1, key:D2, key:Enter
+== partymanagement: 6 sites (held 4, leftclick 1, button 1)
+   button:ReturnFromPartyManage, held:LeftControl, held:LeftShift
+== generatehistory: 5 sites (held 3, button 1, key 1)
+   button:StopGenEarly, held:M, held:Q, held:R, key:Enter
+== trypickup: 5 sites (key 3, leftclick 2)
+   key:D1, key:D2, key:D3
+== trydrop: 5 sites (key 3, leftclick 2)
+   key:D1, key:D2, key:D3
+== trytake: 5 sites (key 3, leftclick 2)
+   key:D1, key:D2, key:D3
+== tryplace: 5 sites (key 3, leftclick 2)
+   key:D1, key:D2, key:D3
+== findarchitect: 4 sites (button 3, held 1)
+   button:CancelFindArchitect, button:IncludeEvilButton, button:PlayAsTopmostArchitect, held:LeftControl
+== decidecompanion: 4 sites (button 4)
+   button:DisableCompanion, button:EnableCompanion
+== reaction: 4 sites (leftclick 3, held 1)
+   held:OemQuestion
+== pickinspirations: 3 sites (button 3)
+   button:InspirationAButton, button:InspirationBButton, button:InspirationCButton
+== imbuementmanage: 3 sites (leftclick 1, button 1, held 1)
+   button:ReturnFromImbuements, held:Tab
+== charedit: 3 sites (leftclick 1, button 1, key 1)
+   button:ReturnFromClothingThing, key:Escape
+== tutorialask: 2 sites (button 2)
+   button:TutorialAskDontAskMeAgainButton, button:TutorialAskStartButton
+== architectfound: 2 sites (button 1, key 1)
+   button:ArchFoundButton, key:Enter
+== credits: 1 sites (button 1)
+   button:ReturnFromCredits
+== craftingarchitect: 1 sites (held 1)
+   held:LeftControl
+== associationcollapse: 1 sites (button 1)
+   button:DeadAssociationButton
+== messagereply: 1 sites (leftclick 1)
+   
+== gathering: 1 sites (key 1)
+   key:X

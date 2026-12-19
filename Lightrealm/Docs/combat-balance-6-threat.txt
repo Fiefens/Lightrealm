@@ -1,0 +1,69 @@
+THREAT CALIBRATION: 6000 group fights in 12s
+Targets (party win rate): Easy >= 90%, Even 65-85%, Risky 40-60%, Deadly 15-35%, Beyond < 10%
+
+Current constants:
+  Easy      374 fights  party wins  98.1%   target 90-100%
+  Even      813 fights  party wins  65.4%   target 65-85%
+  Risky    1144 fights  party wins  31.0%   target 40-60%   MISS
+  Deadly   1656 fights  party wins   6.8%   target 15-35%   MISS
+  Beyond   2013 fights  party wins   0.4%   target 0-10%
+
+Best: level offset 1, second x1.2, rest x1.2 (miss score 0.020)
+  Easy      550 fights  party wins  97.3%   target 90-100%
+  Even      602 fights  party wins  70.3%   target 65-85%
+  Risky     709 fights  party wins  38.9%   target 40-60%   MISS
+  Deadly   1106 fights  party wins  11.1%   target 15-35%   MISS
+  Beyond   3033 fights  party wins   0.6%   target 0-10%
+
+Party win rate by ratio (best constants):
+  ratio  0.0-0.4    305 fights  100.0%
+  ratio  0.4-0.6    245 fights   93.9%
+  ratio  0.6-0.8    273 fights   84.2%
+  ratio  0.8-1.0    329 fights   58.7%
+  ratio  1.0-1.2    299 fights   49.2%
+  ratio  1.2-1.5    410 fights   31.5%
+  ratio  1.5-2.0    621 fights   16.6%
+  ratio  2.0-2.5    485 fights    4.1%
+  ratio  2.5-3.5    768 fights    1.8%
+  ratio  3.5-99.0  2265 fights    0.2%
+Try: level offset 1, second x1, rest x1 (miss score 0.022)
+  Easy      519 fights  party wins  96.9%   target 90-100%
+  Even      639 fights  party wins  68.2%   target 65-85%
+  Risky     744 fights  party wins  38.7%   target 40-60%   MISS
+  Deadly   1167 fights  party wins  11.1%   target 15-35%   MISS
+  Beyond   2931 fights  party wins   0.6%   target 0-10%
+Try: level offset 1, second x0.9, rest x0.8 (miss score 0.037)
+  Easy      501 fights  party wins  96.4%   target 90-100%
+  Even      682 fights  party wins  65.7%   target 65-85%
+  Risky     828 fights  party wins  35.7%   target 40-60%   MISS
+  Deadly   1240 fights  party wins  10.4%   target 15-35%   MISS
+  Beyond   2749 fights  party wins   0.7%   target 0-10%
+Try: level offset 1, second x0.8, rest x0.6 (miss score 0.064)
+  Easy      482 fights  party wins  95.0%   target 90-100%
+  Even      742 fights  party wins  61.5%   target 65-85%   MISS
+  Risky     915 fights  party wins  33.0%   target 40-60%   MISS
+  Deadly   1384 fights  party wins  10.0%   target 15-35%   MISS
+  Beyond   2477 fights  party wins   0.8%   target 0-10%
+Try: level offset 2, second x1, rest x1 (miss score 0.034)
+  Easy      481 fights  party wins  99.2%   target 90-100%
+  Even      611 fights  party wins  78.9%   target 65-85%
+  Risky     781 fights  party wins  40.3%   target 40-60%
+  Deadly   1228 fights  party wins   7.6%   target 15-35%   MISS
+  Beyond   2899 fights  party wins   0.3%   target 0-10%
+Try: level offset 1.5, second x0.9, rest x0.8 (miss score 0.041)
+  Easy      474 fights  party wins  98.7%   target 90-100%
+  Even      663 fights  party wins  70.7%   target 65-85%
+  Risky     844 fights  party wins  37.1%   target 40-60%   MISS
+  Deadly   1301 fights  party wins   8.6%   target 15-35%   MISS
+  Beyond   2718 fights  party wins   0.5%   target 0-10%
+Party win rate by ratio (current constants):
+  ratio  0.0-0.4    122 fights  100.0%
+  ratio  0.4-0.6    252 fights   97.2%
+  ratio  0.6-0.8    356 fights   78.1%
+  ratio  0.8-1.0    457 fights   55.6%
+  ratio  1.0-1.2    462 fights   41.3%
+  ratio  1.2-1.5    682 fights   24.0%
+  ratio  1.5-2.0    922 fights   10.4%
+  ratio  2.0-2.5    734 fights    2.3%
+  ratio  2.5-3.5    956 fights    0.8%
+  ratio  3.5-99.0  1057 fights    0.0%

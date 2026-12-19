@@ -1,0 +1,148 @@
+LIGHTREALM COMBAT BALANCE REPORT (CombatSimEngine, current rules)
+2000 fights per matchup, mirrored sides. Win% counts draws as half. Baseline B: archaix, clothing (linen), iron shortsword, STR5 DEX5 AGI5 END5 FOC5, wpn lv2 def lv2, aims: NPC default (exposure-weighted)
+Noise check - identical builds (should be 50%):  48.9%
+
+== 1. STATS: A gets +k in one stat (B all 5) ==
+stat         +2      +4      +8     avg fight (+4)
+Strength     49.1%   49.1%   60.1%   7.2s
+Dexterity    50.6%   52.1%   54.0%   7.2s
+Agility      59.4%   60.4%   75.7%   6.5s
+Endurance    52.9%   60.1%   68.4%   7.6s
+Focus        50.0%   50.6%   50.2%   7.1s
+(Charisma and Creativity have no effect in a fight: they're social / crafting stats.)
+
+== 2. STAT BUILDS: 10 extra points, all in one stat vs spread (2 each), round robin ==
+all STR   average win  40.7%   vs each: 52 25 32 57 37
+all DEX   average win  37.3%   vs each: 42 23 31 52 39
+all AGI   average win  68.3%   vs each: 73 74 55 76 63
+all END   average win  58.3%   vs each: 63 65 39 68 57
+all FOC   average win  33.8%   vs each: 41 44 21 28 36
+spread    average win  50.1%   vs each: 58 59 32 41 61
+
+== 3. RACES (same gear and stats) ==
+luminarch  vs nightfell:  63.9%   vs archaix:  57.2%
+nightfell  vs luminarch:  33.5%   vs archaix:  41.2%
+archaix    vs luminarch:  40.7%   vs nightfell:  56.4%
+nightfell vs luminarch, both unarmed:  40.0%
+nightfell vs luminarch, both steel armour:  36.3%
+nightfell vs luminarch, both weapon skill 6:  37.4%
+nightfell vs luminarch, both strength 10:  39.7%
+
+== 4. WEAPONS: round robin, iron, same stats (average win% vs every other weapon) ==
+dagger      piercing    150g      58.9%
+longsword   slashing   1800g 2H   58.2%
+greataxe    slashing   1800g 2H   57.7%
+rapier      piercing   1200g      55.4%
+knife       slashing    300g      55.2%
+pike        piercing   1800g      55.1%
+spear       piercing   1200g      55.1%
+staff       bashing     800g      53.5%
+battle axe  slashing   1200g      49.9%
+shortsword  slashing   1200g      49.6%
+mace        bashing    1200g      49.0%
+war hammer  bashing    1200g      48.9%
+chain       thrashing  1200g      43.3%
+flail       thrashing  1200g      42.7%
+whip        thrashing  1200g      42.2%
+unarmed     bashing       0g      25.3%
+Same, against steel full armour on both sides:
+  longsword   vs armoured shortsword:  57.3%
+  greataxe    vs armoured shortsword:  56.7%
+  dagger      vs armoured shortsword:  56.2%
+  rapier      vs armoured shortsword:  55.0%
+  spear       vs armoured shortsword:  54.8%
+  pike        vs armoured shortsword:  54.3%
+  mace        vs armoured shortsword:  51.5%
+  shortsword  vs armoured shortsword:  51.3%
+  battle axe  vs armoured shortsword:  51.3%
+  war hammer  vs armoured shortsword:  51.1%
+  staff       vs armoured shortsword:  50.7%
+  knife       vs armoured shortsword:  49.4%
+  whip        vs armoured shortsword:  34.0%
+  flail       vs armoured shortsword:  34.0%
+  chain       vs armoured shortsword:  34.0%
+  unarmed     vs armoured shortsword:  26.6%
+Weapon material (shortsword vs iron shortsword):
+  oak      23.8%
+  copper   42.2%
+  iron     48.9%
+  bronze   52.8%
+  steel    72.7%
+
+== 5. ARMOUR AND SHIELDS ==
+nothing               45.6%   (with END 12:  62.1%)   fight 7.0s
+clothing (linen)      48.9%   (with END 12:  65.2%)   fight 7.2s
+full armor: iron      38.8%   (with END 12:  61.9%)   fight 8.6s
+full armor: bronze    44.2%   (with END 12:  68.0%)   fight 8.9s
+full armor: steel     66.1%   (with END 12:  82.1%)   fight 9.7s
+iron shield           64.8%   (both smart reactions:  62.5%)
+steel shield          73.6%   (both smart reactions:  75.9%)
+
+== 6. BODY-PART TARGETING (A's strategy; B uses the NPC default) ==
+-- B in linen
+   weapon hand, then head              66.3%    7.7s  B died: struck down 57%, bled to death 8%
+   head                                64.1%    6.5s  B died: bled to death 57%, struck down 6%
+   necessary parts (weakest first)     64.1%    6.5s  B died: bled to death 57%, struck down 6%
+   neck                                62.1%    6.5s  B died: bled to death 55%, struck down 6%
+   torso                               61.2%    6.5s  B died: bled to death 54%, struck down 6%
+   legs, then head                     49.2%    7.2s  B died: struck down 37%, bled to death 10%
+   NPC default (exposure-weighted)     48.9%    7.2s  B died: struck down 41%, bled to death 7%
+   eyes, then head                     47.1%    6.9s  B died: struck down 40%, bled to death 6%
+   uniform random                      45.1%    7.2s  B died: struck down 36%, bled to death 7%
+   least armored part                  44.4%    7.1s  B died: struck down 40%, bled to death 2%
+-- B in steel armour
+   weapon hand, then head              58.3%   11.0s  B died: struck down 32%, bled to death 25%
+   neck                                57.7%    8.5s  B died: bled to death 48%, struck down 11%
+   necessary parts (weakest first)     57.7%    8.5s  B died: bled to death 48%, struck down 11%
+   least armored part                  57.7%    8.5s  B died: bled to death 48%, struck down 11%
+   head                                50.2%    8.9s  B died: bled to death 41%, struck down 9%
+   torso                               42.5%    9.2s  B died: bled to death 34%, struck down 8%
+   legs, then head                     38.8%    9.9s  B died: struck down 22%, bled to death 15%
+   eyes, then head                     36.8%    9.4s  B died: struck down 22%, bled to death 14%
+   NPC default (exposure-weighted)     35.2%    9.7s  B died: struck down 22%, bled to death 13%
+   uniform random                      30.1%    9.7s  B died: struck down 18%, bled to death 11%
+-- B with a shield
+   head                                38.7%    7.1s  B died: bled to death 33%, struck down 4%
+   necessary parts (weakest first)     38.7%    7.1s  B died: bled to death 33%, struck down 4%
+   neck                                37.0%    7.1s  B died: bled to death 31%, struck down 4%
+   torso                               36.2%    7.1s  B died: bled to death 30%, struck down 4%
+   legs, then head                     29.9%    7.7s  B died: struck down 21%, bled to death 7%
+   weapon hand, then head              29.4%    7.5s  B died: struck down 26%, bled to death 2%
+   eyes, then head                     27.2%    7.3s  B died: struck down 23%, bled to death 4%
+   NPC default (exposure-weighted)     26.2%    7.4s  B died: struck down 20%, bled to death 5%
+   uniform random                      23.6%    7.4s  B died: struck down 19%, bled to death 4%
+   least armored part                  22.5%    7.5s  B died: struck down 20%, bled to death 2%
+
+== 7. REACTIONS AND PROFICIENCY ==
+A reacts 'best odds (smart player)' vs NPC random:  74.8%
+A reacts 'always sustain' vs NPC random:  16.9%
+weapon proficiency 1 (B 2):  45.2%
+weapon proficiency 3 (B 2):  51.7%
+weapon proficiency 4 (B 2):  69.4%
+weapon proficiency 6 (B 2):  78.2%
+defence proficiency 1 (B 2):  46.6%
+defence proficiency 3 (B 2):  51.5%
+defence proficiency 4 (B 2):  54.0%
+defence proficiency 6 (B 2):  61.0%
+
+== 8. SKILLS, INVOCATIONS, SPELLS (A gets one, B none) ==
+skill double strike     50.4%
+skill quick strike      66.6%
+skill severing strike   76.0%
+skill body slam         49.2%
+skill leg sweep         49.1%
+skill finale            48.9%
+skill concentration     49.9%
+invocation lightning   archaix  59.3%   nightfell (vs nightfell)  63.2%
+invocation abjuration  archaix  74.7%   nightfell (vs nightfell)  76.1%
+invocation slashing    archaix  88.7%   nightfell (vs nightfell)  49.2%
+spell water bolt   power 1:  19.3%
+spell water bolt   power 3:  10.2%
+spell chaos flare  power 1:  37.8%
+spell chaos flare  power 3:  52.4%
+spell ice shock    power 1:  14.2%
+spell ice shock    power 3:   6.0%
+spell flash flame  power 1:  17.2%
+spell flash flame  power 3:   8.5%
+
+(ran in 309s)

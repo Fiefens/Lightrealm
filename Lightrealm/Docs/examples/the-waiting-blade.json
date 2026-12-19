@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "gameVersion": "alpha3",
+  "id": "the-waiting-blade",
+  "version": 1,
+  "name": "The Waiting Blade",
+  "description": "North of the gateway lies the quiet town of Emberreach. In its square, a sword rests on a table, as if someone set it there for you.",
+  "difficulty": "normal",
+  "powerLevel": 1,
+  "level": 1,
+  "tags": [ "starter", "town" ],
+  "seed": 7031,
+  "map": {
+    "width": 16,
+    "length": 16,
+    "defaultBiome": "plains",
+    "biomes": []
+  },
+  "gateway": "gate",
+  "civilizations": [
+    { "id": "reachfolk", "name": "The Reachfolk", "race": "luminarch" }
+  ],
+  "locations": [
+    {
+      "id": "gate",
+      "name": "The Gateway",
+      "type": "camp",
+      "x": 8,
+      "z": 12,
+      "civilization": "reachfolk",
+      "districts": [
+        { "id": "gate-d", "name": "Gateway Clearing", "width": 7, "length": 7 }
+      ]
+    },
+    {
+      "id": "town",
+      "name": "Emberreach",
+      "type": "town",
+      "x": 8,
+      "z": 8,
+      "civilization": "reachfolk",
+      "districts": [
+        {
+          "id": "town-d",
+          "name": "Emberreach Square",
+          "width": 7,
+          "length": 7,
+          "objects": [
+            { "id": "square-table", "type": "table", "materials": [ "oak" ], "x": 3, "z": 3 },
+            { "id": "waiting-blade", "type": "longsword", "materials": [ "iron" ], "x": 3, "z": 3, "name": "the Waiting Blade" }
+          ]
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "made-for-you",
+      "name": "The Waiting Blade",
+      "description": "A sword lies on a table in the middle of Emberreach.",
+      "giver": "",
+      "objectives": [
+        { "id": "take-blade", "kind": "recover", "target": "waiting-blade", "text": "" }
+      ],
+      "scripts": [
+        { "hook": "complete", "source": "say(\"It's like it was made for you.\");" }
+      ]
+    }
+  ],
+  "textures": []
+}

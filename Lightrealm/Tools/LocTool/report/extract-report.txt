@@ -1,0 +1,1010 @@
+# 1000 sentence-like literals left in code (logic, debug, or not traced to the screen); 1 converted
+LOG-THROUGH-STRING	FancyAnnounce(string) (Message): string parameter reaches a log line/message; make it LocString to localize its callers
+LOG-THROUGH-STRING	Lightrealm.FifthAdventures.Scroll(Lightrealm.StoryCtx, Lightrealm.Location, Lightrealm.Architect, string, string) (text): string parameter reaches a log line/message; make it LocString to localize its callers
+LOG-THROUGH-STRING	Lightrealm.GroupTravel.Tell(Lightrealm.MpPlayer, string) (text): string parameter reaches a log line/message; make it LocString to localize its callers
+LOG-THROUGH-STRING	Lightrealm.Quest.Dissolve(string) (Reason): string parameter reaches a log line/message; make it LocString to localize its callers
+LOG-THROUGH-STRING	Lightrealm.Quests.QuestRuntime.Journal(Lightrealm.Quest, Lightrealm.Quests.QuestStep, string, Lightrealm.Location) (line): string parameter reaches a log line/message; make it LocString to localize its callers
+LOG-THROUGH-STRING	Lightrealm.SixthAdventures.Scroll(Lightrealm.StoryCtx, Lightrealm.Location, Lightrealm.Architect, string, string) (text): string parameter reaches a log line/message; make it LocString to localize its callers
+LOG-THROUGH-STRING	Lightrealm.ThirdAdventures.Scroll(Lightrealm.StoryCtx, Lightrealm.Location, Lightrealm.Architect, Lightrealm.Entity, string, string) (text): string parameter reaches a log line/message; make it LocString to localize its callers
+BUTTON-DYNAMIC	Game1.cs > UpdateTravelButtons (line 4233)	"Visit " + r.Location.Name
+BUTTON-DYNAMIC	Votes.cs > Draw (line 255)	(Loc.En("gather_vote.yes") + " ") + char.ToLower(_baseText[0]) + _baseText.Substring(1)
+NOT-CONVERTED	CreatureMatrix.cs > ? (line 24)	horn 1
+NOT-CONVERTED	AscendantOps.cs > RunMission (line 394)	In the fighting
+NOT-CONVERTED	AscendantOps.cs > RunMission (line 394)	After the attempt
+NOT-CONVERTED	AscendantOps.cs > RunMission (line 395)	signing bonus
+NOT-CONVERTED	Architect.cs > KitOutArchitect (line 4308)	left gauntlet/right gauntlet
+NOT-CONVERTED	Architect.cs > KitOutArchitect (line 4308)	left boot/right boot
+NOT-CONVERTED	Architect.cs > UpdateSelfActionsAndSuch (line 8088)	Would you tell me where I can find
+NOT-CONVERTED	Architect.cs > UpdateSelfActionsAndSuch (line 8140)	Would you tell me where I can find
+NOT-CONVERTED	Architect.cs > CastSpellCore (line 10917)	immobile illusion
+NOT-CONVERTED	Architect.cs > CastSpellCore (line 10917)	shadow veil
+NOT-CONVERTED	Architect.cs > CastSpellCore (line 10917)	mobile illusion
+NOT-CONVERTED	Architect.cs > CastSpellCore (line 10917)	reactive illusion
+NOT-CONVERTED	Object.cs > UpdateNames (line 831)	-engraved 
+NOT-CONVERTED	CannonGame.cs > ? (line 12)	 [miss]
+NOT-CONVERTED	CommandProcessor.cs > RunCommandInner (line 4477)	write ~ about 
+NOT-CONVERTED	CommandProcessor.cs > SendMessage (line 10535)	Your 
+NOT-CONVERTED	CommandProcessor.cs > SendMessage (line 10669)	Would you tell me where I can find
+NOT-CONVERTED	CommandProcessor.cs > SendMessage (line 10714)	Would you tell me where I can find
+NOT-CONVERTED	EntityCollections.cs > AddRange (line 424)	Items collection cannot be null.
+NOT-CONVERTED	EntityCollections.cs > AddRange (line 431)	Cannot add null item to the entity list.
+NOT-CONVERTED	EntityCollections.cs > EntityGet (line 539)	Entity ID not found in either EntityLedger or TemporaryEntityLedger.
+NOT-CONVERTED	EntityCollections.cs > UnionWith (line 547)	The other EntityList cannot be null.
+NOT-CONVERTED	EntityCollections.cs > RemoveWhere (line 625)	Predicate cannot be null.
+NOT-CONVERTED	EntityCollections.cs > Exists (line 655)	Predicate cannot be null.
+NOT-CONVERTED	EntityCollections.cs > Add (line 732)	Cannot add items to a fixed-length array.
+NOT-CONVERTED	EntityCollections.cs > Insert (line 773)	Cannot insert items into a fixed-length array.
+NOT-CONVERTED	EntityCollections.cs > Remove (line 778)	Cannot remove items from a fixed-length array.
+NOT-CONVERTED	EntityCollections.cs > RemoveAt (line 783)	Cannot remove items from a fixed-length array.
+NOT-CONVERTED	EntityCollections.cs > EntityGet (line 801)	Entity ID not found in either AllEntities or TemporaryEntities.
+NOT-CONVERTED	EntityCollections.cs > GetRandomItem (line 1039)	Cannot select a random item from an empty EntityHashSet.
+NOT-CONVERTED	EntityCollections.cs > GetRandomItem (line 1054)	Random index out of bounds.
+NOT-CONVERTED	EntityCollections.cs > EntityGet (line 1091)	Entity ID not found
+NOT-CONVERTED	EntityCollections.cs > GetRandomItem (line 1137)	Cannot select a random item from an empty or null HashSet.
+NOT-CONVERTED	Game1.cs > ? (line 4054)	Stop and gather 
+NOT-CONVERTED	Game1.cs > ? (line 4055)	Yes, stop and gather 
+NOT-CONVERTED	Game1.cs > OtherPlayersYou (line 5996)	Your 
+NOT-CONVERTED	Game1.cs > MessageWorldEdit (line 6404)	Yes, they're in
+NOT-CONVERTED	Game1.cs > MessageWorldEdit (line 6667)	[Map Updated]
+NOT-CONVERTED	Game1.cs > ? (line 8082)	left glove/right glove
+NOT-CONVERTED	Game1.cs > ? (line 8082)	left wristwrap/right wristwrap
+NOT-CONVERTED	Game1.cs > ? (line 8083)	shortsleeve shirt/uppershirt
+NOT-CONVERTED	Game1.cs > ? (line 8083)	longsleeve shirt/uppershirt
+NOT-CONVERTED	Game1.cs > ? (line 8083)	shortsleeve shirt/cape
+NOT-CONVERTED	Game1.cs > ? (line 8083)	longsleeve shirt/cape
+NOT-CONVERTED	Game1.cs > ? (line 8085)	left boot/right boot
+NOT-CONVERTED	Game1.cs > ? (line 8085)	left boot/right boot
+NOT-CONVERTED	Game1.cs > ? (line 8085)	left boot/right boot
+NOT-CONVERTED	Game1.cs > ? (line 8085)	left shoe/right shoe
+NOT-CONVERTED	Game1.cs > ? (line 8085)	left shoe/right shoe
+NOT-CONVERTED	Game1.cs > SaveGame (line 8348)	Failed to save game: 
+NOT-CONVERTED	Game1.cs > Initialize (line 9571)	ask ~ /p name
+NOT-CONVERTED	Game1.cs > Initialize (line 9571)	ask ~ for /p name
+NOT-CONVERTED	Game1.cs > Initialize (line 9571)	ask ~ name
+NOT-CONVERTED	Game1.cs > Initialize (line 9572)	ask ~ where ~ is
+NOT-CONVERTED	Game1.cs > Initialize (line 9572)	ask ~ to guide me to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9572)	ask ~ the way to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9572)	ask ~ how to get to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9572)	ask ~ where i can find ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9572)	ask ~ where to find ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9572)	ask ~ for directions to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9572)	ask ~ how to reach ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9573)	ask ~ where a ~ is
+NOT-CONVERTED	Game1.cs > Initialize (line 9573)	ask ~ where i can find a ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9573)	ask ~ where to find a ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9573)	ask ~ where the nearest ~ is
+NOT-CONVERTED	Game1.cs > Initialize (line 9573)	ask ~ where i could find a ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9573)	ask ~ where an ~ is
+NOT-CONVERTED	Game1.cs > Initialize (line 9573)	ask ~ where i can find an ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9573)	ask ~ where to find an ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9574)	ask ~ about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9574)	ask ~ for information on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9574)	ask ~ what /p know about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9574)	ask ~ what /p can tell me about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9575)	ask ~ about the government
+NOT-CONVERTED	Game1.cs > Initialize (line 9575)	ask ~ who rules
+NOT-CONVERTED	Game1.cs > Initialize (line 9575)	ask ~ who the government is
+NOT-CONVERTED	Game1.cs > Initialize (line 9575)	ask ~ who rules here
+NOT-CONVERTED	Game1.cs > Initialize (line 9575)	ask ~ who is in charge
+NOT-CONVERTED	Game1.cs > Initialize (line 9575)	ask ~ who holds power
+NOT-CONVERTED	Game1.cs > Initialize (line 9575)	ask ~ who is in power
+NOT-CONVERTED	Game1.cs > Initialize (line 9576)	ask ~ to trade
+NOT-CONVERTED	Game1.cs > Initialize (line 9576)	ask ~ trade
+NOT-CONVERTED	Game1.cs > Initialize (line 9576)	ask ~ to trade with me
+NOT-CONVERTED	Game1.cs > Initialize (line 9576)	ask ~ what /p have for sale
+NOT-CONVERTED	Game1.cs > Initialize (line 9576)	ask ~ what /p sell
+NOT-CONVERTED	Game1.cs > Initialize (line 9576)	ask ~ what /p are selling
+NOT-CONVERTED	Game1.cs > Initialize (line 9576)	ask ~ if /p want to trade
+NOT-CONVERTED	Game1.cs > Initialize (line 9576)	ask ~ if /p would like to trade
+NOT-CONVERTED	Game1.cs > Initialize (line 9577)	ask ~ to join ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9577)	ask ~ to join us
+NOT-CONVERTED	Game1.cs > Initialize (line 9577)	ask ~ to join ~ on my quest
+NOT-CONVERTED	Game1.cs > Initialize (line 9577)	ask ~ to join my group
+NOT-CONVERTED	Game1.cs > Initialize (line 9577)	ask ~ to join my party
+NOT-CONVERTED	Game1.cs > Initialize (line 9577)	ask ~ to come with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9577)	ask ~ to travel with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9577)	ask ~ to join our quest
+NOT-CONVERTED	Game1.cs > Initialize (line 9577)	ask ~ to join my quest
+NOT-CONVERTED	Game1.cs > Initialize (line 9578)	ask ~ if i can join /p
+NOT-CONVERTED	Game1.cs > Initialize (line 9578)	ask ~ if /p would let me join
+NOT-CONVERTED	Game1.cs > Initialize (line 9578)	ask ~ if /p are accepting members
+NOT-CONVERTED	Game1.cs > Initialize (line 9578)	ask ~ if i can join /p group
+NOT-CONVERTED	Game1.cs > Initialize (line 9578)	ask ~ if /p will accept me
+NOT-CONVERTED	Game1.cs > Initialize (line 9579)	ask ~ about this building
+NOT-CONVERTED	Game1.cs > Initialize (line 9579)	ask ~ about this structure
+NOT-CONVERTED	Game1.cs > Initialize (line 9579)	ask ~ what this building is
+NOT-CONVERTED	Game1.cs > Initialize (line 9579)	ask ~ what this structure is
+NOT-CONVERTED	Game1.cs > Initialize (line 9579)	ask ~ for information about this building
+NOT-CONVERTED	Game1.cs > Initialize (line 9579)	ask ~ for information about this structure
+NOT-CONVERTED	Game1.cs > Initialize (line 9580)	ask ~ about this location
+NOT-CONVERTED	Game1.cs > Initialize (line 9580)	ask ~ about this site
+NOT-CONVERTED	Game1.cs > Initialize (line 9580)	ask ~ about this area
+NOT-CONVERTED	Game1.cs > Initialize (line 9580)	ask ~ about this region
+NOT-CONVERTED	Game1.cs > Initialize (line 9581)	ask ~ what /p do
+NOT-CONVERTED	Game1.cs > Initialize (line 9581)	ask ~ what /p do for a living
+NOT-CONVERTED	Game1.cs > Initialize (line 9581)	ask ~ about /p job
+NOT-CONVERTED	Game1.cs > Initialize (line 9581)	ask ~ /p job
+NOT-CONVERTED	Game1.cs > Initialize (line 9581)	ask ~ what /p profession is
+NOT-CONVERTED	Game1.cs > Initialize (line 9581)	ask ~ about /p profession
+NOT-CONVERTED	Game1.cs > Initialize (line 9581)	ask ~ about /p career
+NOT-CONVERTED	Game1.cs > Initialize (line 9582)	say hello to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9582)	greet ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9582)	say hi to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9583)	ask ~ where /p are going
+NOT-CONVERTED	Game1.cs > Initialize (line 9583)	ask ~ where /p are headed
+NOT-CONVERTED	Game1.cs > Initialize (line 9583)	ask ~ why /p are traveling
+NOT-CONVERTED	Game1.cs > Initialize (line 9586)	say goodbye to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9586)	dismiss ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9586)	say bye to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9587)	thank ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9587)	say thank you to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9587)	express my gratitude to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9588)	apologize to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9588)	say sorry to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9588)	tell ~ i apologize
+NOT-CONVERTED	Game1.cs > Initialize (line 9588)	tell ~ i am sorry
+NOT-CONVERTED	Game1.cs > Initialize (line 9588)	ask ~ for forgiveness
+NOT-CONVERTED	Game1.cs > Initialize (line 9589)	ask ~ how /p are feeling
+NOT-CONVERTED	Game1.cs > Initialize (line 9589)	ask ~ /p health
+NOT-CONVERTED	Game1.cs > Initialize (line 9589)	ask ~ how /p feel
+NOT-CONVERTED	Game1.cs > Initialize (line 9589)	ask ~ about /p health
+NOT-CONVERTED	Game1.cs > Initialize (line 9589)	ask ~ if /p are well
+NOT-CONVERTED	Game1.cs > Initialize (line 9589)	ask ~ how /p health is
+NOT-CONVERTED	Game1.cs > Initialize (line 9589)	ask ~ about /p wellbeing
+NOT-CONVERTED	Game1.cs > Initialize (line 9590)	ask ~ what happened recently
+NOT-CONVERTED	Game1.cs > Initialize (line 9590)	ask ~ the latest
+NOT-CONVERTED	Game1.cs > Initialize (line 9590)	 ask ~ about recent events
+NOT-CONVERTED	Game1.cs > Initialize (line 9591)	ask ~ /p story
+NOT-CONVERTED	Game1.cs > Initialize (line 9591)	ask ~ about /p
+NOT-CONVERTED	Game1.cs > Initialize (line 9591)	ask ~ about /p history
+NOT-CONVERTED	Game1.cs > Initialize (line 9591)	ask ~ for /p story
+NOT-CONVERTED	Game1.cs > Initialize (line 9591)	ask ~ to tell /p story
+NOT-CONVERTED	Game1.cs > Initialize (line 9591)	ask ~ about /p past
+NOT-CONVERTED	Game1.cs > Initialize (line 9591)	ask ~ about /p life
+NOT-CONVERTED	Game1.cs > Initialize (line 9592)	ask ~ about the history of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9592)	ask ~ what happened to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9592)	ask ~ about the story of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9592)	ask ~ for the story of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9593)	ask ~ /p opinion on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9593)	ask ~ what /p think of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9593)	ask ~ what /p think about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9593)	ask ~ /p thoughts on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9593)	ask ~ about /p relationship with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9593)	ask ~ if /p know ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9593)	ask ~ for /p perspective on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9593)	ask ~ how /p feel about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9593)	ask ~ for /p take on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9594)	ask ~ what interests /p
+NOT-CONVERTED	Game1.cs > Initialize (line 9594)	ask ~ about /p interests
+NOT-CONVERTED	Game1.cs > Initialize (line 9594)	ask ~ about /p hobbies
+NOT-CONVERTED	Game1.cs > Initialize (line 9594)	ask ~ what hobbies /p have
+NOT-CONVERTED	Game1.cs > Initialize (line 9594)	ask ~ what /p enjoy
+NOT-CONVERTED	Game1.cs > Initialize (line 9594)	ask ~ what /p like to do
+NOT-CONVERTED	Game1.cs > Initialize (line 9595)	ask ~ about /p family
+NOT-CONVERTED	Game1.cs > Initialize (line 9595)	ask ~ if /p has family
+NOT-CONVERTED	Game1.cs > Initialize (line 9595)	ask ~ if /p has relatives
+NOT-CONVERTED	Game1.cs > Initialize (line 9595)	ask ~ about /p relatives
+NOT-CONVERTED	Game1.cs > Initialize (line 9596)	challenge ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9596)	challenge ~ to a fight
+NOT-CONVERTED	Game1.cs > Initialize (line 9596)	challenge ~ to a duel
+NOT-CONVERTED	Game1.cs > Initialize (line 9597)	ask ~ if /p need help
+NOT-CONVERTED	Game1.cs > Initialize (line 9597)	ask ~ if i can help
+NOT-CONVERTED	Game1.cs > Initialize (line 9597)	ask ~ if /p need any assistance
+NOT-CONVERTED	Game1.cs > Initialize (line 9597)	ask ~ if /p could use my help
+NOT-CONVERTED	Game1.cs > Initialize (line 9597)	ask ~ if /p requires help
+NOT-CONVERTED	Game1.cs > Initialize (line 9597)	ask ~ if /p require help
+NOT-CONVERTED	Game1.cs > Initialize (line 9597)	ask ~ if /p need assistance
+NOT-CONVERTED	Game1.cs > Initialize (line 9597)	ask ~ if i can be of service
+NOT-CONVERTED	Game1.cs > Initialize (line 9599)	ask ~ for advice on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9599)	ask ~ advice on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9599)	ask ~ for a job
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	tell ~ about my quest
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	tell ~ about my goal
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	tell ~ about my mission
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	tell ~ my goal
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	tell ~ my mission
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	tell ~ my quest
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	share my quest with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	share my goal with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	share my mission with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	explain my goal to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	explain my mission to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	inform ~ about my quest
+NOT-CONVERTED	Game1.cs > Initialize (line 9601)	inform ~ about my mission
+NOT-CONVERTED	Game1.cs > Initialize (line 9602)	tell ~ about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9602)	tell ~ the story of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9602)	tell ~ a story about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9602)	share with ~ the story of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9603)	compliment ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9603)	say something nice about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9603)	praise ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9603)	flatter ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9603)	flirt with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9603)	commend ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9603)	admire ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9604)	insult ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9604)	defame ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9604)	slander ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9604)	ridicule ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9604)	disrespect ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9604)	mock ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9605)	surrender to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9605)	yield to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9605)	give up to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9605)	concede to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9606)	demand ~ surrender
+NOT-CONVERTED	Game1.cs > Initialize (line 9606)	demand ~ to surrender
+NOT-CONVERTED	Game1.cs > Initialize (line 9606)	request ~ surrender
+NOT-CONVERTED	Game1.cs > Initialize (line 9606)	ask ~ to surrender
+NOT-CONVERTED	Game1.cs > Initialize (line 9606)	order ~ to surrender
+NOT-CONVERTED	Game1.cs > Initialize (line 9606)	command ~ to surrender
+NOT-CONVERTED	Game1.cs > Initialize (line 9606)	tell ~ to surrender
+NOT-CONVERTED	Game1.cs > Initialize (line 9607)	demand from ~ a ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9607)	demand ~ drop ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9607)	demand ~ to drop ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9607)	tell ~ to surrender ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9607)	tell ~ to drop ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9607)	tell ~ to drop a ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9610)	ask ~ for work
+NOT-CONVERTED	Game1.cs > Initialize (line 9610)	ask ~ for a job
+NOT-CONVERTED	Game1.cs > Initialize (line 9610)	ask ~ for orders
+NOT-CONVERTED	Game1.cs > Initialize (line 9610)	ask ~ for a mission
+NOT-CONVERTED	Game1.cs > Initialize (line 9613)	ask ~ to take me in
+NOT-CONVERTED	Game1.cs > Initialize (line 9613)	ask ~ if I can join
+NOT-CONVERTED	Game1.cs > Initialize (line 9623)	fall ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9624)	stand ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9624)	get ~ off the ground
+NOT-CONVERTED	Game1.cs > Initialize (line 9626)	leave ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9626)	exit ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9627)	enter ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9627)	go inside ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9627)	go in ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9627)	go into ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9627)	go through ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9629)	travel ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9629)	move to the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9629)	move ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9629)	go to the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9629)	head ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9629)	head to the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9629)	make my way ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9629)	start heading ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	slash ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	stab ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	pierce ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	lash ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	scourge ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	thrash ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	whip ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	strike ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	bash ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	crush ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	whack ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	smash ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	hack ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	impale ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	slice ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	bludgeon ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	club ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	punch ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	kick ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	headbutt ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	slap ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	slash at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	stab at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	pierce at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	lash at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	scourge at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	thrash at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	whip at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	strike at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	bash at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	crush at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	whack at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	smash at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	hack at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	impale at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	cut at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	slice at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	bludgeon at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	club at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	punch at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	kick at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	headbutt at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	slap at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	jab at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	attack at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9630)	attack ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	slash ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	stab ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	pierce ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	lash ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	scourge ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	thrash ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	whip ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	strike ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	bash ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	crush ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	whack ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	smash ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	hack ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	impale ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	cut ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	slice ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	bludgeon ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	club ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	punch ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	kick ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	headbutt ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	slap ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	jab ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9631)	attack ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	slash ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	stab ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	pierce ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	lash ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	scourge ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	thrash ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	whip ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	strike ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	bash ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	crush ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	whack ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	smash ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	hack ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	impale ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	cut ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	slice ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	bludgeon ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	club ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	punch ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	kick ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	headbutt ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	slap ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	jab ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9632)	attack ~ in the ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	slash ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	stab ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	pierce ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	lash ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	scourge ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	thrash ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	whip ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	strike ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	bash ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	crush ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	whack ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	smash ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	hack ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	impale ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	cut ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	slice ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	bludgeon ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	club ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	punch ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	kick ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	headbutt ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	slap ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	jab ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9633)	attack ~ in the ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9637)	engage ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9637)	engage with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9637)	confront ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9637)	focus ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9638)	approach ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9638)	move closer to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9638)	advance towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9639)	distance from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9639)	move away from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9639)	retreat from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9640)	take out ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9640)	unsheath ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9640)	remove ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9640)	wield ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9640)	unholster ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9641)	holster ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9641)	sheath ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9642)	grab ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9642)	take ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9642)	pick ~ ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9642)	steal ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9643)	drop ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9643)	set ~ on the ground
+NOT-CONVERTED	Game1.cs > Initialize (line 9643)	place ~ on the ground
+NOT-CONVERTED	Game1.cs > Initialize (line 9643)	let go of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9645)	place ~ in ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9645)	store ~ in ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9645)	stash ~ in ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9645)	put ~ in ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9645)	place ~ on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9645)	place ~ inside ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9648)	take ~ from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9648)	remove ~ from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9648)	retrieve ~ from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9648)	get ~ from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9648)	extract ~ from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9648)	take ~ off of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9648)	remove ~ off of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9648)	retrieve ~ off of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9648)	get ~ off of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9649)	wear ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9649)	put on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9650)	remove ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9650)	take off ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9650)	doff ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9651)	examine ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9651)	look at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9651)	check out ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9651)	look closer at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9651)	inspect ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9651)	observe ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9651)	view ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9652)	give ~ to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9652)	offer ~ to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9652)	sacrifice ~ to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9653)	throw ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9653)	toss ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9653)	fling ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9653)	hurl ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9653)	sling ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	throw ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	toss ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	fling ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	throw ~ towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	toss ~ towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	fling ~ towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	hurl ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	hurl ~ towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	sling ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	sling ~ towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	lob ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	lob ~ towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	pitch ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	pitch ~ towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	chuck ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	chuck ~ towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	launch ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	launch ~ towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	heave ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9654)	heave ~ towards ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9657)	cast ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9658)	cast ~ at ~ and ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9659)	cast ~ at ~, ~, and ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9659)	cast ~ at ~ and ~ and ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9660)	cast ~ at ~, ~, ~, and ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9660)	cast ~ at ~ and ~ and ~ and ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9661)	cast ~ at ~, ~, ~, ~, and ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9661)	cast ~ at ~ and ~ and ~ and ~ and ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9662)	cast ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9664)	consume ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9664)	apply ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9664)	drink ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9664)	ingest ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9664)	swallow ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9664)	devour ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9664)	administer ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9668)	wait ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9670)	remember ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9670)	list ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9670)	list all ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9670)	list my ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9670)	list learned ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9670)	display ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9670)	show all ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9672)	read ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9673)	recite ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9673)	sing ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9673)	perform ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9674)	write ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9674)	write a ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9674)	write an ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9674)	compose ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9674)	compose a ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9674)	compose an ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	write ~ about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	write a ~ about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	write an ~ about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	compose ~ about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	compose a ~ about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	compose an ~ about ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	write ~ on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	write a ~ on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	write an ~ on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	compose ~ on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	compose a ~ on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9675)	compose an ~ on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9676)	tame ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9676)	pacify ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9677)	starstrike ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9678)	flamestrike ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9679)	sear ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9680)	starsmite ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9681)	conjure ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9685)	stall ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9687)	thunderstrike ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9688)	channel ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9688)	channel storm into ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9692)	veil ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9695)	unveil ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9699)	put ~ in void
+NOT-CONVERTED	Game1.cs > Initialize (line 9699)	put ~ into void
+NOT-CONVERTED	Game1.cs > Initialize (line 9699)	put ~ in the void
+NOT-CONVERTED	Game1.cs > Initialize (line 9699)	drop ~ in void
+NOT-CONVERTED	Game1.cs > Initialize (line 9699)	drop ~ into the void
+NOT-CONVERTED	Game1.cs > Initialize (line 9699)	feed ~ to void
+NOT-CONVERTED	Game1.cs > Initialize (line 9700)	take ~ from void
+NOT-CONVERTED	Game1.cs > Initialize (line 9700)	take ~ from the void
+NOT-CONVERTED	Game1.cs > Initialize (line 9700)	take ~ out of void
+NOT-CONVERTED	Game1.cs > Initialize (line 9700)	take ~ out of the void
+NOT-CONVERTED	Game1.cs > Initialize (line 9700)	get ~ from void
+NOT-CONVERTED	Game1.cs > Initialize (line 9701)	eject ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9701)	eject at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9701)	eject ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9701)	spit ~ at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9702)	devour ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9702)	pull ~ into void
+NOT-CONVERTED	Game1.cs > Initialize (line 9702)	pull ~ into the void
+NOT-CONVERTED	Game1.cs > Initialize (line 9703)	disgorge ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9713)	temper ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9716)	phylactery ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9716)	bind soul to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9716)	bind my soul to ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9717)	evoke strike at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9717)	evoke beam at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9717)	evoke beams at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9717)	evoke light at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9723)	augment ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9724)	raise ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9725)	butcher ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9725)	desecrate ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9725)	cut apart ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9725)	dismember ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9728)	spectralize ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9728)	spectral bolt ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9729)	increase weight of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9730)	increase temperature of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9731)	increase aerodynamics of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9732)	increase integrity of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9733)	decrease weight of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9734)	decrease temperature of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9735)	decrease aerodynamics of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9737)	decrease integrity of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9738)	liquify ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9739)	split ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9740)	blip ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9741)	initiate ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9741)	use skill ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9741)	use ~ skill
+NOT-CONVERTED	Game1.cs > Initialize (line 9743)	retract ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9743)	pull back ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9743)	reposition ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9744)	persuade ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9744)	convince ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9744)	talk ~ round
+NOT-CONVERTED	Game1.cs > Initialize (line 9744)	reason with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9746)	tie up ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9746)	tie ~ up
+NOT-CONVERTED	Game1.cs > Initialize (line 9746)	restrain ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9746)	bind up ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9746)	take ~ captive
+NOT-CONVERTED	Game1.cs > Initialize (line 9747)	let go of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9747)	drop the rope of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9747)	let ~ go
+NOT-CONVERTED	Game1.cs > Initialize (line 9748)	free ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9748)	unbound ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9748)	release ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9755)	mindreave ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9756)	peer ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9756)	peer through ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9757)	shapeshift into ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9758)	degravitate ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9759)	curse ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9761)	activate ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9761)	deactivate ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9761)	toggle ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9762)	buy vessel from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9762)	buy ship from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9762)	buy a vessel from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9766)	fire cannon at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9766)	fire the cannon at ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9766)	cannon ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9767)	invoke ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9772)	assemble a trap from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9772)	make a trap from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9772)	make trap with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9772)	rig a trap with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9772)	rig a trap from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9773)	fix ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9773)	mend ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9773)	repair ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9774)	hide behind ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9775)	bury ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9776)	dig ~ here
+NOT-CONVERTED	Game1.cs > Initialize (line 9777)	climb ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9777)	scale ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9778)	jump ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9779)	carve ~ into ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9779)	carve a ~ into ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9779)	carve an ~ into ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9779)	engrave ~ into ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9779)	engrave a ~ into ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9779)	engrave an ~ into ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9780)	sculpt ~ from ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9780)	carve ~ into a ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9781)	reinforce ~ with ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9782)	ignite ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9783)	brew ~ with ~ into ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9784)	embrace ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9785)	shove ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9785)	push ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9786)	carry ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9786)	drag ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9787)	tickle ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9788)	hold ~ hand
+NOT-CONVERTED	Game1.cs > Initialize (line 9788)	hold hand of ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9790)	knock on ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9790)	knock ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9792)	polish ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9793)	clean ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9794)	bind ~ and ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9794)	combine ~ and ~
+NOT-CONVERTED	Game1.cs > Initialize (line 9794)	attach ~ to ~
+NOT-CONVERTED	Game1.cs > LoadContent (line 10290)	character art/characters_sheet_other
+NOT-CONVERTED	Game1.cs > LoadContent (line 10306)	character art/combat_sheet
+NOT-CONVERTED	Game1.cs > LoadContent (line 10307)	character art/constructabilities_sheet
+NOT-CONVERTED	Game1.cs > LoadContent (line 10308)	character art/other_sheet
+NOT-CONVERTED	Game1.cs > LoadContent (line 10309)	character art/skills_sheet
+NOT-CONVERTED	Game1.cs > LoadContent (line 10310)	character art/social_sheet
+NOT-CONVERTED	Game1.cs > LoadContent (line 10311)	character art/spells_sheet
+NOT-CONVERTED	Game1.cs > LoadContent (line 10480)	character art/characters_sheet_physical
+NOT-CONVERTED	Game1.cs > LoadContent (line 10745)	other/title screen
+NOT-CONVERTED	Game1.cs > LoadContent (line 10795)	device:shield ward
+NOT-CONVERTED	Game1.cs > LoadContent (line 10796)	device:water pump
+NOT-CONVERTED	Game1.cs > LoadContent (line 10798)	device:tomb seal
+NOT-CONVERTED	Game1.cs > LoadContent (line 10799)	device:signal relay
+NOT-CONVERTED	Game1.cs > LoadContent (line 10800)	device:ember forge
+NOT-CONVERTED	Game1.cs > LoadContent (line 10801)	device:lightning rod
+NOT-CONVERTED	Game1.cs > LoadContent (line 10802)	device:pylon link
+NOT-CONVERTED	Game1.cs > LoadContent (line 10923)	soundeffects/spells and skills/animate
+NOT-CONVERTED	Game1.cs > LoadContent (line 10924)	soundeffects/spells and skills/chaosflare
+NOT-CONVERTED	Game1.cs > LoadContent (line 10925)	soundeffects/spells and skills/echo
+NOT-CONVERTED	Game1.cs > LoadContent (line 10926)	soundeffects/spells and skills/emergence
+NOT-CONVERTED	Game1.cs > LoadContent (line 10927)	soundeffects/spells and skills/emergentgrowth
+NOT-CONVERTED	Game1.cs > LoadContent (line 10928)	soundeffects/spells and skills/eternalbind
+NOT-CONVERTED	Game1.cs > LoadContent (line 10929)	soundeffects/spells and skills/etherealrupture
+NOT-CONVERTED	Game1.cs > LoadContent (line 10930)	soundeffects/spells and skills/expel
+NOT-CONVERTED	Game1.cs > LoadContent (line 10931)	soundeffects/spells and skills/expunge
+NOT-CONVERTED	Game1.cs > LoadContent (line 10932)	soundeffects/spells and skills/extract
+NOT-CONVERTED	Game1.cs > LoadContent (line 10933)	soundeffects/spells and skills/flashflame
+NOT-CONVERTED	Game1.cs > LoadContent (line 10934)	soundeffects/spells and skills/forcethrow
+NOT-CONVERTED	Game1.cs > LoadContent (line 10935)	soundeffects/spells and skills/hold
+NOT-CONVERTED	Game1.cs > LoadContent (line 10936)	soundeffects/spells and skills/iceshock
+NOT-CONVERTED	Game1.cs > LoadContent (line 10937)	soundeffects/spells and skills/immortalize
+NOT-CONVERTED	Game1.cs > LoadContent (line 10938)	soundeffects/spells and skills/intercept
+NOT-CONVERTED	Game1.cs > LoadContent (line 10939)	soundeffects/spells and skills/resurrect
+NOT-CONVERTED	Game1.cs > LoadContent (line 10940)	soundeffects/spells and skills/revive
+NOT-CONVERTED	Game1.cs > LoadContent (line 10941)	soundeffects/spells and skills/rise
+NOT-CONVERTED	Game1.cs > LoadContent (line 10942)	soundeffects/spells and skills/shatter
+NOT-CONVERTED	Game1.cs > LoadContent (line 10943)	soundeffects/spells and skills/tremor
+NOT-CONVERTED	Game1.cs > LoadContent (line 10944)	soundeffects/spells and skills/truthfulness
+NOT-CONVERTED	Game1.cs > LoadContent (line 10945)	soundeffects/spells and skills/waterbolt
+NOT-CONVERTED	Game1.cs > LoadContent (line 11008)	Recipes file not found.
+NOT-CONVERTED	Game1.cs > IncrementAndCycleWorldInner (line 11050)	world cycle (UpdateNonPlayerWorld)
+NOT-CONVERTED	Game1.cs > IncrementAndCycleWorldInner (line 11082)	world cycle (UpdateNonPlayerWorld)
+NOT-CONVERTED	Game1.cs > UpdateNonPlayerWorld (line 11888)	prevent plan x from succeeding
+NOT-CONVERTED	Game1.cs > UpdateNonPlayerWorld (line 11902)	prevent plan x from succeeding
+NOT-CONVERTED	Game1.cs > UpdateNonPlayerWorld (line 11905)	free x from bondage
+NOT-CONVERTED	Game1.cs > UpdateNonPlayerWorld (line 11908)	eliminate all life from x
+NOT-CONVERTED	Game1.cs > UpdateNonPlayerWorld (line 11911)	deliver y to x
+NOT-CONVERTED	Game1.cs > UpdateNonPlayerWorld (line 11914)	reactivate x
+NOT-CONVERTED	Game1.cs > UpdateNonPlayerWorld (line 11918)	steal x
+NOT-CONVERTED	Game1.cs > UpdateNonPlayerWorld (line 11921)	intercept x and kill them
+NOT-CONVERTED	Game1.cs > UpdateNonPlayerWorld (line 11924)	capture x
+NOT-CONVERTED	Game1.cs > UpdateNonPlayerWorld (line 11929)	deactivate x
+NOT-CONVERTED	Game1.cs > UpdateCore (line 13822)	level ~
+NOT-CONVERTED	Game1.cs > UpdateCore (line 17111)	 then 
+NOT-CONVERTED	Game1.cs > UpdateCore (line 17129)	take off
+NOT-CONVERTED	Game1.cs > UpdateCore (line 17129)	pick up
+NOT-CONVERTED	Game1.cs > UpdateCore (line 17636)	Failed to save game: 
+NOT-CONVERTED	Game1.cs > UpdateCore (line 17795)	update: 
+NOT-CONVERTED	Game1.cs > UpdateCore (line 17795)	 (in a room)
+NOT-CONVERTED	Game1.cs > DrawWorld (line 20309)	map: phase 0 (rim drips)
+NOT-CONVERTED	Game1.cs > DrawWorld (line 20495)	map: phase 1 (tiles)
+NOT-CONVERTED	Game1.cs > DrawWorld (line 20798)	map: phase 2 (overlays, locations)
+NOT-CONVERTED	Game1.cs > DrawWorld (line 20997)	map: ascendant outlines
+NOT-CONVERTED	Game1.cs > DrawWorld (line 21025)	map: trade routes
+NOT-CONVERTED	Game1.cs > GetDisplayText (line 25698)	consume / apply
+NOT-CONVERTED	Game1.cs > GetDisplayText (line 25708)	increase 
+NOT-CONVERTED	Game1.cs > GetDisplayText (line 25710)	increase 
+NOT-CONVERTED	Game1.cs > GetDisplayText (line 25714)	decrease 
+NOT-CONVERTED	Game1.cs > GetDisplayText (line 25716)	decrease 
+NOT-CONVERTED	SerializableRandom.cs > NextLong (line 92)	minValue must be less than maxValue
+NOT-CONVERTED	DriftJobs.cs > Why (line 92)	no faction/core
+NOT-CONVERTED	JourneyKit.cs > MaybeMessenger (line 211)	potion:potion of mending
+NOT-CONVERTED	Multiplayer.cs > ClientHandle (line 566)	Checking the world
+NOT-CONVERTED	MultiplayerScreens.cs > CopyToClipboard (line 774)	/c clip
+NOT-CONVERTED	PathIllusions.cs > Mirror (line 269)	's double
+NOT-CONVERTED	PathIllusions.cs > Project (line 402)	's body
+NOT-CONVERTED	PathScreen.cs > ? (line 145)	"veil ~" / "unveil ~": send a touched object or willing person into the fractal realm and bring them back.
+NOT-CONVERTED	PathVoid.cs > Reroute (line 106)	open ~
+NOT-CONVERTED	PathVoid.cs > Reroute (line 106)	open a ~
+NOT-CONVERTED	PathVoid.cs > Reroute (line 106)	open the ~
+NOT-CONVERTED	BuiltInConnections.cs > RegisterAll (line 201)	your community
+NOT-CONVERTED	BuiltInConnections.cs > RegisterAll (line 201)	our community
+NOT-CONVERTED	BuiltInConnections.cs > RegisterAll (line 201)	 your 
+NOT-CONVERTED	JourneyObjectives.cs > Validate (line 382)	dig_at: no such block
+NOT-CONVERTED	JourneyObjectives.cs > Validate (line 401)	peer_at: no place or building
+NOT-CONVERTED	JourneyObjectives.cs > Validate (line 470)	burn_one: no building
+NOT-CONVERTED	JourneyObjectives.cs > Validate (line 470)	burn_one: it's burnt already
+NOT-CONVERTED	JourneyObjectives.cs > Validate (line 575)	let_go: they aren't alive
+NOT-CONVERTED	JourneyObjectives.cs > Validate (line 577)	let_go: they aren't held
+NOT-CONVERTED	MoreSeeds.cs > Letter (line 265)	your community
+NOT-CONVERTED	MoreSeeds.cs > Letter (line 265)	our community
+NOT-CONVERTED	MoreSeeds.cs > Letter (line 265)	 your 
+NOT-CONVERTED	PlaceObjectives.cs > Doc (line 385)	Offer an item at an altar (give it to the altar) and get it back divine (shadesteel/prismite).
+NOT-CONVERTED	Quest.cs > Obsolete (line 302)	free x from bondage
+NOT-CONVERTED	Quest.cs > Obsolete (line 316)	deliver y to x
+NOT-CONVERTED	Quest.cs > Obsolete (line 323)	capture x
+NOT-CONVERTED	Quest.cs > Obsolete (line 330)	prevent plan x from succeeding
+NOT-CONVERTED	Quest.cs > Obsolete (line 337)	eliminate all life from x
+NOT-CONVERTED	Quest.cs > Obsolete (line 344)	intercept x and kill them
+NOT-CONVERTED	Quest.cs > Completed (line 415)	free x from bondage
+NOT-CONVERTED	Quest.cs > Completed (line 423)	eliminate all life from x
+NOT-CONVERTED	Quest.cs > Completed (line 450)	deliver y to x
+NOT-CONVERTED	Quest.cs > Completed (line 464)	reactivate x
+NOT-CONVERTED	Quest.cs > Completed (line 472)	steal x
+NOT-CONVERTED	Quest.cs > Completed (line 484)	intercept x and kill them
+NOT-CONVERTED	Quest.cs > Completed (line 492)	capture x
+NOT-CONVERTED	Quest.cs > Completed (line 500)	deactivate x
+NOT-CONVERTED	Quest.cs > Completed (line 508)	prevent plan x from succeeding
+NOT-CONVERTED	QuestGen.cs > TryMake (line 66)	seed 
+NOT-CONVERTED	QuestGen.cs > TryMake (line 77)	build 
+NOT-CONVERTED	QuestGen.cs > Possession (line 171)	Made by
+NOT-CONVERTED	QuestGen.cs > Possession (line 171)	An heirloom
+NOT-CONVERTED	QuestGen.cs > Possession (line 172)	Made by
+NOT-CONVERTED	QuestGen.cs > Grudge (line 394)	your community
+NOT-CONVERTED	QuestGen.cs > Grudge (line 394)	our community
+NOT-CONVERTED	QuestGen.cs > Grudge (line 394)	 your 
+NOT-CONVERTED	QuestGen.cs > Grudge (line 418)	Bring them to me - alive, and tied.
+NOT-CONVERTED	QuestLocate.cs > BuildHolders (line 133)	QuestLocate index: holders
+NOT-CONVERTED	QuestLocate.cs > BuildPlaces (line 167)	QuestLocate index: places
+NOT-CONVERTED	QuestRuntime.cs > Complete (line 637)	isn't alive and placed
+NOT-CONVERTED	QuestRuntime.cs > Obsolete (line 772)	isn't alive and placed
+NOT-CONVERTED	WarQuests.cs > LostStandard (line 31)	Raised by 
+NOT-CONVERTED	WarQuests.cs > LostStandard (line 31)	Taken by
+NOT-CONVERTED	WarQuests.cs > RegisterLinks (line 154)	Taken by 
+NOT-CONVERTED	Civilization.cs > Civilization (constructor) (line 61)	straps/left wristwrap/right wristwrap
+NOT-CONVERTED	War.cs > Chronicle (line 723)	[war] chronicle failed: 
+NOT-CONVERTED	TestFixtures.cs > Rewards (line 59)	potion:potion of swiftness
+NOT-CONVERTED	Tutorial.cs > Hint (line 553)	hint 
+NOT-CONVERTED	TutorialWorld.cs > Leftovers (line 213)	name: 
+NOT-CONVERTED	TutorialWorld.cs > Leftovers (line 220)	history: 
+NOT-CONVERTED	TutorialWorld.cs > Leftovers (line 227)	historical: 
+NOT-CONVERTED	TutorialWorld.cs > Leftovers (line 232)	location listed
+NOT-CONVERTED	TutorialWorld.cs > Leftovers (line 238)	loaded: 
+NOT-CONVERTED	CharacterSheets.cs > Load (line 45)	character art/character_sheet_
+NOT-CONVERTED	CharacterSheets.cs > Load (line 51)	character art/character_sheet_special
+NOT-CONVERTED	SaveMenu.cs > Refresh (line 94)	Couldn't list saves: 
+NOT-CONVERTED	ExtraPlaces.cs > OnDistrictLoad (line 51)	[extraplaces] 
+NOT-CONVERTED	GameSystem.cs > Ruleset (constructor) (line 130)	gain a bonus action
+NOT-CONVERTED	GameSystem.cs > Ruleset (constructor) (line 130)	gain an extra turn
+NOT-CONVERTED	GameSystem.cs > Ruleset (constructor) (line 160)	they 
+NOT-CONVERTED	GameSystem.cs > HandleReactions (line 253)	When they 
+NOT-CONVERTED	World.cs > World (constructor) (line 1733)	shard 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1733)	shard 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1733)	shard 3
+NOT-CONVERTED	World.cs > World (constructor) (line 1733)	shard 4
+NOT-CONVERTED	World.cs > World (constructor) (line 1733)	shard 5
+NOT-CONVERTED	World.cs > World (constructor) (line 1733)	shard 6
+NOT-CONVERTED	World.cs > World (constructor) (line 1733)	shard 7
+NOT-CONVERTED	World.cs > World (constructor) (line 1733)	shard 8
+NOT-CONVERTED	World.cs > World (constructor) (line 1733)	shard 9
+NOT-CONVERTED	World.cs > World (constructor) (line 1737)	sphere 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1737)	sphere 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1737)	sphere 3
+NOT-CONVERTED	World.cs > World (constructor) (line 1737)	sphere 4
+NOT-CONVERTED	World.cs > World (constructor) (line 1737)	sphere 5
+NOT-CONVERTED	World.cs > World (constructor) (line 1737)	sphere 6
+NOT-CONVERTED	World.cs > World (constructor) (line 1741)	sludge 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1742)	sludge 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1743)	sludge 3
+NOT-CONVERTED	World.cs > World (constructor) (line 1744)	sludge 4
+NOT-CONVERTED	World.cs > World (constructor) (line 1784)	shard 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1784)	shard 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1785)	sphere 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1785)	sphere 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1786)	sludge 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1786)	sludge 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 3
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 4
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 5
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 6
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 7
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 8
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 9
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 10
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 11
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 12
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 13
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 14
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 15
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 16
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 17
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 18
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 19
+NOT-CONVERTED	World.cs > World (constructor) (line 1812)	shard 20
+NOT-CONVERTED	World.cs > World (constructor) (line 1813)	shard 21
+NOT-CONVERTED	World.cs > World (constructor) (line 1813)	shard 22
+NOT-CONVERTED	World.cs > World (constructor) (line 1813)	shard 23
+NOT-CONVERTED	World.cs > World (constructor) (line 1813)	shard 24
+NOT-CONVERTED	World.cs > World (constructor) (line 1814)	shard 25
+NOT-CONVERTED	World.cs > World (constructor) (line 1814)	shard 26
+NOT-CONVERTED	World.cs > World (constructor) (line 1814)	shard 27
+NOT-CONVERTED	World.cs > World (constructor) (line 1814)	shard 28
+NOT-CONVERTED	World.cs > World (constructor) (line 1815)	shard 29
+NOT-CONVERTED	World.cs > World (constructor) (line 1815)	shard 30
+NOT-CONVERTED	World.cs > World (constructor) (line 1815)	shard 31
+NOT-CONVERTED	World.cs > World (constructor) (line 1815)	shard 32
+NOT-CONVERTED	World.cs > World (constructor) (line 1816)	shard 33
+NOT-CONVERTED	World.cs > World (constructor) (line 1821)	sphere 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1822)	sphere 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1823)	sphere 3
+NOT-CONVERTED	World.cs > World (constructor) (line 1824)	sphere 4
+NOT-CONVERTED	World.cs > World (constructor) (line 1825)	sphere 5
+NOT-CONVERTED	World.cs > World (constructor) (line 1826)	sphere 6
+NOT-CONVERTED	World.cs > World (constructor) (line 1831)	sludge 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1832)	sludge 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1833)	sludge 3
+NOT-CONVERTED	World.cs > World (constructor) (line 1834)	sludge 4
+NOT-CONVERTED	World.cs > World (constructor) (line 1835)	sludge 5
+NOT-CONVERTED	World.cs > World (constructor) (line 1836)	sludge 6
+NOT-CONVERTED	World.cs > World (constructor) (line 1837)	sludge 7
+NOT-CONVERTED	World.cs > World (constructor) (line 1838)	sludge 8
+NOT-CONVERTED	World.cs > World (constructor) (line 1839)	sludge 9
+NOT-CONVERTED	World.cs > World (constructor) (line 1840)	sludge 10
+NOT-CONVERTED	World.cs > World (constructor) (line 1841)	sludge 11
+NOT-CONVERTED	World.cs > World (constructor) (line 1847)	shard 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1847)	shard 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1848)	sphere 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1848)	sphere 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1849)	sludge 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1849)	sludge 2
+NOT-CONVERTED	World.cs > World (constructor) (line 1851)	sludge 1
+NOT-CONVERTED	World.cs > World (constructor) (line 1851)	sludge 2
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 2762)	history log
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 2777)	new civs
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 2866)	calamity rise
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 3007)	 from 
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 3111)	calamity recruiting/actions
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 3708)	quests obsolete check
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 3721)	obsolete (plot quest, 
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 3721)	obsolete (old quest)
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 3737)	civilizations 1
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 3936)	blighted regions
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 3993)	random events
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4063)	groups 1
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4084)	locations 1
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4104)	civilizations 2
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4181)	war sim
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4186)	architects 1
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4227)	civilizations 3
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4307)	groups 2
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4333)	calamity follow
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4543)	hireables cleanup
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4552)	faction spawn
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4609)	faction manage
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4615)	locations main loop
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4619)	loc: districts to add + loop
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4801)	loc: government/wealth/events
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4871)	loc: strip the barren
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 4998)	loc: corpses
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 5102)	loc: traders
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 5185)	loc: ports
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 5349)	loc: meat of history
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 5384)	loc: embezzlement
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 6773)	loc: districts
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 6936)	loc: type changes/outposts/capitol
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 7154)	loc: outcast civs
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 7172)	location packets
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 7666)	packets cleanup
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 7673)	architects migrate
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 7982)	incapacitated enemies
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 8027)	late events
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 8117)	locations end
+NOT-CONVERTED	World.cs > ProgressDaysCore (line 8130)	relink residents
+NOT-CONVERTED	World.cs > MagicalSuperLoot (line 8288)	The {0} of {1}
+NOT-CONVERTED	WorldActionInitiator.cs > InitiateAction (line 954)	 from 
+NOT-CONVERTED	WorldActionInitiator.cs > InitiateAction (line 990)	 were
+NOT-CONVERTED	WorldActionInitiator.cs > InitiateAction (line 1012)	 from 
+NOT-CONVERTED	EighthAdventures.cs > Rewards (line 69)	potion:potion of vigor
+NOT-CONVERTED	EighthAdventures.cs > Rewards (line 157)	potion:potion of mending
+NOT-CONVERTED	EighthAdventures.cs > Rewards (line 219)	potion:potion of shadows
+NOT-CONVERTED	EighthAdventures.cs > Rewards (line 229)	potion:potion of vigor
+NOT-CONVERTED	EighthAdventures.cs > Rewards (line 291)	potion:potion of vigor
+NOT-CONVERTED	EighthAdventures.cs > Rewards (line 301)	potion:potion of mending
+NOT-CONVERTED	EighthAdventures.cs > Rewards (line 372)	potion:potion of shadows
+NOT-CONVERTED	EighthAdventures.cs > Rewards (line 465)	potion:potion of mending
+NOT-CONVERTED	EighthAdventures.cs > Rewards (line 535)	potion:potion of vigor
+NOT-CONVERTED	FifthAdventures.cs > Rewards (line 86)	potion:potion of vigor
+NOT-CONVERTED	FifthAdventures.cs > Rewards (line 91)	potion:potion of mending
+NOT-CONVERTED	FifthAdventures.cs > Rewards (line 96)	potion:potion of mending
+NOT-CONVERTED	FifthAdventures.cs > Rewards (line 207)	potion:potion of vigor
+NOT-CONVERTED	FifthAdventures.cs > Rewards (line 212)	potion:potion of shadows
+NOT-CONVERTED	FifthAdventures.cs > Rewards (line 280)	potion:potion of mending
+NOT-CONVERTED	FirstAdventures.cs > Rewards (line 88)	potion:potion of mending
+NOT-CONVERTED	FirstAdventures.cs > Rewards (line 224)	potion:potion of shadows
+NOT-CONVERTED	FirstAdventures.cs > Rewards (line 280)	potion:potion of vigor
+NOT-CONVERTED	FirstAdventures.cs > Rewards (line 345)	potion:potion of stoneskin
+NOT-CONVERTED	FourthAdventures.cs > Rewards (line 93)	potion:potion of vigor
+NOT-CONVERTED	FourthAdventures.cs > Rewards (line 214)	potion:potion of vigor
+NOT-CONVERTED	FourthAdventures.cs > Rewards (line 219)	potion:potion of mending
+NOT-CONVERTED	FourthAdventures.cs > Rewards (line 354)	potion:potion of vigor
+NOT-CONVERTED	FourthAdventures.cs > Rewards (line 359)	potion:potion of shadows
+NOT-CONVERTED	FourthAdventures.cs > Rewards (line 418)	potion:potion of shadows
+NOT-CONVERTED	FourthAdventures.cs > Rewards (line 423)	potion:potion of mending
+NOT-CONVERTED	SecondAdventures.cs > Rewards (line 129)	potion:potion of vigor
+NOT-CONVERTED	SecondAdventures.cs > Rewards (line 134)	potion:potion of shadows
+NOT-CONVERTED	SecondAdventures.cs > Rewards (line 246)	potion:potion of shadows
+NOT-CONVERTED	SecondAdventures.cs > Rewards (line 323)	potion:potion of stoneskin
+NOT-CONVERTED	SecondAdventures.cs > Rewards (line 333)	potion:potion of vigor
+NOT-CONVERTED	SecondAdventures.cs > Rewards (line 432)	potion:potion of mending
+NOT-CONVERTED	SecondAdventures.cs > Rewards (line 442)	potion:potion of vigor
+NOT-CONVERTED	SecondAdventures.cs > Rewards (line 447)	potion:potion of shadows
+NOT-CONVERTED	SecondAdventures.cs > Rewards (line 517)	potion:potion of vigor
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 86)	potion:potion of shadows
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 202)	potion:potion of vigor
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 206)	potion:potion of mending
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 212)	potion:potion of mending
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 354)	potion:potion of mending
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 359)	potion:potion of vigor
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 364)	potion:potion of shadows
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 374)	potion:potion of mending
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 451)	potion:potion of vigor
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 456)	potion:potion of shadows
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 551)	potion:potion of mending
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 556)	potion:potion of mending
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 561)	potion:potion of vigor
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 620)	potion:potion of mending
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 708)	potion:potion of vigor
+NOT-CONVERTED	SeventhAdventures.cs > Rewards (line 713)	potion:potion of vigor
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 126)	potion:potion of vigor
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 131)	potion:potion of shadows
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 136)	potion:potion of mending
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 208)	potion:potion of vigor
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 213)	potion:potion of mending
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 297)	potion:potion of shadows
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 302)	potion:potion of vigor
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 379)	potion:potion of vigor
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 384)	potion:potion of mending
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 451)	potion:potion of mending
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 461)	potion:potion of shadows
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 466)	potion:potion of vigor
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 554)	potion:potion of shadows
+NOT-CONVERTED	SixthAdventures.cs > Rewards (line 821)	potion:potion of vigor
+NOT-CONVERTED	ThirdAdventures.cs > Rewards (line 117)	potion:potion of mending
+NOT-CONVERTED	ThirdAdventures.cs > Rewards (line 220)	potion:potion of vigor
+NOT-CONVERTED	ThirdAdventures.cs > Rewards (line 225)	potion:potion of shadows
+NOT-CONVERTED	ThirdAdventures.cs > Rewards (line 320)	potion:potion of shadows
+NOT-CONVERTED	ThirdAdventures.cs > Rewards (line 419)	potion:potion of mending
+NOT-CONVERTED	ThirdAdventures.cs > Rewards (line 473)	potion:potion of mending
+NOT-CONVERTED	ThirdAdventures.cs > Rewards (line 478)	potion:potion of vigor
+NOT-CONVERTED	CodeEditor.cs > ClipboardSet (line 641)	-NoProfile -Command "$input | Set-Clipboard"
+NOT-CONVERTED	CreatorModel.cs > ? (line 22)	device:shield ward
+NOT-CONVERTED	CreatorModel.cs > ? (line 22)	device:water pump
+NOT-CONVERTED	CreatorModel.cs > ? (line 22)	device:tomb seal
+NOT-CONVERTED	CreatorModel.cs > ? (line 22)	device:signal relay
+NOT-CONVERTED	CreatorModel.cs > ? (line 22)	device:ember forge
+NOT-CONVERTED	CreatorModel.cs > ? (line 22)	device:lightning rod
+NOT-CONVERTED	CreatorModel.cs > ? (line 22)	device:pylon link
+NOT-CONVERTED	PixelEditor.cs > ToolFields (line 408)	C:\path\image.png (empty: clipboard)
+NOT-CONVERTED	RealmCreator.cs > FunctionList (line 1412)	target: what it was used on / thrown at
+NOT-CONVERTED	RealmCreator.cs > FunctionList (line 1434)	var / int / string / bool / entity
+NOT-CONVERTED	RealmCreator.cs > FunctionList (line 1434)	if (...) { } else { }
+NOT-CONVERTED	RealmCreator.cs > FunctionList (line 1435)	for (int i = 0; i < n; i++) { }
+NOT-CONVERTED	RealmCreator.cs > FunctionList (line 1435)	int name(int a) { return a; }
+NOT-CONVERTED	RealmCreator.cs > DrawScripts (line 1485)	Luminous OK
+NOT-CONVERTED	RealmCreator.cs > ParamField (line 1779)	item, pay
+NOT-CONVERTED	RealmCreator.cs > Fields (line 2374)	C:\path\sound.wav (press Enter)
+NOT-CONVERTED	Lumen.cs > Block (line 536)	Unexpected '}'

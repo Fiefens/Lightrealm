@@ -12,10 +12,10 @@ win() { cygpath -w "$1" 2>/dev/null || echo "$1"; }
 cd "$BIN"
 export LIGHTREALM_SAVE_DIR="$(win "$OUT/saves")"; mkdir -p "$OUT/saves"
 CODE="$(win "$OUT/code.txt")"
-LIGHTREALM_UISHOT="$(win "$OUT/shot.png")" LIGHTREALM_UITEST=mphost LIGHTREALM_MP_PLAYERS=$N LIGHTREALM_DET_SEED=$SEED LIGHTREALM_MP_CODE="$CODE" LIGHTREALM_UITEST_LOG="$(win "$OUT/host.txt")" timeout 1500 ./Lightrealm.exe > "$OUT/host.err" 2>&1 &
+LIGHTREALM_UISHOT="$(win "$OUT/shot.png")" LIGHTREALM_UITEST=mphost LIGHTREALM_MP_PLAYERS=$N LIGHTREALM_DET_SEED=$SEED LIGHTREALM_MP_CODE="$CODE" LIGHTREALM_UITEST_LOG="$(win "$OUT/host.txt")" timeout ${MPRUN_TIMEOUT:-1500} ./Lightrealm.exe > "$OUT/host.err" 2>&1 &
 PIDS="$!"
 for i in $(seq 1 $((N-1))); do
-  LIGHTREALM_UISHOT="$(win "$OUT/shot.png")" LIGHTREALM_UITEST=mpjoin LIGHTREALM_MP_INDEX=$i LIGHTREALM_MP_CODE="$CODE" LIGHTREALM_UITEST_LOG="$(win "$OUT/join$i.txt")" timeout 1500 ./Lightrealm.exe > "$OUT/join$i.err" 2>&1 &
+  LIGHTREALM_UISHOT="$(win "$OUT/shot.png")" LIGHTREALM_UITEST=mpjoin LIGHTREALM_MP_INDEX=$i LIGHTREALM_MP_CODE="$CODE" LIGHTREALM_UITEST_LOG="$(win "$OUT/join$i.txt")" timeout ${MPRUN_TIMEOUT:-1500} ./Lightrealm.exe > "$OUT/join$i.err" 2>&1 &
   PIDS="$PIDS $!"
 done
 wait $PIDS

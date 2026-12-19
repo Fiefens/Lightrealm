@@ -1,0 +1,82 @@
+Your game has crashed! :(
+
+You can still access your last Game Save if it manually/autosaved.
+A detailed crash report has been created in this folder:
+"C:\Users\maxpi\OneDrive\Documents\LightrealmData\crashreports\crash_20261130_130857_The Continent of Kuko"
+Consider emailing the crash report files to revenantentertainmentofficial@gmail.com, along with information about what exactly you did that caused the game to crash (if you remember or reloaded).
+
+[Lightrealm Crash Report]
+
+[11/30/2026 1:08:57 PM] Entity ID not found
+   at Lightrealm.EntityHashSet`1.EntityGet(Int32 entityId) in C:\Users\maxpi\OneDrive\Desktop\Random Folders\True Lightrealm\Lightrealm\EntityHashSet.cs:line 237
+   at Lightrealm.EntityHashSet`1.GetEnumerator()+MoveNext() in C:\Users\maxpi\OneDrive\Desktop\Random Folders\True Lightrealm\Lightrealm\EntityHashSet.cs:line 115
+   at System.Linq.Enumerable.Any[TSource](IEnumerable`1 source, Func`2 predicate)
+   at Lightrealm.Architect.UpdateSelfActionsAndSuch() in C:\Users\maxpi\OneDrive\Desktop\Random Folders\True Lightrealm\Lightrealm\Architect.cs:line 6134
+   at Lightrealm.Game1.UpdateCore(GameTime gameTime) in C:\Users\maxpi\OneDrive\Desktop\Random Folders\True Lightrealm\Lightrealm\Game1.cs:line 16518
+   at Lightrealm.Game1.Update(GameTime gameTime) in C:\Users\maxpi\OneDrive\Desktop\Random Folders\True Lightrealm\Lightrealm\Game1.cs:line 11240
+   at Microsoft.Xna.Framework.Game.DoUpdate(GameTime gameTime)
+   at Microsoft.Xna.Framework.Game.Tick()
+   at Microsoft.Xna.Framework.SdlGamePlatform.RunLoop()
+   at Microsoft.Xna.Framework.Game.Run(GameRunBehavior runBehavior)
+   at Lightrealm.Program.Main() in C:\Users\maxpi\OneDrive\Desktop\Random Folders\True Lightrealm\Lightrealm\Program.cs:line 29
+
+=== Recent Events (oldest first) ===
+[13:08:22] cycle 58061687377 otherturn: state partyturn -> otherturn
+[13:08:22] cycle 58061687417 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687420 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687460 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687462 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687502 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687503 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687543 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687544 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687584 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687585 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687625 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687626 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687666 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687667 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687707 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687708 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687748 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687749 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687789 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687790 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687830 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687831 otherturn: state partyturn -> otherturn
+[13:08:23] cycle 58061687871 partyturn: state otherturn -> partyturn
+[13:08:23] cycle 58061687871 exposition: state partyturn -> exposition
+[13:08:24] cycle 58061687911 partyturn: state exposition -> partyturn
+[13:08:39] cycle 58061687911 partyturn: Abyssius Gosley: read_object [wool skill scroll]
+[13:08:48] cycle 58061687913 otherturn: state partyturn -> otherturn
+[13:08:48] cycle 58061687935 partyturn: state otherturn -> partyturn
+[13:08:48] cycle 58061687937 otherturn: state partyturn -> otherturn
+[13:08:48] cycle 58061687959 partyturn: state otherturn -> partyturn
+[13:08:48] cycle 58061687961 otherturn: state partyturn -> otherturn
+[13:08:48] cycle 58061687983 partyturn: state otherturn -> partyturn
+[13:08:48] cycle 58061687985 otherturn: state partyturn -> otherturn
+[13:08:48] cycle 58061688007 partyturn: state otherturn -> partyturn
+[13:08:48] cycle 58061688009 otherturn: state partyturn -> otherturn
+[13:08:48] cycle 58061688031 partyturn: state otherturn -> partyturn
+[13:08:49] cycle 58061688031 travelmenu: state partyturn -> travelmenu
+[13:08:56] cycle 58061979922 switchtotravelexposition: state travelmenu -> switchtotravelexposition
+[13:08:56] cycle 58061979922 exposition: state switchtotravelexposition -> exposition
+
+=== Last Known Command Data ===
+Command: 
+Executor Block Position: X=2, Z=4
+
+=== Location Details ===
+Structure: Player was outside or missing
+Room: Player was outside or missing
+
+=== WorldGen Details ===
+Seed: 579006202
+Length: 128
+Width: 128
+Original Civilization Count: 16 (set number, includes extras)
+Prosperity Multiplier: 1
+Size Modifier: 1
+Max Age: 200
+
+Current Age: 200

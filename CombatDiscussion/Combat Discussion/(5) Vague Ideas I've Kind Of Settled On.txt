@@ -1,0 +1,78 @@
+[Implemented]
+
+
+* Tutorial is going to be reworked with 6 new "activities" to fool around with in regards to combat rather than a directed path where you can forget everything. Companion is going to keep lines up longer.
+
+* Warning System Solidification, the goal is to do something similar to Slay the Spire elites and Rebel Fleet and Dead Cell Curses killing you, where the threat DOES end your run but you're warned about how it works. Walking into a fight and not knowing it's dangerous isn't fun, so the entire system needs to be built around "explaining to the player what's here and if it's more powerful than them". This is partially changed but needs more fixing.
+
+* Started work on the escape system, I still hate it though.
+
+* Path enemies are now smarter and more diverse, but that doesn't necessarily mean they're good.
+
+
+[Big Changes]
+
+
+* Foundry with Fragments as Currency, sells synergy glue
+
+* Tune all damage down by about 25% in a way that just affects numbers to make combat slightly longer. Thats going to require full combat rework, at least numberswise, because not everything scales cleanly.
+
+* Stats should actually matter, but in a way such that theyre all tested in combat sim to be balanced
+
+* Exposure needs to matter. While I hate Light and Dark energy, the idea that my strong move gives the opponent something is good. Repositioning and retracting should take time.
+
+* Exposure used to be invisible, but that made the game way harder for new players. Should exposure be hidden so that reading the enemy and their actions is more important? The A.I. might make less perfect decisions regarding exposure? I dont know. This is skeptical.
+
+* Should each ability reacting with exposure change 
+
+* I.e. should exposure be totally affected and change all things
+
+* Should Exposure do something more than reduce reaction chances
+* Reposition should take more time, and be more valuable. Right now it takes no time and is barely valuable.
+
+
+* Action Time Costs Should Go On THe Screen
+
+* More Enemy Variety somehow
+
+
+* 
+
+
+* Rework this idea with claude...
+* IT's werird because exposure TOTLALY USED TO BE INVISIBLE, and the idea was if you knew what the enemy was doing and what limbs they were using, you could punish their actions. Btu ti twas too hard to understand for new players. I thought there was a light bit of intuition, because the player also has exposure, and once you figure out a strikec osts exposure, it tells you the enemy striekse cost exposure. Or the enemy jumps make their legs vulnerable. Stuff like that.
+* Thoughts on hiding it again?
+
+* Weaknesses suck
+
+
+[Small Changes]
+
+
+* Split out armor from clothing
+
+
+
+* Stat application rebalance. They should do more, while still being balanced iwth all abilities.
+* Balance changes need to be last because claude iwll do that
+
+
+
+* Stuff doesn't synergize at all if it did itwould be so cool
+
+
+
+* The foundry and how it actually affects things will affect the world
+	* Sells glue
+	* Maaayybe tunrs 5+% damage into 25+% damage against the wet
+	* Limited choices, spend fragments, etc.
+	* Less static imbuement items
+	* Less fragments in the world.
+
+
+* Escape system should be caclucualted with a high tolerance with low skill low level enemies and a low tolerance for high skill high level enemies
+* Make more ways to lose without dying, like being captured and more yielding.
+
+* Take Expel out of the spellcast pool for first spelsl you get.
+
+* Some moves have a windup that can be canceled by a direct hit and punished. Thats probably his strongest point, nothing is capable of interefering with your feedback loop rather than running ut of HP.

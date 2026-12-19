@@ -1,0 +1,8 @@
+UNIT TESTS: 1 passed, 1 failed, 0 skipped (3 total). World 'The Continent of Auke', seed 777, age 260.
+
+[FAIL] playtest: outcast places are stocked on load (shrines, grove altar, traps, grenades) and don't grow on revisits  --  left dangling references: Object.AwareArchitects -> missing never: 372 (e.g. Object '' holds ID 79847 (was never seen))
+[PASS] baseline: dangling references from worldgen before any test
+[INFO] playtest: outcast places (info)  --  monastery: none in this world; preserve: none in this world; hoard: special potions 0->0, traps 125->116, grenades 0->0, vine outfits 0; commune: none in this world
+
+---- what the game said during each test ----
+playtest: outcast places are stocked on load (shrines, grove altar, traps, grenades) and don't grow on revisits: (silent)

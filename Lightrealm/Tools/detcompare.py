@@ -1,4 +1,4 @@
-"""Compare two determinism runs (LIGHTREALM_UITEST=determinism, see DeterminismTest.cs).
+"""Compare two determinism runs (LIGHTREALM_UITEST=determinism, see Tests/DeterminismTest.cs).
 
 Usage: python detcompare.py A B
   A, B: the LIGHTREALM_DET_OUT prefixes of the two runs (A.txt, A.0.txt, ...).

@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "alpha3",
+  "id": "test-ridge",
+  "version": 1,
+  "name": "The Test Ridge",
+  "description": "A level 2 test realm: a mountain hamlet and a ridge fort held by a level 3 warlord.",
+  "difficulty": "normal",
+  "powerLevel": 1,
+  "level": 2,
+  "tags": [
+    "test"
+  ],
+  "seed": 515151,
+  "map": {
+    "width": 24,
+    "length": 24,
+    "defaultBiome": "lightforest",
+    "biomes": [
+      {
+        "x": 14,
+        "z": 4,
+        "biome": "forest"
+      },
+      {
+        "x": 14,
+        "z": 5,
+        "biome": "forest"
+      },
+      {
+        "x": 14,
+        "z": 6,
+        "biome": "forest"
+      },
+      {
+        "x": 14,
+        "z": 7,
+        "biome": "forest"
+      },
+      {
+        "x": 15,
+        "z": 4,
+        "biome": "forest"
+      },
+      {
+        "x": 15,
+        "z": 5,
+        "biome": "forest"
+      },
+      {
+        "x": 15,
+        "z": 6,
+        "biome": "forest"
+      },
+      {
+        "x": 15,
+        "z": 7,
+        "biome": "forest"
+      },
+      {
+        "x": 16,
+        "z": 4,
+        "biome": "forest"
+      },
+      {
+        "x": 16,
+        "z": 5,
+        "biome": "forest"
+      },
+      {
+        "x": 16,
+        "z": 6,
+        "biome": "forest"
+      },
+      {
+        "x": 16,
+        "z": 7,
+        "biome": "forest"
+      },
+      {
+        "x": 17,
+        "z": 4,
+        "biome": "forest"
+      },
+      {
+        "x": 17,
+        "z": 5,
+        "biome": "forest"
+      },
+      {
+        "x": 17,
+        "z": 6,
+        "biome": "forest"
+      },
+      {
+        "x": 17,
+        "z": 7,
+        "biome": "forest"
+      }
+    ]
+  },
+  "gateway": "gate",
+  "civilizations": [
+    {
+      "id": "valefolk",
+      "name": "The Valefolk",
+      "race": "luminarch"
+    }
+  ],
+  "locations": [
+    {
+      "id": "gate",
+      "name": "The Gateway",
+      "type": "camp",
+      "x": 6,
+      "z": 12,
+      "civilization": "valefolk",
+      "districts": [
+        {
+          "id": "gate-d",
+          "name": "Gateway Clearing",
+          "width": 7,
+          "length": 7
+        }
+      ]
+    },
+    {
+      "id": "village",
+      "name": "Highmoor",
+      "type": "town",
+      "x": 9,
+      "z": 12,
+      "civilization": "valefolk",
+      "districts": [
+        {
+          "id": "village-d",
+          "name": "Brightwater Square",
+          "width": 7,
+          "length": 7,
+          "blocks": [
+            {
+              "x": 0,
+              "z": 0,
+              "biome": "forest"
+            },
+            {
+              "x": 6,
+              "z": 6,
+              "biome": "water"
+            }
+          ],
+          "objects": [
+            {
+              "id": "statue",
+              "type": "statue",
+              "materials": [
+                "granite"
+              ],
+              "x": 3,
+              "z": 3
+            },
+            {
+              "id": "crate-barrel",
+              "type": "barrel",
+              "materials": [
+                "oak"
+              ],
+              "x": 2,
+              "z": 3,
+              "rotation": 45.0,
+              "distance": 2.5
+            },
+            {
+              "id": "sunstone",
+              "type": "amulet",
+              "materials": [
+                "granite"
+              ],
+              "x": 4,
+              "z": 3,
+              "name": "sunstone",
+              "texture": "tex-sunstone"
+            }
+          ],
+          "architects": [
+            {
+              "id": "elder",
+              "race": "luminarch",
+              "sex": "female",
+              "role": "elder",
+              "level": 2,
+              "name": "Mother Ilsa",
+              "x": 3,
+              "z": 2
+            },
+            {
+              "id": "guard",
+              "race": "nightfell",
+              "sex": "male",
+              "role": "sentry",
+              "level": 2,
+              "x": 1,
+              "z": 3
+            }
+          ],
+          "structures": [
+            {
+              "id": "tavern",
+              "name": "The Lantern Rest",
+              "type": "house",
+              "x": 2,
+              "z": 2,
+              "material": "oak",
+              "lightLevel": 4,
+              "windows": 2,
+              "smells": [
+                "ale"
+              ],
+              "lighting": [
+                "candles"
+              ],
+              "rooms": [
+                {
+                  "id": "tavern-hall",
+                  "doors": [
+                    {
+                      "to": "tavern-cellar",
+                      "direction": "north"
+                    }
+                  ],
+                  "objects": [
+                    {
+                      "id": "tavern-table",
+                      "type": "table",
+                      "materials": [
+                        "oak"
+                      ]
+                    },
+                    {
+                      "id": "tavern-chair",
+                      "type": "chair",
+                      "materials": [
+                        "oak"
+                      ],
+                      "count": 2
+                    }
+                  ],
+                  "architects": [
+                    {
+                      "id": "keeper",
+                      "race": "archaix",
+                      "sex": "male",
+                      "role": "merchant",
+                      "level": 2
+                    }
+                  ]
+                },
+                {
+                  "id": "tavern-cellar",
+                  "objects": [
+                    {
+                      "id": "cellar-keg",
+                      "type": "keg",
+                      "materials": [
+                        "oak"
+                      ]
+                    },
+                    {
+                      "id": "cellar-vial",
+                      "type": "vial",
+                      "materials": [
+                        "glass"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "shrine",
+              "name": "Shrine of the Dawn",
+              "type": "shrine",
+              "x": 4,
+              "z": 2,
+              "material": "marble",
+              "lightLevel": 3,
+              "rooms": [
+                {
+                  "id": "shrine-nave",
+                  "objects": [
+                    {
+                      "id": "shrine-altar",
+                      "type": "altar",
+                      "materials": [
+                        "marble"
+                      ]
+                    },
+                    {
+                      "id": "shrine-sword",
+                      "type": "shortsword",
+                      "materials": [
+                        "copper"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keep",
+      "name": "Ridgewatch",
+      "type": "village",
+      "x": 15,
+      "z": 6,
+      "biome": "forest",
+      "civilization": "valefolk",
+      "districts": [
+        {
+          "id": "keep-d",
+          "name": "Thornhold Gate",
+          "width": 7,
+          "length": 7,
+          "architects": [
+            {
+              "id": "bandit-1",
+              "race": "luminarch",
+              "sex": "male",
+              "role": "mercenary",
+              "level": 2,
+              "hostile": true,
+              "x": 3,
+              "z": 4,
+              "inventory": [
+                {
+                  "id": "bandit-1-club",
+                  "type": "mace",
+                  "materials": [
+                    "iron"
+                  ]
+                }
+              ],
+              "held": "bandit-1-club"
+            }
+          ],
+          "structures": [
+            {
+              "id": "keep-hall",
+              "name": "Thornhold Keep",
+              "type": "keep",
+              "x": 3,
+              "z": 2,
+              "material": "granite",
+              "lightLevel": 2,
+              "rooms": [
+                {
+                  "id": "keep-entry",
+                  "doors": [
+                    {
+                      "to": "keep-throne",
+                      "direction": "north"
+                    }
+                  ],
+                  "objects": [
+                    {
+                      "id": "keep-chest",
+                      "type": "chest",
+                      "materials": [
+                        "oak"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "keep-throne",
+                  "architects": [
+                    {
+                      "id": "boss",
+                      "race": "nightfell",
+                      "sex": "female",
+                      "role": "commander",
+                      "level": 3,
+                      "name": "Orra Stonejaw",
+                      "boss": true,
+                      "inventory": [
+                        {
+                          "id": "boss-sword",
+                          "type": "shortsword",
+                          "materials": [
+                            "iron"
+                          ]
+                        }
+                      ],
+                      "held": "boss-sword"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "id": "tex-sunstone",
+      "kind": "item",
+      "width": 16,
+      "height": 16,
+      "data": "Y2AYfuD/CY3/2DAleokxg5BeQmaM6qdMP6XxR430M9QAAA=="
+    }
+  ]
+}

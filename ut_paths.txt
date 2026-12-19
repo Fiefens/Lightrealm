@@ -1,0 +1,111 @@
+UNIT TESTS: 54 passed, 0 failed, 0 skipped (54 total). World 'The Continent of Rumidedo', seed 31337, age 220.
+
+[PASS] baseline: dangling references from worldgen before any test
+[PASS] paths: 16 paths registered, unique keys, 8 per ring
+[PASS] paths: Channel on each new path raises level, stat on odd levels
+[PASS] paths: /learn path all 8 sets all 16
+[PASS] paths: PathCosts.Spend with and without the Archancient, refuses when short
+[PASS] paths: PathDaily refuses the same day, allows the next
+[PASS] paths: avoidance rolls are deterministic with a seeded rnd
+[PASS] paths: a frozen block skips UpdateSelfActionsAndSuch (the exempt caster still ticks)
+[PASS] paths: rewind restores position only, once a day, and a party death breaks it
+[PASS] paths: channel refuses yourself and spends nothing
+[PASS] paths: out-of-combat storm discharges never net negative against regen over 60 s
+[PASS] paths: soul harvest caps at 3
+[PASS] paths: a phylactery can't be mended by any repair path
+[PASS] paths: phylactery revives once, then breaking it kills
+[PASS] paths: Fractal.State for present, returning, stranded, veiled and dead
+[PASS] paths: loss rule: all stranded loses, one returning doesn't
+[PASS] paths: rematerializing into a room that's gone falls back to its block
+[PASS] paths: fractallize keeps the inventory for phase/veil/crossing, hostile expel drops it
+[PASS] paths: phase returns with the Phase choice; options outside and inside; a pick escapes combat
+[PASS] paths: veil a weakened foe, unveil them back here; the strong resist
+[PASS] paths: crossing is once a day and queues a plain party transfer to the destination
+[PASS] paths: walking off the district edge still leaves to the travel map and unloads (LocationTransfer)
+[PASS] paths: TransferParty unloads the old district, loads the new one, lands the party where asked
+[PASS] paths: a void opens where you stand, holds what you put in, and can't be picked up or swept away
+[PASS] paths: a void eats ~EatPercent (30%) of what's aimed at its owner (seeded), spells too, and melee never asks
+[PASS] paths: a non-projectile spell (flash flame) is swallowed, and eject re-casts it free
+[PASS] paths: devour a weakened foe; disgorge leaves them prone and unconscious 200 cycles
+[PASS] paths: a void survives its district's unload + load; The Deep travels to another void's room (full unload/load)
+[PASS] paths: while the Phase / crossing / void list is up, typed commands are blocked
+[PASS] paths: a weapon hit on a mirror double lands, does nothing, and shows it up to that attacker only
+[PASS] paths: mirror keeps 1 double, 2 from LVL 4
+[PASS] paths: illusions deal 0 and leave no corpse
+[PASS] paths: constructs ignore illusions, and a seen-through double is dropped as a target
+[PASS] paths: Displacement avoids the strike, consumes an illusion, costs energy and is capped
+[PASS] paths: project leaves a stand-in, limits commands, and snaps back when it's hit or time runs out
+[PASS] paths: a void survives Delete through an Entity reference; /give void is owned by the giver
+[PASS] paths: reforge moves an imbuement for 5 energy, never above 3 (items may naturally have more), and the cap re-runs
+[PASS] paths: reforge LVL 8 copies for 10 fragments (same 3-cap) and deletes
+[PASS] paths: Artisan's Blessing - crafted weapons start at level 1 and level up only on higher-level kills (no cap)
+[PASS] paths: temper gives +5% for 600 cycles; at a forge it mends - never a phylactery
+[PASS] paths: reforge opens the screen from LVL 6 only; the ladder lists the Forge abilities
+[PASS] paths: lore draws are deterministic, never offer an owned constellation, and skipped ones come back
+[PASS] paths: channelling Lore to 2 offers a draw; a level reached while it's open is owed; picks go through "lorepick"
+[PASS] paths: lore max energy and speed (Prism, Day, Night, Quetzal)
+[PASS] paths: lore damage dealt (Wyrm vs larger, Resistant per ally, Calamity below half, Night attack power)
+[PASS] paths: lore damage taken at TakeDamageFromObject (Photonexus integrity, Guardian vs constructs)
+[PASS] paths: lore reactions at CalculateSuccessChances (Felae +5 roll/duck, Shade x1.15 in low light)
+[PASS] paths: lore Shiba calms 35% of first opinions and keeps them calm; never once an opinion exists
+[PASS] paths: lore Debtshiba halves market buys and the chromaweaver's 10 fragments
+[PASS] paths: lore regen tick (Serpent bleed x0.7, Shobe +3 a second)
+[PASS] paths: lore Nightfell halves blindness, Isofractal +1 imbuement slot, Lair 1.5x proficiency XP
+[PASS] paths: lore Cnidriarch stuns ~5% of melee attackers that land a hit
+[PASS] paths: lore Moari stands on weaker legs, Cassartrae keeps a weapon in a weaker hand
+[PASS] paths: lore Luminarch heals 30% more from a salve; Archaix examine shows the hidden details
+
+---- what the game said during each test ----
+paths: 16 paths registered, unique keys, 8 per ring: (silent)
+paths: Channel on each new path raises level, stat on odd levels: The stars turn above Calamitace: 4 constellations are offered. Claim 2 of them on the Path of Lore's star chart.
+paths: /learn path all 8 sets all 16: (silent)
+paths: PathCosts.Spend with and without the Archancient, refuses when short: Not enough energy.
+paths: PathDaily refuses the same day, allows the next: (silent)
+paths: avoidance rolls are deterministic with a seeded rnd: The strike passes through Calamitace. | Calamitace's body shifts and the blow finds nothing. | The strike passes through Calamitace. | The strike passes through Calamitace.
+paths: a frozen block skips UpdateSelfActionsAndSuch (the exempt caster still ticks): (silent)
+paths: rewind restores position only, once a day, and a party death breaks it: You fix this moment in your mind. Rewind within 12 seconds to return here. | Calamitace: Time's a lot easier when you can bend it. | Time folds back: Calamitace stands where the mark was made. | Calamitace: Let's just slow things down a bit.
+paths: channel refuses yourself and spends nothing: You can't channel the storm into yourself.
+paths: out-of-combat storm discharges never net negative against regen over 60 s: Calamitace's storm charge breaks loose! | Calamitace's storm charge breaks loose! | Calamitace's storm charge breaks loose! | Calamitace's storm charge breaks loose!
+paths: soul harvest caps at 3: Calamitace Gushey harvests a soul (2/3). | Calamitace Gushey harvests a soul (3/3).
+paths: a phylactery can't be mended by any repair path: Calamitace binds their soul to granite knife. It will not let them die while it holds. | Calamitace: Soul's still mostly in one piece. | Granite knife holds a bound soul; it can't be mended. | Granite knife holds a bound soul; reality won't firm around it.
+paths: phylactery revives once, then breaking it kills: (silent)
+paths: Fractal.State for present, returning, stranded, veiled and dead: (silent)
+paths: loss rule: all stranded loses, one returning doesn't: (silent)
+paths: rematerializing into a room that's gone falls back to its block: The unknown etherealitypather duelist has rematerialized!
+paths: fractallize keeps the inventory for phase/veil/crossing, hostile expel drops it: (silent)
+paths: phase returns with the Phase choice; options outside and inside; a pick escapes combat: Calamitace slips out of the world. | Calamitace: Feels like floating. Nice. | Calamitace has rematerialized! | Calamitace steps back out of the fractal realm (enter niweomge upboyi).
+paths: veil a weakened foe, unveil them back here; the strong resist: The unknown etherealitypather duelist resists the veil! | Calamitace draws a veil over the unknown etherealitypather duelist; they fade into the fractal realm. | Calamitace lifts the veil: the unknown etherealitypather duelist steps back into the world.
+paths: crossing is once a day and queues a plain party transfer to the destination: Calamitace tears the world open and leads the party into the fractal realm, toward Liboecbranch. | You have already crossed once today. | You have already crossed once today.
+paths: walking off the district edge still leaves to the travel map and unloads (LocationTransfer): Calamitace: Looks like a nice place to relax.
+paths: TransferParty unloads the old district, loads the new one, lands the party where asked: Calamitace: Not bad for a little rest stop.
+paths: a void opens where you stand, holds what you put in, and can't be picked up or swept away: Calamitace tears a hole in the world. A void opens, black and silent. | Calamitace lets granite knife fall into the void. | Your hand closes on nothing: a void is a hole in the world, not a thing to carry. | Calamitace draws granite knife back out of the void.
+paths: a void eats ~EatPercent (30%) of what's aimed at its owner (seeded), spells too, and melee never asks: Calamitace tears a hole in the world. A void opens, black and silent. | The void swallows the unknown weaver's thunderstrike before it reaches Calamitace! | The void swallows the unknown weaver's thunderstrike before it reaches Calamitace! | The void swallows the unknown weaver's thunderstrike before it reaches Calamitace!
+paths: a non-projectile spell (flash flame) is swallowed, and eject re-casts it free: The unknown weaver tears a hole in the world. A void opens, black and silent. | Calamitace holds their palms one over the other facing each other, and gathers heat energy... | It quickly dissipates, reassembling itself at the unknown weaver! | The void swallows Calamitace's flash flame before it reaches the unknown weaver!
+paths: devour a weakened foe; disgorge leaves them prone and unconscious 200 cycles: Calamitace tears a hole in the world. A void opens, black and silent. | The unknown weaver is too strong to be pulled in. Wear them down first. | The void pulls the unknown weaver in. They are gone. | Calamitace: Toss it in the hole. Easy.
+paths: a void survives its district's unload + load; The Deep travels to another void's room (full unload/load): Calamitace tears a hole in the world. A void opens, black and silent. | Calamitace lets granite knife fall into the void. | Calamitace tears a hole in the world. A void opens, black and silent. | Calamitace: Not bad for a little rest stop.
+paths: while the Phase / crossing / void list is up, typed commands are blocked: (silent)
+paths: a weapon hit on a mirror double lands, does nothing, and shows it up to that attacker only: The air folds, and a second Calamitace steps out of it. | Calamitace: Why fight when a fake can do it? | The unknown indolent's blow passes straight through Calamitace Gushey's double: an illusion!
+paths: mirror keeps 1 double, 2 from LVL 4: The air folds, and a second Calamitace steps out of it. | Calamitace: Let them chase phantoms. | Calamitace Gushey's double fades away. | The air folds, and a second Calamitace steps out of it.
+paths: illusions deal 0 and leave no corpse: Colour bleeds out of the air and knots itself into a Kara: a phantasm, snarling at Calamitace's foes. | Calamitace: A little smoke and mirrors never hurt. | You can't shape another phantasm yet (45 s). | Phantasm Kara's blow lands on the unknown indolent and leaves no mark.
+paths: constructs ignore illusions, and a seen-through double is dropped as a target: The air folds, and a second Calamitace steps out of it. | Calamitace: Why fight when a fake can do it?
+paths: Displacement avoids the strike, consumes an illusion, costs energy and is capped: The air folds, and a second Calamitace steps out of it. | Calamitace: Let my double handle it. | The air folds, and a second Calamitace steps out of it. | Calamitace was never there: the unknown indolent's blow takes Calamitace Gushey's double instead.
+paths: project leaves a stand-in, limits commands, and snaps back when it's hit or time runs out: Calamitace's soul slips out of their body. ("return" to go back; 20 s) | Calamitace: My soul burns with power. | Your soul can only move and look while it's out of your body ("return" to go back). | Calamitace's body is struck, and their soul is yanked back into it!
+paths: a void survives Delete through an Entity reference; /give void is owned by the giver: (silent)
+paths: reforge moves an imbuement for 5 energy, never above 3 (items may naturally have more), and the cap re-runs: You don't know how to do that. | A reforger can't give an item more than 3 imbuements. | Calamitace draws an imbuement out of lead bar and hammers it into lead bar. | Calamitace draws an imbuement out of lead bar and hammers it into lead bar.
+paths: reforge LVL 8 copies for 10 fragments (same 3-cap) and deletes: You don't know how to do that. | Calamitace spends 10 fragments and casts a copy of an imbuement from lead bar into lead bar. | A reforger can't give an item more than 3 imbuements. | A reforger can't give an item more than 3 imbuements.
+paths: Artisan's Blessing - crafted weapons start at level 1 and level up only on higher-level kills (no cap): Calamitace sets a maker's mark into lead longsword. It is blessed: it will grow with its victories. | Lead longsword flares in the forge-light of its victory: it is now level 2. | Lead longsword flares in the forge-light of its victory: it is now level 41.
+paths: temper gives +5% for 600 cycles; at a forge it mends - never a phylactery: You don't know how to do that. | Calamitace works the edge of lead longsword; sparks fly and the blade hardens. | Calamitace works the edge of lead longsword; sparks fly and the blade hardens. | At the forge, lead longsword is made whole again.
+paths: reforge opens the screen from LVL 6 only; the ladder lists the Forge abilities: You don't know how to do that.
+paths: lore draws are deterministic, never offer an owned constellation, and skipped ones come back: The stars turn above Calamitace: 4 constellations are offered. Claim 2 of them on the Path of Lore's star chart. | The stars turn above Calamitace: 4 constellations are offered. Claim 2 of them on the Path of Lore's star chart. | The stars turn above Calamitace: 4 constellations are offered. Claim 2 of them on the Path of Lore's star chart. | The stars turn above Calamitace: 4 constellations are offered. Claim 2 of them on the Path of Lore's star chart.
+paths: channelling Lore to 2 offers a draw; a level reached while it's open is owed; picks go through "lorepick": The stars turn above Calamitace: 4 constellations are offered. Claim 2 of them on the Path of Lore's star chart. | The Quetzal settles into Calamitace's mind: +5% speed, and twice as fast in Travel Mode. | Calamitace: The constellations share their wisdom. | The Cassartrae settles into Calamitace's mind: You need only half the arm and hand integrity to keep hold of your weapon.
+paths: lore max energy and speed (Prism, Day, Night, Quetzal): (silent)
+paths: lore damage dealt (Wyrm vs larger, Resistant per ally, Calamity below half, Night attack power): (silent)
+paths: lore damage taken at TakeDamageFromObject (Photonexus integrity, Guardian vs constructs): (silent)
+paths: lore reactions at CalculateSuccessChances (Felae +5 roll/duck, Shade x1.15 in low light): (silent)
+paths: lore Shiba calms 35% of first opinions and keeps them calm; never once an opinion exists: (silent)
+paths: lore Debtshiba halves market buys and the chromaweaver's 10 fragments: (silent)
+paths: lore regen tick (Serpent bleed x0.7, Shobe +3 a second): (silent)
+paths: lore Nightfell halves blindness, Isofractal +1 imbuement slot, Lair 1.5x proficiency XP: (silent)
+paths: lore Cnidriarch stuns ~5% of melee attackers that land a hit: (silent)
+paths: lore Moari stands on weaker legs, Cassartrae keeps a weapon in a weaker hand: Calamitace can no longer hold the lead dagger stably with their right hand.
+paths: lore Luminarch heals 30% more from a salve; Archaix examine shows the hidden details: Calamitace: Feeling better already. | You carefully apply the salve. The pain begins to vanish. | The unknown indolent (Race: nightfell) | A dark, shadowy humanoid with a dark flame for a head, typically bent toward individual liberation. It has 1 head, 2 eyes, 1 neck, 2 shoulders, 2 arms...

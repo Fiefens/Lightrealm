@@ -1,0 +1,77 @@
+PATHS IN A DUEL (CombatSimEngine + CombatSimPaths). Win% of A (draws half), mirrored sides, 400 fights each.
+Baseline B: archaix, clothing (linen), iron shortsword, STR5 DEX5 AGI5 END5 FOC5, wpn lv2 def lv2, aims: NPC default (exposure-weighted)
+A = the baseline with the path at that level (its odd-level stat raises included) using the NPC path kit
+(EnemyAI.TryPath/TryNewPath: 40% try a turn while energy > max(20, max/5)). 'vs plain' = B as above;
+'vs stats' = B also gets the path's stat raises, so it measures the abilities alone. Phasing out counts as a draw.
+Noise check (identical):  49.5%
+
+path         stat |  LVL 2 plain/stats |  LVL 4 plain/stats |  LVL 6 plain/stats |  LVL 8 plain/stats | fight s (L8)
+Shadow       AGL  |  59.3%  57.8% |  58.5%  57.3% |  66.8%  59.5% |  66.8%  58.8% |   5.1
+Life         CHA  |  47.3%  47.3% |  47.3%  47.3% |  47.3%  47.3% |  47.3%  47.3% |   5.7
+Death        FOC  |  47.5%  47.5% |  53.3%  53.3% |  60.8%  61.5% |  62.8%  61.0% |   4.8
+Stars        CRE  |  53.0%  53.0% |  57.3%  57.3% |  75.8%  75.8% |  63.0%  63.0% |   4.5
+Heat         END  |  52.5%  50.8% |  53.0%  50.8% |  62.0%  57.3% |  59.5%  51.8% |   5.7
+Body         STR  |  57.8%  58.0% |  55.5%  55.5% |  60.0%  59.8% |  75.5%  68.0% |   4.5
+Reality      DEX  |  47.3%  46.5% |  47.8%  46.8% |  48.5%  47.3% |  14.3%  13.5% |   6.4
+Light        AGL  |  39.0%  34.8% |  37.3%  32.5% |  40.8%  36.3% |  39.8%  37.5% |   5.2
+Time         FOC  |  58.0%  57.3% |  58.3%  57.5% |  61.0%  60.8% |  46.5%  47.3% |   5.8
+Illusions    CHA  |  44.8%  44.8% |  48.0%  48.0% |  44.8%  44.8% |  45.3%  45.3% |   6.2
+Ethereality  DEX  |  56.0%  54.8% |  57.1%  55.6% |  57.9%  56.4% |  58.1%  55.9% |   5.9
+Void         CRE  |  34.3%  34.3% |  33.5%  33.5% |  33.5%  33.5% |  33.5%  33.5% |   5.6
+Storms       STR  |  42.0%  42.0% |  48.0%  48.0% |  53.3%  53.3% |  55.0%  49.3% |   4.2
+Forge        END  |  36.0%  35.8% |  37.8%  34.8% |  38.3%  31.3% |  43.3%  36.8% |   6.3
+Lore         FOC  |  48.3%  48.5% |  49.8%  50.0% |  52.5%  53.3% |  62.3%  63.3% |   5.7
+Soul         END  |  51.5%  50.3% |  39.8%  40.5% |  41.8%  42.0% |  44.0%  40.8% |   7.0
+
+LVL 8, 'vs stats', other conditions (longer fights show what buffs are worth):
+path         | fight to the end (no morale) | both steel armour | both smart reactions
+Shadow       |                        61.5% |             56.5% |                61.3%
+Life         |                        48.5% |             55.8% |                48.8%
+Death        |                        84.0% |             75.0% |                71.0%
+Stars        |                        73.8% |             66.5% |                67.8%
+Heat         |                        56.3% |             63.5% |                62.3%
+Body         |                        78.0% |             70.3% |                65.0%
+Reality      |                        12.8% |             22.5% |                21.5%
+Light        |                        49.0% |             47.8% |                48.3%
+Time         |                        66.8% |             45.5% |                46.3%
+Illusions    |                        43.3% |             43.8% |                43.3%
+Ethereality  |                        59.8% |             59.9% |                53.8%
+Void         |                        34.3% |             35.8% |                45.0%
+Storms       |                        50.8% |             62.5% |                52.0%
+Forge        |                        34.5% |             39.3% |                38.8%
+Lore         |                        66.3% |             65.3% |                63.5%
+Soul         |                        47.0% |             43.5% |                43.0%
+
+Against a spellcaster B (flash flame + chaos flare, spell power 2; same stat raises), where the void has something to eat:
+Void         LVL 2  54.0% (no path  61.3%)   LVL 4  50.8% (no path  61.3%)   LVL 6  51.3% (no path  61.3%)   LVL 8  51.3% (no path  61.3%)
+Ethereality  LVL 2  64.8% (no path  61.8%)   LVL 4  65.5% (no path  61.8%)   LVL 6  65.8% (no path  62.0%)   LVL 8  65.8% (no path  62.5%)
+Illusions    LVL 2  54.8% (no path  61.3%)   LVL 4  51.8% (no path  61.3%)   LVL 6  38.3% (no path  61.3%)   LVL 8  38.8% (no path  61.3%)
+Storms       LVL 2  53.8% (no path  61.5%)   LVL 4  56.8% (no path  61.5%)   LVL 6  59.3% (no path  61.5%)   LVL 8  59.5% (no path  64.0%)
+
+Path vs path at LVL 8 (row = A, column = B, both with their own path):
+             Shado  Life Death Stars  Heat  Body Reali Light  Time Illus Ether  Void Storm Forge  Lore  Soul
+Shadow         -      62    46    44    53    37    88    65    64    68    58    73    59    64    46    56
+Life            37   -      29    38    37    23    84    58    53    65    37    65    38    49    37    49
+Death           52    68   -      48    52    36    94    77    69    61    55    80    52    72    61    60
+Stars           47    63    52   -      56    35    93    61    68    73    54    84    64    75    54    63
+Heat            55    66    43    43   -      26    95    74    69    69    55    75    57    67    46    63
+Body            55    70    68    55    62   -      94    78    69    89    66    90    72    88    61    84
+Reality          9    13     6     8    11     6   -      12    22    23    12    25    14     8    13    20
+Light           44    51    27    30    35    22    90   -      53    57    42    67    42    61    34    50
+Time            37    49    26    36    31    24    77    49   -      61    47    61    48    55    34    45
+Illusions       31    36    32    26    34    14    79    36    39   -      37    47    40    43    26    32
+Ethereality     44    57    40    34    46    26    88    61    57    62   -      77    48    59    44    56
+Void            23    28    16    21    22     8    72    41    42    56    34   -      37    34    35    37
+Storms          49    63    43    42    52    33    82    62    53    52    52    66   -      65    54    58
+Forge           30    47    19    28    29    19    89    48    55    64    47    60    45   -      41    40
+Lore            57    66    47    52    40    41    93    73    58    63    59    74    52    59   -      60
+Soul            41    51    26    37    34    23    86    60    58    66    42    65    48    49    41   -  
+
+Assumptions: Soul holds 3 harvested souls going in; Soul LVL 8 has a phylactery at 100 integrity bound already; Forge's
+weapon is its own blessed one at item level 3 (LVL 4+); Void LVL 4+ starts with 3 rocks (1000 g) stored;
+Lore takes the best duel picks in a fixed order (Photonexus, Night, Felae, Calamity, Cnidriarch, Prism, Serpent, Day; no Shobe).
+Not representable in a 1v1 duel: Life (tamed animals), Light LVL 6 healing / LVL 8 nexus, Death LVL 2/6 undead,
+Storms channel (heals only someone else) and chain discharge (needs a 2nd foe), Time mark/rewind (position only),
+Ethereality crossing, Void eating (B casts nothing; melee is never eaten) / The Deep, Soul project, Forge reforge,
+Reality LVL 2-6 (object edits), Shadow stealth outside the fight, Lore out-of-combat constellations, The Shobe.
+(ran in 64s)

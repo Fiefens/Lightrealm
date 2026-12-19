@@ -1,0 +1,16 @@
+PATH OF HEAT, used every turn (path try 100%), no morale. 1000 fights each, mirrored.
+Baseline foe: archaix, clothing (linen), iron shortsword, STR5 DEX5 AGI5 END5 FOC5, wpn lv2 def lv2, aims: NPC default (exposure-weighted)
+Veteran foe: archaix, full armor: steel, iron shortsword, STR5 DEX5 AGI5 END8 FOC5, wpn lv5 def lv5, aims: NPC default (exposure-weighted)
+
+vs baseline:   LVL | win%  | fight s | strikes/fight | (NPC kit 40%: win%, s)
+              2  |  58.3% |     5.1 |           3.5 |  56.5%, 6.5
+              4  |  65.5% |     5.7 |           2.9 |  60.6%, 6.8
+              6  |  86.0% |     5.0 |           2.9 |  71.1%, 6.5
+              8  |  84.7% |     5.7 |           2.5 |  68.9%, 6.8
+
+vs veteran:   LVL | win%  | fight s | strikes/fight | (NPC kit 40%: win%, s)
+              2  |  19.5% |     5.6 |           3.6 |  13.1%, 7.0
+              4  |  24.5% |     6.3 |           2.7 |  17.1%, 7.3
+              6  |  40.4% |     6.2 |           3.0 |  24.6%, 7.5
+              8  |  51.2% |     6.5 |           2.7 |  26.4%, 7.9
+

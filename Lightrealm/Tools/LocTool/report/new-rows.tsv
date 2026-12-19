@@ -1,0 +1,122 @@
+object.left_hand	left hand	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Object.cs > UpdateExposure (line 383)
+object.right_hand	right hand	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Object.cs > UpdateExposure (line 391)
+object.left_foot	left foot	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Object.cs > UpdateExposure (line 399)
+object.right_foot	right foot	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Object.cs > UpdateExposure (line 407)
+object.left_arm	left arm	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Object.cs > UpdateExposure (line 416)
+object.right_arm	right arm	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Object.cs > UpdateExposure (line 424)
+object.left_leg	left leg	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Object.cs > UpdateExposure (line 432)
+object.right_leg	right leg	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Object.cs > UpdateExposure (line 440)
+object.left_shoulder	left shoulder	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Object.cs > Object (constructor) (line 1667)
+object.right_shoulder	right shoulder	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Object.cs > Object (constructor) (line 1668)
+fight_log.elixir_of_the_unseen	elixir of the unseen	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+FightLog.cs > ? (line 376)
+fight_log.elixir_of_iron_faith	elixir of iron faith	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+FightLog.cs > ? (line 376)
+fight_log.potion_of_the_grove	potion of the grove	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+FightLog.cs > ? (line 381)
+fight_log.elixir_of_fervor	elixir of fervor	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+FightLog.cs > ? (line 387)
+game1.work_axe	work axe	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Game1.cs > ? (line 1399)
+game1.left_shoe	left shoe	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Game1.cs > UpdateCore (line 13897)
+game1.right_shoe	right shoe	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Game1.cs > UpdateCore (line 13897)
+game1.right_gauntlet	right gauntlet	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Game1.cs > UpdateCore (line 13906)
+game1.left_gauntlet	left gauntlet	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Game1.cs > UpdateCore (line 13906)
+game1.x_multiplayer_scaling	x {scale} multiplayer scaling	Built into other text from parts; {names} are filled in by the game (keep each one, in any order). It's swapped wherever it appears on screen.
+Game1.cs > ConvertPowerToEffectsString (line 2020)
+drift_jobs.t_gov_people_reachable_free_clearing	{l} {type} ({tiles}t, gov {getType}, people {allHistoricalArchite}, reachable {allHistoricalArchiteB}, free {allHistoricalArchiteC}, clearing {is})	Built into other text from parts; {names} are filled in by the game (keep each one, in any order). It's swapped wherever it appears on screen.
+DriftJobs.cs > Why (line 100)
+votes.player	player	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Votes.cs > Cast (line 87)
+path_screen.void	Void	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+PathScreen.cs > ? (line 33)
+built_in_obstacles.shock_mine	shock mine	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+BuiltInObstacles.cs > Spawn (line 310)
+more_connections.ask_my_letters_not_me	"Ask my letters, not me."	Built into other text from parts; {names} are filled in by the game (keep each one, in any order). It's swapped wherever it appears on screen.
+MoreConnections.cs > RegisterAll (line 48)
+more_connections.a_of_there_s_one	a {type} of {first} - there's one {questLocate}	Built into other text from parts; {names} are filled in by the game (keep each one, in any order). It's swapped wherever it appears on screen.
+MoreConnections.cs > RegisterAll (line 326)
+character_transplant.inventory	Inventory	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+CharacterTransplant.cs > ? (line 102)
+realm_validator.big_bowl	big bowl	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 70)
+realm_validator.big_chalice	big chalice	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 70)
+realm_validator.big_cup	big cup	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 71)
+realm_validator.big_mug	big mug	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 71)
+realm_validator.big_pot	big pot	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 71)
+realm_validator.big_urn	big urn	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 71)
+realm_validator.coffee_crate	coffee crate	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 73)
+realm_validator.flash_trap	flash trap	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 79)
+realm_validator.snare_pit	snare pit	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 79)
+realm_validator.noise_trap	noise trap	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 79)
+realm_validator.gas_trap	gas trap	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 79)
+realm_validator.spark_trap	spark trap	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 79)
+realm_validator.small_bowl	small bowl	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 81)
+realm_validator.small_chalice	small chalice	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 81)
+realm_validator.small_mug	small mug	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 81)
+realm_validator.small_pot	small pot	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 81)
+realm_validator.small_urn	small urn	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 82)
+realm_validator.tea_crate	tea crate	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+RealmValidator.cs > ? (line 83)
+division.and_more	and {n} more	Built into other text from parts; {names} are filled in by the game (keep each one, in any order). It's swapped wherever it appears on screen.
+Division.cs > WinnerLosses (line 271)
+faction_garrison.where_they_were_a	, where they were a {was},	Built into other text from parts; {names} are filled in by the game (keep each one, in any order). It's swapped wherever it appears on screen.
+FactionGarrison.cs > Ensure (line 95)
+party.controlled	Controlled	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Party.cs > ? (line 76)
+party.following	Following	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Party.cs > ? (line 76)
+party.stationary	Stationary	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+Party.cs > ? (line 76)
+war.mirror	Mirror	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+War.cs > ? (line 199)
+war.border	Border	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+War.cs > ? (line 203)
+war.first	First	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+War.cs > ? (line 221)
+war.second	Second	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+War.cs > ? (line 221)
+war.third	Third	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+War.cs > ? (line 221)
+war.fourth	Fourth	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+War.cs > ? (line 221)
+war.fifth	Fifth	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+War.cs > ? (line 221)
+war.to_avenge_its_last_defeat	, to avenge its last defeat	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+War.cs > Tension (line 280)
+war.over_the_lands_between_them	, over the lands between them	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+War.cs > Tension (line 280)
+war.my_home	my home	Built into other text (history, names, descriptions, lines made from parts): it's swapped wherever it appears on screen, so keep it a phrase that reads on its own.
+War.cs > Aftermath (line 564)
+rebuild.the_work_led_by	, the work led by {builder}	Built into other text from parts; {names} are filled in by the game (keep each one, in any order). It's swapped wherever it appears on screen.
+Rebuild.cs > Yearly (line 65)
