@@ -18,6 +18,9 @@
 		<None Update="Content\data\recipes.txt">
 		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
+		<None Update="Content\realms\*.json">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
 		<None Update="Icon.ico">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
@@ -49,4 +52,11 @@
 		<Message Text="Restoring dotnet tools" Importance="High" />
 		<Exec Command="dotnet tool restore" />
 	</Target>
+  <!-- Localization: language files are copied next to the game; English is also built in as a fallback (Loc.cs) -->
+  <ItemGroup>
+    <Compile Remove="Tools\**" />
+    <None Remove="Tools\**" />
+    <None Update="Content\lang\*.xlsx" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Content\lang\English.xlsx" LogicalName="Lightrealm.lang.English.xlsx" Condition="Exists('Content\lang\English.xlsx')" />
+  </ItemGroup>
 </Project>

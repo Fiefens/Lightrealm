@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The Lightrealm content server: realms, accounts, ratings and moderation (see README.md beside this file).
+    It compiles the game's own realm format, validator and Lumen checker (linked below, with SERVER defined), so the
+    server's Validate is exactly the editor's.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefineConstants>$(DefineConstants);SERVER</DefineConstants>
+    <RootNamespace>LightrealmServer</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Lightrealm\Realms\RealmBlueprint.cs" Link="Shared\RealmBlueprint.cs" />
+    <Compile Include="..\Lightrealm\Realms\RealmPackage.cs" Link="Shared\RealmPackage.cs" />
+    <Compile Include="..\Lightrealm\Realms\RealmValidator.cs" Link="Shared\RealmValidator.cs" />
+    <Compile Include="..\Lightrealm\Realms\RealmValidatorDeep.cs" Link="Shared\RealmValidatorDeep.cs" />
+    <Compile Include="..\Lightrealm\Realms\RealmBalance.cs" Link="Shared\RealmBalance.cs" />
+    <Compile Include="..\Lightrealm\Realms\RgbaTexture.cs" Link="Shared\RgbaTexture.cs" />
+    <Compile Include="..\Lightrealm\Realms\ControlMode.cs" Link="Shared\ControlMode.cs" />
+    <Compile Include="..\Lightrealm\Realms\ObjectOptions.cs" Link="Shared\ObjectOptions.cs" />
+    <Compile Include="..\Lightrealm\Realms\Script\Lumen.cs" Link="Shared\Lumen.cs" />
+  </ItemGroup>
+
+</Project>

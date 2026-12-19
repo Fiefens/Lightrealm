@@ -1,0 +1,18 @@
+[ ALL THESE CHANGES GO TO BOTH THE NEW ENGLISH PROCESS FILE AND HTE REUGLAR ENGLISH FILE ]
+
+* therea al lot of places (i.e. line 494 of ascendant view) where the lang isn't used evne though there s a line for it. Do a hard check on all the lang implementation.
+* simplify the condition descriptions to my one line descs.
+* remove the text and debug tools line 5529-5551
+* I'm assuming the text RULE BREAK can be removed from the lnag file.
+* Heavily simplify
+With more players, everyone outside your party
+m = 1 + 0.45 x (players - 1)      2 players: 1.45   3 players: 1.90   4 players: 2.35
+Max energy x m
+Passes out above (100 + 10 x Focus) x m pain (instead of x 1)
+Pain wears off m times faster
+Bleeding wears off m times faster: a bleed of B drains about B x B / (2m) in total, instead of B x (B + 1) / 2
+Fixed when the game starts; players leaving or rejoining don't change it. Your own characters are never scaled.
+Thgat text line 5653, to "With more players, everyone outside your party gets tougher. Max Energy, bleed resistance, pain resistance, and more are increased by 1.4 x player count blah blah blah"
+or something else accurate
+
+* remove pauldrons, greaves, and cuirass from the file?

@@ -3,7 +3,7 @@ Usage: python mpcompare.py OUT_DIR   (reads host.txt and join*.txt)"""
 import glob, os, re, sys
 
 out = sys.argv[1]
-files = [os.path.join(out, "host.txt")] + sorted(glob.glob(os.path.join(out, "join*.txt")))
+files = [os.path.join(out, "host.txt")] + sorted([f for f in glob.glob(os.path.join(out, "join*.txt")) if re.search(r"join[0-9]+[.]txt$", f)])
 prints = {}
 for f in files:
     if not os.path.exists(f):

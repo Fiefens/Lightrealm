@@ -1,0 +1,3 @@
+@echo off
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$total=0; $files=0; Get-ChildItem -Recurse -Filter *.cs -File | Where-Object { $_.FullName -notmatch '\\(obj|bin)\\' } | ForEach-Object { $text=[IO.File]::ReadAllText($_.FullName); $text=[regex]::Replace($text,'(?s)/\*.*?\*/',''); $n=@($text -split '\r?\n' | Where-Object { $t=$_.Trim(); $t -ne '' -and -not $t.StartsWith('//') }).Count; $total+=$n; $files++ }; Write-Host 'Files counted: ' $files; Write-Host 'Lines of code: ' $total"
+pause
