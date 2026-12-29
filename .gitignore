@@ -405,3 +405,12 @@ Lightrealm/Content/vosk-model-en-us-0.22/
 bin/
 obj/
 .vs/
+
+# Local planning files
+/CombatDiscussion/
+/Lightrealm/Docs/
+/LightrealmServer/*.md
+CLAUDE.md
+CLAUDE.md.bak
+*.docx
+*.pptx
